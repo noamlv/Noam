@@ -8,7 +8,7 @@ import styles from "./cusco-project.module.css";
 export function CuscoProject({ item, body }: { item: ContentItem; body: string }) {
   return (
     <article>
-      <header className="bg-[#172b24] py-12 text-white md:py-16">
+      <header className="bg-ink py-12 text-white md:py-16">
         <Container>
           <div className="grid gap-7 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16">
             <h1 className="max-w-[19ch] text-4xl font-medium leading-[1.04] tracking-[-0.045em] md:text-6xl">{item.title}</h1>
@@ -27,8 +27,10 @@ export function CuscoProject({ item, body }: { item: ContentItem; body: string }
         </Container>
       </header>
       <Container>
-        <section aria-labelledby="componentes" className="py-10 md:py-14">
-          <h2 id="componentes" className="mb-6 text-3xl font-medium tracking-tight md:text-4xl">Los cuatro componentes</h2>
+        <section aria-labelledby="componentes" className={styles.spread}>
+          <div className={styles.opener}>
+            <h2 id="componentes">Cuatro componentes de trabajo</h2>
+          </div>
           <div className={styles.components}><RenderMdx source={body} /></div>
         </section>
         <footer className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border py-6">
