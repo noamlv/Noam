@@ -34,7 +34,7 @@ export function CuscoProject({ item, body }: { item: ContentItem; body: string }
           <div className={styles.components}><RenderMdx source={body} /></div>
         </section>
         <footer className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border py-6">
-          <Image src="/proyectos/cusco-seguridad-regional/canada.png" alt="Canadá" width={100} height={39} unoptimized />
+          <Image src="/proyectos/cusco-seguridad-regional/canada-dialogos.png" alt="Canadá" width={119} height={42} className="bg-white" unoptimized />
           <p className="text-sm text-muted">Con el apoyo de la Embajada de Canadá para los diálogos técnicos.</p>
         </footer>
       </Container>
