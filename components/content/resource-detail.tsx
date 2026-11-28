@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import NextLink from "next/link";
 import { Breadcrumbs } from "@/components/content/breadcrumbs";
 import { ResourceThumb } from "@/components/content/resource-thumb";
+import { CuscoProject } from "@/components/content/cusco-project";
 import { ShareActions } from "@/components/content/share-actions";
 import { RenderMdx } from "@/components/mdx/render-mdx";
 import { Badge, Container, Eyebrow, Heading, Prose, ResourceList, Section, Tag } from "@/components/ui";
@@ -18,6 +19,9 @@ interface ResourceDetailProps {
 }
 
 export async function ResourceDetail({ item, body, parentLabel, parentHref }: ResourceDetailProps) {
+  if (item.type === "cases" && item.slug === "cusco-seguridad-regional") {
+    return <CuscoProject item={item} body={body} />;
+  }
   const isInstitutionalCase = item.type === "cases" && item.caseType === "institutional";
   const related = (await getContentForTopic(item.topic))
     .filter((candidate) => candidate.url !== item.url && candidate.type !== "services")

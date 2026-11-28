@@ -1,6 +1,7 @@
 import { ArrowRight, Check } from "lucide-react";
 import NextLink from "next/link";
 import { CaseProofCard } from "@/components/brand/case-proof-card";
+import { CooperationProjects } from "@/components/brand/cooperation-projects";
 import { InstitutionalCaseCard } from "@/components/brand/institutional-case-card";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button, Container, Eyebrow, Heading, Section } from "@/components/ui";
@@ -22,7 +23,8 @@ const evidenceRules = [
 ];
 
 export default async function CasesPage() {
-  const institutionalCases = (await getAllContent("cases")).filter((item) => item.caseType === "institutional");
+  const cases = await getAllContent("cases");
+  const institutionalCases = cases.filter((item) => item.caseType === "institutional");
 
   return (
     <>
@@ -57,6 +59,7 @@ export default async function CasesPage() {
         </Container>
       </Section>
 
+      <CooperationProjects items={cases.filter((item) => item.caseType === "cooperation")} />
       <Section className="border-y border-border bg-[#ded9cc]">
         <Container>
           <div className="grid gap-8 md:grid-cols-[0.58fr_1fr] md:items-end">

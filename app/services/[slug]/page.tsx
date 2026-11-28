@@ -3,11 +3,12 @@ import { Check } from "lucide-react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { InstitutionalCaseCard } from "@/components/brand/institutional-case-card";
+import { CooperationProjects } from "@/components/brand/cooperation-projects";
 import { RenderMdx } from "@/components/mdx/render-mdx";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Badge, Button, Container, Eyebrow, Heading, Prose, Section } from "@/components/ui";
 import { serviceLines } from "@/lib/brand-content";
-import { getContentBySlug } from "@/lib/content";
+import { getAllContent, getContentBySlug } from "@/lib/content";
 import { getInstitutionalCasesForService } from "@/lib/institutional-cases";
 import { breadcrumbJsonLd, buildMetadata, ogImagePath, serviceJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
@@ -34,6 +35,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const content = await getContentBySlug("services", slug).catch(() => null);
   if (!service || !content) notFound();
   const relatedCases = await getInstitutionalCasesForService(slug);
+  const projects = (await getAllContent("cases")).filter((item) => item.caseType === "cooperation" && item.serviceSlug === slug);
 
   const url = new URL(`/services/${slug}`, siteConfig.url).toString();
 
@@ -87,6 +89,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         </Container>
       </Section>
 
+      <CooperationProjects items={projects} />
       {relatedCases.length ? (
         <Section className="border-y border-border bg-panel/45">
           <Container>

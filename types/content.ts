@@ -20,7 +20,9 @@ export interface ContentFrontmatter {
   sourceCount?: number;
   outcome?: string;
   draft?: boolean;
-  caseType?: "institutional" | "product" | "demonstration";
+  caseType?: "institutional" | "product" | "demonstration" | "cooperation";
+  serviceSlug?: string;
+  resources?: { label: string; href: string }[];
   client?: string;
   period?: string;
   engagement?: string;
