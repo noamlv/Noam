@@ -278,7 +278,7 @@ assert.ok(!mirafloresSearch.body.includes("Aguas Verdes, Zarumilla: perfil munic
 const companiesPage = await expectHtml("/sectors/companies", "Consultoría para empresas");
 assert.ok(companiesPage.body.includes('"@type":"Service"'), "Empresas debe declarar su oferta como Service");
 
-const visualHome = await expectHtml("/", "Consultoría para gobiernos y empresas");
+const visualHome = await expectHtml("/", "Análisis de datos para decisiones públicas y territoriales");
 assert.match(visualHome.body, /aria-haspopup="dialog"[^>]*aria-label="Buscar en NOAM"/, "La cabecera debe ofrecer la búsqueda flotante");
 assert.ok(!visualHome.body.includes("territory:municipality:"), "El índice no se debe serializar con la portada");
 const publicIndex = await get("/buscar/indice.json");

@@ -29,7 +29,7 @@ for (const name of readdirSync("content/toolkits").filter((name) => name.startsW
 console.log(`Plain language OK: ${hubs.length} sector pages, direct data links, guide labels and resource titles.`);
 
 const home = readFileSync("app/page.tsx", "utf8");
-assert.ok(home.includes("Consultoría para gobiernos y empresas"));
+assert.ok(!home.includes("Consultoría para gobiernos y empresas"), "La portada abre directamente con el titular");
 assert.ok(!home.includes("proofSignals"), "Do not restore internal counters in the home hero");
 assert.ok(!home.includes("hero.caption") && !home.includes("hero.eyebrow"), "Keep editorial slogans off the hero image");
 assert.ok(!home.includes("Análisis de datos para decisiones públicas y territoriales."), "No final period in the home headline");

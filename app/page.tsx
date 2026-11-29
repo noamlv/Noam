@@ -1,10 +1,10 @@
 import { ArrowRight, Building2, Landmark, MoveUpRight, Users } from "lucide-react";
 import NextLink from "next/link";
 import { RotatingHomeHero } from "@/components/brand/rotating-home-hero";
-import { InstitutionalCaseCard } from "@/components/brand/institutional-case-card";
+import { ResourceThumb } from "@/components/content/resource-thumb";
 import { TerritoryEntry } from "@/components/dataperu/territory-entry";
 import { JsonLd } from "@/components/seo/json-ld";
-import { Badge, Button, Container, Eyebrow, Heading, ResourceList, Section } from "@/components/ui";
+import { Button, Container, Eyebrow, Heading, Section } from "@/components/ui";
 import { serviceLines } from "@/lib/brand-content";
 import { getFeaturedContent } from "@/lib/content";
 import { getInstitutionalCases } from "@/lib/institutional-cases";
@@ -72,8 +72,7 @@ export default async function HomePage() {
         <Container>
           <div className="grid gap-12 lg:grid-cols-[1fr_0.4fr] lg:items-end">
             <div>
-              <Eyebrow className="reveal text-rust">Consultoría para gobiernos y empresas</Eyebrow>
-              <Heading as="h1" size="display" className="reveal reveal-delay-1 max-w-[15ch]">
+              <Heading as="h1" size="display" className="reveal max-w-[15ch]">
                 Análisis de datos para decisiones públicas y territoriales
               </Heading>
             </div>
@@ -123,11 +122,21 @@ export default async function HomePage() {
 
       <Section>
         <Container>
-          <div className="grid gap-8 md:grid-cols-[0.62fr_1fr] md:items-end">
-            <div><Eyebrow>Nuestra experiencia</Eyebrow><Heading size="xl">Conoce el trabajo realizado</Heading></div>
-            <div className="md:justify-self-end"><p className="max-w-2xl text-sm leading-7 text-ink/68">Consultorías realizadas por Noam López para CONCYTEC, el IPD y el Gobierno Regional del Cusco.</p><Button href="/cases" variant="ghost" className="mt-4 gap-2">Ver experiencias <ArrowRight className="h-4 w-4" /></Button></div>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <Heading size="xl">Nuestra experiencia</Heading>
+            <Button href="/cases" variant="ghost" className="gap-2">Ver experiencias <ArrowRight className="h-4 w-4" aria-hidden /></Button>
           </div>
-          <div className="mt-12 grid gap-4 lg:grid-cols-3">{institutionalCases.map((item, index) => <InstitutionalCaseCard key={item.slug} item={item} index={index} compact />)}</div>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {institutionalCases.map((item) => (
+              <NextLink key={item.slug} href={item.url} className="group flex flex-col overflow-hidden rounded-lg border border-border bg-white transition-colors hover:border-rust">
+                <ResourceThumb item={item} className="h-32" />
+                <div className="flex flex-1 items-center justify-between gap-3 border-t border-border px-5 py-4">
+                  <h3 className="text-lg font-medium leading-tight tracking-tight">{item.title}</h3>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-rust" aria-hidden />
+                </div>
+              </NextLink>
+            ))}
+          </div>
         </Container>
       </Section>
 
@@ -147,7 +156,15 @@ export default async function HomePage() {
               </article>
             ))}
           </div>
-          <ResourceList items={resources} variant="rows" className="mt-10" />
+          <ul className="mt-9 divide-y divide-ink/20 border-y border-ink/20">
+            {resources.map((item) => (
+              <li key={item.url}>
+                <NextLink href={item.url} className="flex items-center justify-between gap-4 py-5 text-lg font-medium leading-snug tracking-tight hover:text-rust">
+                  {item.title}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+                </NextLink>
+              </li>
+            ))}
+          </ul>
         </Container>
       </Section>
 
@@ -181,20 +198,20 @@ export default async function HomePage() {
 
       <Section id="servicios" className="border-y border-border bg-panel/45">
         <Container>
-          <div className="grid gap-8 md:grid-cols-[0.65fr_1fr] md:items-end">
-            <div><Eyebrow>Servicios</Eyebrow><Heading size="xl">Estudios, seguimiento y mejora de procesos</Heading></div>
-            <p className="max-w-2xl text-sm leading-7 text-ink/68 md:justify-self-end md:text-base">Podemos comenzar con datos públicos y ampliar el alcance con información institucional, trabajo de campo o desarrollo tecnológico.</p>
-          </div>
-          <div className="mt-12 divide-y divide-border border-y border-border">
+          <Heading size="xl">Estudios, seguimiento y mejora de procesos</Heading>
+          <ul className="mt-8 grid gap-6 md:grid-cols-3 md:gap-8">
             {serviceLines.map((service) => (
-              <article key={service.slug} className="group grid gap-6 py-8 md:grid-cols-[70px_0.85fr_1fr_auto] md:items-start md:py-11">
-                <span className="text-xs font-semibold text-rust">{service.number}</span>
-                <div><h2 className="text-2xl font-medium leading-tight tracking-[-0.035em] text-ink md:text-3xl">{service.title}</h2><p className="mt-3 text-sm font-medium text-ink/78">{service.promise}</p></div>
-                <div><p className="text-sm leading-6 text-ink/65">{service.description}</p><div className="mt-5 flex flex-wrap gap-2">{service.deliverables.slice(0, 3).map((item) => <Badge key={item}>{item}</Badge>)}</div></div>
-                <NextLink href={`/services/${service.slug}`} className="inline-flex min-h-11 max-w-56 items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm text-ink transition-all group-hover:border-rust group-hover:bg-rust group-hover:text-white">Ver {service.title.toLowerCase()} <ArrowRight className="h-4 w-4 shrink-0" aria-hidden /></NextLink>
-              </article>
+              <li key={service.slug} className="border-t border-rust">
+                <NextLink href={`/services/${service.slug}`} className="group block py-5">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="text-xl font-medium leading-tight tracking-tight group-hover:text-rust md:text-2xl">{service.title}</h3>
+                    <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-rust" aria-hidden />
+                  </div>
+                  <p className="mt-3 text-sm leading-6 text-muted">{service.promise}</p>
+                </NextLink>
+              </li>
             ))}
-          </div>
+          </ul>
         </Container>
       </Section>
 
