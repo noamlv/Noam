@@ -31,6 +31,16 @@ async function expectHtml(path, text, options) {
 
 await waitForServer();
 
+// The Council's letter links to a directory URL; relative assets need the final slash.
+const cpolPath = "/propuestas/cpol/";
+const cpol = await get(cpolPath);
+assert.equal(cpol.status, 200);
+assert.match(await cpol.text(), /name="robots" content="noindex,nofollow"/);
+const cpolRedirect = await get(cpolPath.slice(0, -1));
+assert.equal(cpolRedirect.status, 308);
+assert.equal(new URL(cpolRedirect.headers.get("location"), baseUrl).pathname, cpolPath);
+assert.equal((await get(cpolPath + "js/propuesta.js")).status, 200);
+
 const publicPages = [
   ["/dataperu/analisis", "Análisis por tema"],
   ["/barometro-ciudadano", "Barómetro ciudadano"],

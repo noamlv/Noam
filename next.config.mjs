@@ -34,6 +34,8 @@ if (isProduction) {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // CPOL resolves its static assets relative to the directory URL in the letter.
+  skipTrailingSlashRedirect: true,
   ...(process.env.NOAM_STANDALONE === "true" ? { output: "standalone" } : {}),
   typescript: {
     ignoreBuildErrors: process.env.NOAM_SKIP_BUILD_TYPES === "true"
@@ -43,6 +45,16 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      {
+        source: "/:proposal(propuestas/cpol$)",
+        destination: "/propuestas/cpol/",
+        permanent: true
+      },
+      {
+        source: "/:path((?!propuestas/cpol/$).+)/",
+        destination: "/:path",
+        permanent: true
+      },
       {
         source: "/insight/:slug",
         destination: "/insights/:slug",
@@ -120,11 +132,18 @@ const nextConfig = {
       }
     ];
   },
+  async rewrites() {
+    return [{ source: "/propuestas/cpol/", destination: "/propuestas/cpol/index.html" }];
+  },
   async headers() {
     return [
       {
         source: "/:path*",
         headers: securityHeaders
+      },
+      {
+        source: "/propuestas/cpol/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
       },
       {
         source: "/admin/:path*",
