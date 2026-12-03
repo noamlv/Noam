@@ -60,7 +60,7 @@ const rutas = [
     titulo: "Atlas del Colegio",
     publico: "Consejos departamentales y comunidad regional",
     foco: "Conectar la presencia nacional con información local.",
-    portada: "Mapa de referencia y un índice de consejos departamentales.",
+    portada: "Mapa por departamentos con los cinco consejos destacados.",
     tarea: "Elegir un departamento y abrir su ficha.",
     requisito: "Directorio validado y responsables por departamento.",
     muestra: "Directorio territorial",

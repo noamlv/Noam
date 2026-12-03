@@ -99,7 +99,7 @@ function tile(r) {
     demoURL(r) +
     '"><div class="shot"><img src="assets/vista-' +
     r.id +
-    '.webp" alt="" width="780" height="470"><span class="tile-letter">' +
+    '.webp?v=consejos1" alt="" width="780" height="470"><span class="tile-letter">' +
     r.letra +
     '</span></div><div class="tile-info"><span class="kicker">' +
     r.tema +
@@ -282,7 +282,7 @@ function compare() {
           routeOptions(r.id) +
           '</select></label><img src="assets/vista-' +
           r.id +
-          '.webp" alt="Portada de ' +
+          '.webp?v=consejos1" alt="Portada de ' +
           r.nombre +
           '"></div>',
       )
@@ -524,7 +524,7 @@ const views = {
   creditos: credits,
 };
 function render(move = false) {
-  const [page, id, sub = ""] = location.hash.replace(/^#\/?/, "").split("/");
+  const [page, id, sub = "", slug] = location.hash.replace(/^#\/?/, "").split("/");
   const r = page === "demo" ? rutas.find((x) => x.id === id) : null;
   const validDemo =
     r &&
@@ -537,7 +537,7 @@ function render(move = false) {
   let name = "Presentación";
   siteHeader(page, validDemo ? r : null, sub);
   if (validDemo) {
-    principal.innerHTML = demo(r, sub);
+    principal.innerHTML = demo(r, sub, slug);
     name = r.nombre;
   } else if (Object.hasOwn(views, page)) {
     principal.innerHTML = views[page]();
@@ -632,10 +632,12 @@ document.addEventListener("change", (e) => {
     document.querySelector("#docRows").innerHTML = normRows(el.value);
   if (el.id === "lookupCode")
     document.querySelector("#lookupResult").replaceChildren();
-  if (el.id === "region")
-    document.querySelector("#regionResult").innerHTML = regionDetail(
-      Number(el.value),
-    );
+  if (el.id === "region") {
+    const selected = Number(el.value);
+    document.querySelector("#regionResult").innerHTML = regionDetail(selected);
+    history.replaceState(history.state, "", "#/demo/territorial/directorio/" + regiones[selected][1]);
+    principal.dataset.vista = location.hash.slice(2);
+  }
   if (el.id === "preferred") {
     prefs.ruta = el.value;
     refreshSummary();

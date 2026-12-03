@@ -125,9 +125,9 @@ function demoHome(r) {
       );
     case "territorial":
       return (
-        '<section class="atlas-hero"><div class="wrap atlas-grid"><div><span class="kicker">Directorio departamental</span><h1>La profesión,<br><em>desde el territorio.</em></h1><p>Explore las páginas departamentales que reúne el portal nacional del Colegio.</p>' +
+        '<section class="atlas-hero"><div class="wrap atlas-grid"><div><span class="kicker">Directorio departamental</span><h1>La profesión,<br><em>desde el territorio.</em></h1><p>Seleccione un departamento destacado para conocer su consejo y acceder a su página institucional.</p>' +
         demoLink(r, "directorio", "Explorar el directorio") +
-        '</div><figure>' + document.getElementById("cartografia").innerHTML + '<figcaption>Perú · Referencia geográfica</figcaption></figure></div></section><div class="wrap demo-band"><div><span class="kicker">Orientación</span><h2>Colegiatura desde su departamento</h2><p>Conozca el papel del Consejo Departamental en la presentación de la solicitud.</p></div>' +
+        '</div><figure>' + document.getElementById("cartografia").innerHTML + '<figcaption><span class="map-key"></span> Departamentos con consejo del CPOL</figcaption></figure></div></section><div class="wrap demo-band"><div><span class="kicker">Orientación</span><h2>Colegiatura desde su departamento</h2><p>Conozca el papel del Consejo Departamental en la presentación de la solicitud.</p></div>' +
         demoLink(r, "colegiatura", "Consultar la guía", "btn line") +
         "</div>"
       );
@@ -348,33 +348,34 @@ function regionDetail(idx) {
     '<p class="small">Referencia consultada el 2 de diciembre de 2026.</p>'
   );
 }
-function directory() {
+function directory(slug) {
+  const selected = Math.max(0, regiones.findIndex(region => region[1] === slug));
   return (
     '<div class="wrap inner">' +
     pageIntro(
       "Atlas del Colegio",
       "Directorio territorial",
-      "Elija uno de los consejos que aparecen en el directorio institucional consultado el 2 de diciembre de 2026.",
+      "Elija un consejo en el mapa o en la lista para abrir su ficha.",
     ) +
     '<div class="directory"><div><label class="field">Consejo Departamental<select id="region">' +
     regiones
-      .map(([name], i) => '<option value="' + i + '">' + name + "</option>")
+      .map(([name], i) => `<option value="${i}" ${i === selected ? "selected" : ""}>${name}</option>`)
       .join("") +
     '</select></label><div id="regionResult" class="region-result" aria-live="polite">' +
-    regionDetail(0) +
-    '</div></div><figure>' + document.getElementById("cartografia").innerHTML + '<figcaption>La cartografía representa el territorio nacional.</figcaption></figure></div>' +
+    regionDetail(selected) +
+    '</div></div><figure>' + document.getElementById("cartografia").innerHTML + '<figcaption><span class="map-key"></span> Departamentos con consejo del CPOL</figcaption></figure></div>' +
     source(fuentes.red, "Ver el directorio del Colegio") +
     "</div>"
   );
 }
-function demo(r, p) {
+function demo(r, p, slug) {
   const subpages = {
     colegiatura: () => guide(r),
     normativa: archive,
     lectura: () => article(r),
     seguimiento: () => lookup(p),
     habilitacion: () => lookup(p),
-    directorio: directory,
+    directorio: () => directory(slug),
   };
   return (
     '<div class="demo theme-' +

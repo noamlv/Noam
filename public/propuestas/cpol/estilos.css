@@ -1620,3 +1620,10 @@ body:has(.theme-territorial) {filter:grayscale(1);}
 body:has(.theme-territorial) .demo-bar,body:has(.theme-territorial) footer {background:#171717;}
 body:has(.theme-territorial) .demo-notice {color:#333;background:#f5f5f5;}
 .tile-territorial .shot {background:#e6e6e6;}
+
+.mapa-peru a {cursor:pointer;text-decoration:none;}
+.mapa-peru a:hover text,.mapa-peru a:focus-visible text {text-decoration:underline;}
+.mapa-peru a:focus-visible {outline:2px solid #222;outline-offset:2px;}
+.map-key {display:inline-block;width:.8em;height:.8em;background:#262626;margin-right:.3em;}
+.atlas-grid figure .mapa-peru {max-height:450px;}
+.directory figure .mapa-peru {height:auto;max-height:385px;}
