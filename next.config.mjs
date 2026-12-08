@@ -1,4 +1,5 @@
 const isProduction = process.env.NODE_ENV === "production";
+const directoryPages = ["propuestas/cpol", "unodc", "unodc/momento-2", "unodc/momento-3"];
 
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -34,7 +35,7 @@ if (isProduction) {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
-  // CPOL resolves its static assets relative to the directory URL in the letter.
+  // Keep published directory URLs while preserving slash-free app routes.
   skipTrailingSlashRedirect: true,
   ...(process.env.NOAM_STANDALONE === "true" ? { output: "standalone" } : {}),
   typescript: {
@@ -45,13 +46,13 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      {
-        source: "/:proposal(propuestas/cpol$)",
-        destination: "/propuestas/cpol/",
+      ...directoryPages.map((path) => ({
+        source: `/:directory(${path}$)`,
+        destination: `/${path}/`,
         permanent: true
-      },
+      })),
       {
-        source: "/:path((?!propuestas/cpol/$).+)/",
+        source: `/:path((?!${directoryPages.map((path) => path + "/$").join("|")}).+)/`,
         destination: "/:path",
         permanent: true
       },
@@ -133,7 +134,7 @@ const nextConfig = {
     ];
   },
   async rewrites() {
-    return [{ source: "/propuestas/cpol/", destination: "/propuestas/cpol/index.html" }];
+    return directoryPages.map((path) => ({ source: `/${path}/`, destination: `/${path}/index.html` }));
   },
   async headers() {
     return [

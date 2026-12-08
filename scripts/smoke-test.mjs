@@ -41,6 +41,16 @@ assert.equal(cpolRedirect.status, 308);
 assert.equal(new URL(cpolRedirect.headers.get("location"), baseUrl).pathname, cpolPath);
 assert.equal((await get(cpolPath + "js/propuesta.js")).status, 200);
 
+for (const [path, title] of [
+  ["/unodc/", "Del riesgo a la respuesta estatal"],
+  ["/unodc/momento-2/", "Vulnerabilidades institucionales"],
+  ["/unodc/momento-3/", "Analítica de redes e inteligencia artificial"]
+]) {
+  const deck = await get(path);
+  assert.equal(deck.status, 200, path);
+  assert.ok((await deck.text()).includes("<title>" + title), path);
+}
+
 const publicPages = [
   ["/dataperu/analisis", "Análisis por tema"],
   ["/barometro-ciudadano", "Barómetro ciudadano"],
