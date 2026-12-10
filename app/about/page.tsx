@@ -124,9 +124,8 @@ export default function AboutPage() {
                 {noamProfile.publicLeadership.map((item) => <li key={item} className="py-4 text-sm leading-6 text-ink/72 first:pt-0 last:pb-0">{item}</li>)}
               </ul>
             </article>
+            <ProfileTeaching recent />
           </div>
-
-          <div className="mt-12"><ProfileTeaching recent /></div>
 
           <div className="mt-12 border-t border-border pt-8">
             <Eyebrow>Áreas de trabajo</Eyebrow>

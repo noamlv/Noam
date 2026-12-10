@@ -80,7 +80,14 @@ export default function CvPage() {
       </Section>
 
       <Section>
-        <Container><ProfileTeaching /></Container>
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-[0.36fr_1fr] lg:gap-20">
+            <Heading size="lg">Docencia y ponencias</Heading>
+            <div className="grid gap-px overflow-hidden rounded-md border border-border bg-border md:grid-cols-2">
+              <ProfileTeaching />
+            </div>
+          </div>
+        </Container>
       </Section>
 
       <Section>
