@@ -6,6 +6,12 @@ import { pucpTeaching, type TeachingRole } from "@/lib/pucp-teaching";
 type Entry = { title: string; institution: string; href?: string; role: TeachingRole; periods: string[] };
 
 const teaching: Entry[] = [
+  {
+    title: "Políticas públicas en la era de la inteligencia artificial",
+    institution: "Universidad del Pacífico",
+    role: "Clases",
+    periods: ["2026", "2025"]
+  },
   ...courses.map((c): Entry => ({
     title: c.title, institution: c.institution, href: c.href, role: "Clases", periods: [String(c.year)]
   })),
@@ -22,7 +28,7 @@ function inPeriod(from: number, to: number) {
     return periods.length ? [{ ...e, periods }] : [];
   }).sort((a, b) => Number(b.periods[0].slice(0, 4)) - Number(a.periods[0].slice(0, 4))
     || Number(Boolean(b.href)) - Number(Boolean(a.href))
-    || b.periods[0].localeCompare(a.periods[0]) || a.title.localeCompare(b.title, "es"));
+    || a.title.localeCompare(b.title, "es"));
 }
 
 function EntryTitle({ entry }: { entry: Entry }) {
