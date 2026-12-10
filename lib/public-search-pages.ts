@@ -1,9 +1,11 @@
 import type { SearchEntry, SearchKind } from "@/lib/search-core";
 import { courses } from "@/lib/courses";
+import { talks } from "@/lib/profile-resources";
 
 type PublicPage = [href: string, title: string, description: string, kind: SearchKind];
 
 const pages: PublicPage[] = [
+  ...talks.map((talk): PublicPage => [talk.href, talk.title, "Ponencia de Noam López Villanes. " + talk.context + ".", "evidence"]),
   ["/cursos", "Cursos de Noam López Villanes", "Presentaciones de clase con notas y fuentes.", "evidence"],
   ...courses.map((course): PublicPage => [course.href, course.title, course.program + ". " + course.description, "evidence"]),
   ["/", "NOAM: análisis de datos para gobiernos y empresas", "Consultoría, estudios y herramientas para decisiones públicas y territoriales.", "solution"],

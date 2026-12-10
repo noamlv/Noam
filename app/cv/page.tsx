@@ -3,6 +3,7 @@ import NextLink from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button, Container, Eyebrow, Heading, Section } from "@/components/ui";
 import { noamProfile } from "@/lib/profile";
+import { profilePreviewLimit, profileResourceGroups } from "@/lib/profile-resources";
 import { breadcrumbJsonLd, buildMetadata, personJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -68,12 +69,27 @@ export default function CvPage() {
               <article className="bg-canvas p-6 md:p-8">
                 <h2 className="text-lg font-medium text-ink">Investigación y proyectos recientes</h2>
                 <ul className="mt-6 divide-y divide-border">{noamProfile.researchAndTeaching.map((item) => <li key={item} className="py-4 text-sm leading-6 text-ink/70 first:pt-0 last:pb-0">{item}</li>)}</ul>
-                <NextLink href="/cursos" className="mt-6 inline-block font-medium text-rust hover:underline">Ver cursos y clases</NextLink>
               </article>
               <article className="bg-canvas p-6 md:p-8">
                 <h2 className="text-lg font-medium text-ink">Dirección pública</h2>
                 <ul className="mt-6 divide-y divide-border">{noamProfile.publicLeadership.map((item) => <li key={item} className="py-4 text-sm leading-6 text-ink/70 first:pt-0 last:pb-0">{item}</li>)}</ul>
               </article>
+              {profileResourceGroups.map((group) => (
+                <section key={group.id} id={group.id} aria-labelledby={group.id + "-titulo"} className="scroll-mt-24 bg-canvas p-6 md:p-8">
+                  <h2 id={group.id + "-titulo"} className="text-lg font-medium text-ink">{group.heading}</h2>
+                  <ul className="mt-5 space-y-5">
+                    {group.entries.slice(0, profilePreviewLimit).map((entry) => (
+                      <li key={entry.href}>
+                        <a href={entry.href} className="font-medium leading-6 text-rust underline decoration-rust/40 underline-offset-4 hover:decoration-current">{entry.title}</a>
+                        <p className="mt-2 text-sm leading-6 text-muted">{entry.context}</p>
+                      </li>
+                    ))}
+                  </ul>
+                  {group.entries.length > profilePreviewLimit && (
+                    <NextLink href={group.href} className="mt-6 inline-block text-sm font-medium text-rust hover:underline">{group.more}</NextLink>
+                  )}
+                </section>
+              ))}
             </div>
           </div>
         </Container>

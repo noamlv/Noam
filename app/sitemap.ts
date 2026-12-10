@@ -13,6 +13,7 @@ import { deliverableSamples } from "@/lib/deliverable-samples";
 import { briefEditions } from "@/lib/brief";
 import { analysisLibrary } from "@/lib/analysis-library";
 import { courses } from "@/lib/courses";
+import { profilePreviewLimit, talks } from "@/lib/profile-resources";
 
 export const revalidate = 3600;
 
@@ -81,6 +82,8 @@ const staticRoutes = [
   "/terms",
   "/transparency",
   "/cv",
+  ...talks.map((talk) => talk.href),
+  ...(talks.length > profilePreviewLimit ? ["/cv/ponencias"] : []),
   "/cursos",
   ...courses.map((course) => course.href),
   "/en"

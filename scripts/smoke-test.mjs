@@ -412,6 +412,9 @@ assert.ok(aboutPage.body.includes("linkedin.com/in/noamlv"), "Sobre NOAM debe pu
 assert.ok(aboutPage.body.includes('"@type":"Person"'), "Sobre NOAM debe publicar schema Person");
 
 const cvPage = await expectHtml("/cv", "Versión pública resumida");
+for (const id of ["cursos-y-clases", "ponencias"]) {
+  assert.ok(cvPage.body.includes(`id="${id}"`), `El perfil debe mostrar el bloque ${id}`);
+}
 assert.ok(cvPage.body.includes("/docs/noam-cv-public.pdf"), "El perfil debe enlazar el CV público");
 assert.ok(!cvPage.body.includes("/docs/noam-cv.pdf"), "El perfil no debe enlazar el expediente histórico");
 
