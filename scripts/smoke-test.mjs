@@ -42,6 +42,7 @@ assert.equal(new URL(cpolRedirect.headers.get("location"), baseUrl).pathname, cp
 assert.equal((await get(cpolPath + "js/propuesta.js")).status, 200);
 
 for (const [path, title] of [
+  ["/cursos/crimen-poder-y-estado/", "Crimen, poder y Estado: la inseguridad que vive el Perú"],
   ["/unodc/", "Del riesgo a la respuesta estatal"],
   ["/unodc/momento-2/", "Vulnerabilidades institucionales"],
   ["/unodc/momento-3/", "Analítica de redes e inteligencia artificial"]
@@ -52,6 +53,7 @@ for (const [path, title] of [
 }
 
 const publicPages = [
+  ["/cursos", "Abrir presentación"],
   ["/dataperu/analisis", "Análisis por tema"],
   ["/barometro-ciudadano", "Barómetro ciudadano"],
   ["/analisis", "Explora los análisis por tema"],

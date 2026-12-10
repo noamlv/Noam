@@ -68,6 +68,7 @@ export default function CvPage() {
               <article className="bg-canvas p-6 md:p-8">
                 <h2 className="text-lg font-medium text-ink">Investigación y proyectos recientes</h2>
                 <ul className="mt-6 divide-y divide-border">{noamProfile.researchAndTeaching.map((item) => <li key={item} className="py-4 text-sm leading-6 text-ink/70 first:pt-0 last:pb-0">{item}</li>)}</ul>
+                <NextLink href="/cursos" className="mt-6 inline-block font-medium text-rust hover:underline">Ver cursos y clases</NextLink>
               </article>
               <article className="bg-canvas p-6 md:p-8">
                 <h2 className="text-lg font-medium text-ink">Dirección pública</h2>

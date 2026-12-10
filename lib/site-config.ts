@@ -20,6 +20,7 @@ export const siteConfig = {
     { href: "/dataperu", label: "DataPerú" },
     { href: "/electoral", label: "Electoral" },
     { href: "/evidence", label: "Evidencia" },
+    { href: "/cursos", label: "Cursos" },
     { href: "/about", label: "NOAM" }
   ]
 } as const;

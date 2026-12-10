@@ -12,6 +12,7 @@ import { siteConfig } from "@/lib/site-config";
 import { deliverableSamples } from "@/lib/deliverable-samples";
 import { briefEditions } from "@/lib/brief";
 import { analysisLibrary } from "@/lib/analysis-library";
+import { courses } from "@/lib/courses";
 
 export const revalidate = 3600;
 
@@ -80,6 +81,8 @@ const staticRoutes = [
   "/terms",
   "/transparency",
   "/cv",
+  "/cursos",
+  ...courses.map((course) => course.href),
   "/en"
 ];
 

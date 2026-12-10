@@ -1,8 +1,11 @@
 import type { SearchEntry, SearchKind } from "@/lib/search-core";
+import { courses } from "@/lib/courses";
 
 type PublicPage = [href: string, title: string, description: string, kind: SearchKind];
 
 const pages: PublicPage[] = [
+  ["/cursos", "Cursos de Noam López Villanes", "Presentaciones de clase con notas y fuentes.", "evidence"],
+  ...courses.map((course): PublicPage => [course.href, course.title, course.program + ". " + course.description, "evidence"]),
   ["/", "NOAM: análisis de datos para gobiernos y empresas", "Consultoría, estudios y herramientas para decisiones públicas y territoriales.", "solution"],
   ["/about", "Sobre NOAM", "Consultoría para gobiernos y empresas, equipo y trayectoria de Noam López.", "solution"],
   ["/cv", "Noam López: trayectoria y CV", "Perfil profesional, experiencia en políticas públicas y currículo descargable.", "evidence"],
