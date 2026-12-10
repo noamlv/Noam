@@ -6,7 +6,10 @@ import NextLink from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button, Container, Eyebrow, Heading, Section } from "@/components/ui";
 import { noamProfile } from "@/lib/profile";
+import { ProfileTeaching } from "@/components/content/profile-teaching";
 import { breadcrumbJsonLd, buildMetadata, personJsonLd } from "@/lib/seo";
+
+export const revalidate = 86400;
 
 export const metadata = buildMetadata({
   title: "Sobre NOAM | Dirección y principios",
@@ -122,6 +125,8 @@ export default function AboutPage() {
               </ul>
             </article>
           </div>
+
+          <div className="mt-12"><ProfileTeaching recent /></div>
 
           <div className="mt-12 border-t border-border pt-8">
             <Eyebrow>Áreas de trabajo</Eyebrow>

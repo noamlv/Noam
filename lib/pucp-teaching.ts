@@ -1,0 +1,33 @@
+// Public course titles, teaching roles and academic terms only.
+export type TeachingRole = "Clases" | "Asesorías" | "Prácticas";
+export const pucpTeaching: ReadonlyArray<readonly [string, TeachingRole, readonly string[]]> = [
+  ["Seminario de investigación 2","Asesorías",["2026-2","2026-1","2025-2","2025-1","2024-1","2021-2","2021-1","2020-2","2020-1"]],
+  ["Proyecto final 3","Asesorías",["2026-2","2026-1","2024-2","2023-2"]],
+  ["Análisis cuantitativo para la toma de decisiones","Clases",["2026-2","2026-1","2025-2","2024-2","2024-1","2023-2"]],
+  ["Técnicas de análisis sociológico","Clases",["2026-2"]],
+  ["Seminario de investigación 1","Asesorías",["2026-1","2025-2","2022-2","2022-1"]],
+  ["Estudio individual","Asesorías",["2024-2","2024-1","2023-1","2022-1","2021-2"]],
+  ["Proyecto final 2","Asesorías",["2024-1"]],
+  ["Proyecto final 1","Asesorías",["2023-2"]],
+  ["Estadística para el sector público","Clases",["2023-1","2022-1","2020-1","2018-2","2018-1","2017-2"]],
+  ["Seminario de tesis 2","Asesorías",["2023-1"]],
+  ["Proyecto final 3","Clases",["2022-2","2022-1","2022-0","2021-1","2021-0","2020-2","2020-0","2019-0","2018-2"]],
+  ["Proyecto final 2","Clases",["2022-1","2021-2","2020-2","2020-1","2019-2","2018-2","2018-1"]],
+  ["Proyecto final 1","Clases",["2021-2","2021-1","2020-1","2019-2","2019-1","2017-2"]],
+  ["Seminario de política sectorial","Clases",["2021-2","2020-2","2017-2"]],
+  ["Taller especial de investigación","Asesorías",["2019-2","2019-1","2017-1"]],
+  ["Investigación en gestión pública","Clases",["2019-2","2017-1"]],
+  ["Seminario de investigación 1","Clases",["2019-2","2016-2"]],
+  ["Aspectos político criminales frente a la corrupción","Clases",["2018-2"]],
+  ["Herramientas cuantitativas para el estudio del crimen","Clases",["2018-2","2017-2"]],
+  ["Metodología para la investigación criminológica","Clases",["2018-2"]],
+  ["Estadística para el análisis político","Clases",["2018-1","2017-1","2016-1","2015-1"]],
+  ["Seminario de tesis I","Clases",["2017-1"]],
+  ["Seminario de investigación 2","Clases",["2017-0"]],
+  ["Estadística para el análisis político 2","Clases",["2016-2"]],
+  ["Taller de metodología","Clases",["2016-2"]],
+  ["Estadística II","Clases",["2015-2","2015-1"]],
+  ["Seminario de tema 1 en psicología social","Clases",["2015-2"]],
+  ["Temas en políticas públicas y gestión pública 3","Clases",["2015-1"]],
+  ["Estadística para el análisis político 2","Prácticas",["2013-1","2012-2"]]
+];

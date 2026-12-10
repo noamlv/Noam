@@ -22,6 +22,14 @@ export const noamProfile = {
     "Investigador asociado, PULSO PUCP",
     "Profesor y coordinador académico, Escuela de Gobierno y Políticas Públicas de la PUCP"
   ],
+  otherProjects: [
+    "Consultor de CONCYTEC en prioridades de investigación sobre criminalidad violenta (2026)",
+    "Evaluación del proyecto de prevención de la trata de personas, Gobierno Regional del Cusco (2025)",
+    "Análisis estadístico para el Observatorio del Deporte Peruano, IPD (2025)",
+    "Consultoría sobre minería ilegal, John Jay College of Criminal Justice (2025)",
+    "Comisión de Defensa Nacional del Congreso de la República (2024–2025)",
+    "Asistente de investigación, UNODC (2010–2012)"
+  ],
   publicLeadership: [
     "Ex Director de Investigación Socioeconómica Laboral, MTPE",
     "Ex Director de Gestión del Conocimiento para la Seguridad, MININTER",

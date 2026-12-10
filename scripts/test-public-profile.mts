@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { noamProfile } from "../lib/profile.ts";
+import { pucpTeaching } from "../lib/pucp-teaching.ts";
 
 const root = process.cwd();
 const sourcePath = path.join(root, "content/profile/noam-cv-public.md");
@@ -35,4 +36,12 @@ assert.ok(noamProfile.researchAndTeaching.length >= 4);
 assert.ok(noamProfile.publicLeadership.length >= 3);
 assert.doesNotMatch(publicCvPage, /fullCvPdf|noam-cv\.pdf/, "La página pública no debe enlazar el expediente histórico");
 
-console.log("Perfil público OK: credenciales estructuradas, PDF liviano y sin datos sensibles");
+for (const [title, role, terms] of pucpTeaching) {
+  assert.ok(title.trim() && ["Clases", "Asesorías", "Prácticas"].includes(role));
+  assert.equal(terms.length, new Set(terms).size);
+  assert.ok(terms.every((term) => /^\d{4}-[012]$/.test(term)));
+}
+assert.ok(pucpTeaching.some(([title, role, terms]) =>
+  title === "Estadística para el análisis político 2" && role === "Prácticas" && terms.includes("2012-2")));
+assert.doesNotMatch(publicCvPage, /Experiencia seleccionada/);
+console.log("Perfil público OK: historial docente, PDF liviano y sin datos sensibles");

@@ -3,7 +3,7 @@ import NextLink from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button, Container, Eyebrow, Heading, Section } from "@/components/ui";
 import { noamProfile } from "@/lib/profile";
-import { profilePreviewLimit, profileResourceGroups } from "@/lib/profile-resources";
+import { ProfileTeaching } from "@/components/content/profile-teaching";
 import { breadcrumbJsonLd, buildMetadata, personJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -64,35 +64,23 @@ export default function CvPage() {
       <Section className="border-y border-border bg-panel/45">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.36fr_1fr] lg:gap-20">
-            <div><Eyebrow>Trayectoria</Eyebrow><Heading size="lg">Experiencia seleccionada</Heading><p className="mt-5 max-w-sm text-sm leading-6 text-ink/60">Una síntesis orientada a las capacidades que hoy convergen en NOAM.</p></div>
+            <Heading size="lg">Experiencia laboral</Heading>
             <div className="grid gap-px overflow-hidden rounded-md border border-border bg-border md:grid-cols-2">
               <article className="bg-canvas p-6 md:p-8">
-                <h2 className="text-lg font-medium text-ink">Investigación y proyectos recientes</h2>
-                <ul className="mt-6 divide-y divide-border">{noamProfile.researchAndTeaching.map((item) => <li key={item} className="py-4 text-sm leading-6 text-ink/70 first:pt-0 last:pb-0">{item}</li>)}</ul>
+                <h2 className="text-lg font-medium text-ink">Investigación y proyectos</h2>
+                <ul className="mt-6 divide-y divide-border">{[...noamProfile.researchAndTeaching, ...noamProfile.otherProjects].map((item) => <li key={item} className="py-4 text-sm leading-6 text-ink/70 first:pt-0 last:pb-0">{item}</li>)}</ul>
               </article>
               <article className="bg-canvas p-6 md:p-8">
                 <h2 className="text-lg font-medium text-ink">Dirección pública</h2>
                 <ul className="mt-6 divide-y divide-border">{noamProfile.publicLeadership.map((item) => <li key={item} className="py-4 text-sm leading-6 text-ink/70 first:pt-0 last:pb-0">{item}</li>)}</ul>
               </article>
-              {profileResourceGroups.map((group) => (
-                <section key={group.id} id={group.id} aria-labelledby={group.id + "-titulo"} className="scroll-mt-24 bg-canvas p-6 md:p-8">
-                  <h2 id={group.id + "-titulo"} className="text-lg font-medium text-ink">{group.heading}</h2>
-                  <ul className="mt-5 space-y-5">
-                    {group.entries.slice(0, profilePreviewLimit).map((entry) => (
-                      <li key={entry.href}>
-                        <a href={entry.href} className="font-medium leading-6 text-rust underline decoration-rust/40 underline-offset-4 hover:decoration-current">{entry.title}</a>
-                        <p className="mt-2 text-sm leading-6 text-muted">{entry.context}</p>
-                      </li>
-                    ))}
-                  </ul>
-                  {group.entries.length > profilePreviewLimit && (
-                    <NextLink href={group.href} className="mt-6 inline-block text-sm font-medium text-rust hover:underline">{group.more}</NextLink>
-                  )}
-                </section>
-              ))}
             </div>
           </div>
         </Container>
+      </Section>
+
+      <Section>
+        <Container><ProfileTeaching /></Container>
       </Section>
 
       <Section>
