@@ -1,5 +1,5 @@
 const isProduction = process.env.NODE_ENV === "production";
-const directoryPages = ["propuestas/cpol", "unodc", "unodc/momento-2", "unodc/momento-3", "cursos/crimen-poder-y-estado"];
+const directoryPages = ["propuestas/cpol", "unodc", "unodc/momento-2", "unodc/momento-3", "cursos/crimen-poder-y-estado", "cursos/crimen-poder-y-estado/preguntas", "cursos/crimen-poder-y-estado/preguntas/panel"];
 
 const contentSecurityPolicy = [
   "default-src 'self'",
