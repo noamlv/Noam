@@ -26,6 +26,15 @@ async function panel(clave: string, accion: string, id: string | null = null, re
 const unavailable = () => reply({error:'No se pudo conectar con el aula. Vuelve a intentarlo.'},503);
 
 export async function GET(req: NextRequest) {
+  if (req.nextUrl.searchParams.get('vista') === 'publica') {
+    try {
+      const data = await rpc('bg_aula_muro', {});
+      return NextResponse.json(data, {headers: {
+        'Cache-Control': 'no-store',
+        'Vercel-CDN-Cache-Control': 'public, s-maxage=2',
+      }});
+    } catch { return unavailable(); }
+  }
   const key=req.cookies.get(cookie)?.value;
   if (!key) return reply({error:'Se necesita acceso docente.'},401);
   try {
@@ -53,7 +62,8 @@ export async function POST(req: NextRequest) {
     if(body.accion==='enviar'){
       if(!allowRequest(req.headers,'bg-aula-send',250,60000))return reply({error:'Espera un momento y vuelve a intentarlo.'},429);
       if(!uuid.test(body.envio)||!uuid.test(body.visitante)||typeof body.nombre!=='string'||typeof body.pregunta!=='string')return reply({error:'Revisa tu pregunta.'},400);
-      const data=await rpc('bg_aula_enviar',{p_envio:body.envio,p_visitante:body.visitante,p_nombre:body.nombre,p_pregunta:body.pregunta});
+      const operation = body.publica === true ? 'bg_aula_publicar' : 'bg_aula_enviar';
+      const data=await rpc(operation,{p_envio:body.envio,p_visitante:body.visitante,p_nombre:body.nombre,p_pregunta:body.pregunta});
       if(data.estado==='espera')return reply({error:'Espera unos segundos antes de enviar otra pregunta.'},429);
       return data.estado==='recibida'?reply({estado:'recibida'}):reply({error:'Escribe entre 3 y 420 caracteres. El nombre admite hasta 48.'},400);
     }

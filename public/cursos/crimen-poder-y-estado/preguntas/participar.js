@@ -25,11 +25,11 @@ ask.addEventListener('submit',async event=>{
   const data=retry||{nombre,pregunta,envio:crypto.randomUUID()};retry=data;save(data);
   send.disabled=true;send.textContent='Enviando…';message.textContent='';ask.setAttribute('aria-busy','true');
   try{
-    const response=await fetch(base,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,visitante:visitor,accion:'enviar'}),signal:AbortSignal.timeout(12000)});
+    const response=await fetch(base,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,visitante:visitor,accion:'enviar',publica:ask.dataset.visibilidad==='publica'}),signal:AbortSignal.timeout(12000)});
     const result=await response.json();if(!response.ok||result.estado!=='recibida')throw Error(result.error||'No se pudo confirmar el envío.');
     retry=null;save({nombre,pregunta:''});field.value='';update();
     document.querySelector('#compose').hidden=true;const done=document.querySelector('#sent');done.hidden=false;done.focus();
   }catch(error){message.classList.add('error');message.textContent=error.name==='TypeError'||error.name==='TimeoutError'?'No se pudo confirmar el envío. Tu pregunta sigue aquí para volver a intentarlo.':error.message;}
-  finally{send.disabled=false;send.textContent='Enviar pregunta';ask.removeAttribute('aria-busy');}
+  finally{send.disabled=false;send.textContent='Publicar pregunta';ask.removeAttribute('aria-busy');}
 });
 document.querySelector('#again').onclick=()=>{document.querySelector('#sent').hidden=true;document.querySelector('#compose').hidden=false;field.focus();};

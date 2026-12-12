@@ -8,3 +8,7 @@
 .scan-aside a{font-weight:650;text-decoration:none}.scan-aside img{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated}
 @media(min-width:1250px){body:has(#board:not([hidden])) .shell{width:min(calc(100% - 80px),1360px)}.board-grid{grid-template-columns:minmax(0,1fr) 225px}}
 @media(max-width:760px){.board-grid{display:block}.scan-aside{position:static;display:inline-block;margin-top:15px;padding:7px 12px}.scan-aside img{display:none}.scan-aside span{font-size:0}.scan-aside span::after{content:"Abrir formulario de preguntas";font-size:15px}}
+
+.wall-link{margin:18px 0 0}
+.teacher-label{display:block;margin-top:10px;font-size:16px;font-weight:600;letter-spacing:0;color:var(--muted)}
+.qcard .text:last-child{margin-bottom:3px}
