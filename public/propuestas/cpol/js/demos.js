@@ -119,7 +119,7 @@ function demoHome(r) {
       return (
         '<section class="service-hero"><div class="wrap"><span class="kicker">Centro de orientación · Demo</span><h1>¿Qué necesitas hacer?</h1><label class="searchbox">' +
         icon("search") +
-        '<span class="sr">Buscar una tarea</span><input type="search" id="taskSearch" placeholder="Buscar colegiatura, expediente o habilitación"></label></div></section><section class="wrap service-tasks"><h2>Tareas disponibles</h2><div id="taskResults" aria-live="polite">' +
+        '<span class="sr">Buscar una tarea</span><input type="search" id="taskSearch" placeholder="Buscar colegiatura, expediente o habilitación"></label></div></section><section class="wrap service-tasks"><div class="service-entry"><h2>Tareas disponibles</h2><a class="btn" href="aplicativo/">Abrir padrón y colegiatura digital →</a></div><div id="taskResults" aria-live="polite">' +
         taskResults(r, "") +
         "</div></section>"
       );

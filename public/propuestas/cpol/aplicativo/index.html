@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>CPOL · Demostración del portal de servicios</title>
+    <meta name="description" content="Explora cómo cada filial registra una colegiatura y revisa el pago hasta que el Consejo Nacional asigna el número y la habilitación aparece en la consulta pública." />
+    <meta property="og:title" content="Colegio de Politólogos del Perú · Demostración de servicios digitales" />
+    <meta property="og:description" content="Consulta el padrón y prueba dos casos de colegiatura desde la gestión departamental hasta el registro nacional. Una propuesta de NOAM." />
+    <meta property="og:url" content="https://noam.pe/propuestas/cpol/aplicativo/" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="portal.css" />
+    <script defer src="filiales.js"></script>
+    <script defer src="portal.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap mast">
+        <a
+          class="brand"
+          href="#consulta"
+          aria-label="Colegio de Politólogos del Perú · Inicio"
+        >
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <defs><path id="arch" d="M10,53a40,40 0 1,1 80,0" /></defs>
+            <g fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="50" cy="50" r="48" />
+              <circle cx="50" cy="50" r="34" />
+            </g>
+            <g fill="currentColor" text-anchor="middle" font-weight="bold">
+              <text font-size="9.1" letter-spacing=".18">
+                <textPath href="#arch" startOffset="50%">
+                  COLEGIO DE POLITÓLOGOS DEL PERÚ
+                </textPath>
+              </text>
+              <path
+                d="M22 37 50 23 78 37H22M24 38h52v1.8H24zm2 30h48v2H26zm2-4h9v2h-9zm12 0h9v2h-9zm12 0h9v2h-9zm12 0h9v2h-9z"
+              />
+              <text
+                x="50"
+                y="62"
+                font-family="Georgia,serif"
+                font-size="29"
+                textLength="53"
+                lengthAdjust="spacingAndGlyphs"
+              >
+                CPOL
+              </text>
+              <text x="50" y="93" font-size="11">2024</text>
+            </g>
+          </svg>
+          <span>Colegio de Politólogos<br />del Perú <small class="demoLabel">Demo</small></span>
+        </a>
+        <nav aria-label="Principal">
+          <a href="#consulta">Consulta pública</a>
+          <a href="#colegiatura">Colegiatura</a>
+        </nav>
+        <a href="#gestion" class="internal"></a>
+      </div>
+    </header>
+    <main id="app"></main>
+    <footer class="wrap">
+      <span>CPOL · Demostración con datos ficticios</span
+      ><button class="link" data-action="reset">Reiniciar demostración</button>
+    </footer>
+    <dialog aria-labelledby="dialogTitle"></dialog>
+    <div role="status" id="toast"></div>
+  </body>
+</html>

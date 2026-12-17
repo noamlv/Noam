@@ -1010,9 +1010,17 @@ details p {
 .service-tasks {
   padding-block: 32px 45px;
 }
+.service-entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
 .service-tasks h2 {
   font-size: 2.2rem;
-  margin-bottom: 16px;
+  margin: 0;
 }
 #taskResults {
   display: grid;
