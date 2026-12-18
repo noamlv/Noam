@@ -1,0 +1,100 @@
+{
+  "logo": "jne.png",
+  "institucion": "Jurado Nacional de Elecciones",
+  "lugar": "Perú",
+  "anio": 2026,
+  "fecha": "2026-12-17",
+  "fecha_visible": "17 de diciembre de 2026",
+  "proceso": "Elecciones regionales y municipales 2026",
+  "titulo": "Amenazas y extorsión contra candidatos",
+  "bajada": "Seis informes sobre las condiciones de campaña en el Perú, con un mapa de 108 episodios y entrevistas en 14 regiones.",
+  "imagen": "campana-1250.webp",
+  "imagen_movil": "campana-700.webp",
+  "alt": "Ilustración de una candidata ante los micrófonos, un teléfono con un mensaje y un afiche de campaña.",
+  "mapa": "peru.webp",
+  "fuentes": [
+    {
+      "archivo": "enapres.html",
+      "fuente": "INEI / ENAPRES",
+      "titulo": "Victimización por extorsión",
+      "descripcion": "Personas que sufrieron extorsión o un intento de extorsión en el Perú urbano.",
+      "periodo": "2012 a 2025"
+    },
+    {
+      "archivo": "denuncias-sidpol.html",
+      "fuente": "MININTER / PNP / SIDPOL",
+      "titulo": "Denuncias por extorsión",
+      "descripcion": "Modalidades de extorsión, lugar del hecho y tiempo hasta el registro policial.",
+      "periodo": "Enero de 2019 a octubre de 2026"
+    },
+    {
+      "archivo": "alertas-jne.html",
+      "fuente": "JNE / DNEECT",
+      "titulo": "Alertas contra actores políticos",
+      "descripcion": "Amenazas, ataques y extorsiones reportados durante y después de la campaña.",
+      "periodo": "Marzo a noviembre de 2026"
+    },
+    {
+      "archivo": "prevencope.html",
+      "fuente": "JNE / PREVENCOPE",
+      "titulo": "Riesgos electorales",
+      "descripcion": "Riesgos registrados en las elecciones generales y en las ERM de 2026.",
+      "periodo": "Corte al 17 de noviembre de 2026"
+    },
+    {
+      "archivo": "casos-campana.html",
+      "fuente": "JNE / Análisis integrado",
+      "titulo": "Amenazas, extorsión y ataques en las ERM 2026",
+      "descripcion": "Mapa nacional de 108 episodios y análisis de los pedidos de dinero y las presiones sobre las candidaturas.",
+      "periodo": "Mayo a noviembre de 2026"
+    },
+    {
+      "archivo": "entrevistas.html",
+      "fuente": "JNE / Entrevistas",
+      "titulo": "Amenazas y decisiones de campaña en las ERM 2026",
+      "descripcion": "Cómo respondieron los equipos de campaña y las autoridades a las amenazas. Entrevistas en 14 regiones.",
+      "periodo": "Corte al 16 de diciembre de 2026"
+    }
+  ],
+  "serie": {
+    "titulo": "Denuncias por extorsión",
+    "periodo": "Enero a octubre de cada año",
+    "unidad": "Denuncias únicas",
+    "fuente": "MININTER / PNP / SIDPOL",
+    "valores": [
+      [
+        2019,
+        2994
+      ],
+      [
+        2020,
+        2188
+      ],
+      [
+        2021,
+        3281
+      ],
+      [
+        2022,
+        11579
+      ],
+      [
+        2023,
+        18082
+      ],
+      [
+        2024,
+        18031
+      ],
+      [
+        2025,
+        23494
+      ],
+      [
+        2026,
+        17978
+      ]
+    ]
+  },
+  "indice_bajo_demanda": true
+}

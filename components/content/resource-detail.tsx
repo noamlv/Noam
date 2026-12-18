@@ -52,6 +52,16 @@ export async function ResourceDetail({ item, body, parentLabel, parentHref }: Re
                 </div>
               ) : null}
               {item.outcome ? <p className="mt-7 max-w-2xl border-l border-[#d9a48f] pl-4 text-sm font-medium leading-6 text-white/78">{item.outcome}</p> : null}
+              {isInstitutionalCase && item.resources?.length ? (
+                <nav aria-label="Publicaciones del estudio" className="mt-7 flex flex-wrap gap-3">
+                  {item.resources.map((link, index) => (
+                    <a key={link.href} href={link.href}
+                      className={`inline-flex items-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-offset-4 ${index === 0 ? "bg-white text-ink border-white hover:bg-[#ffe5d9]" : "border-white/40 text-white hover:border-white"}`}>
+                      {link.label}<ArrowRight className="h-4 w-4" aria-hidden />
+                    </a>
+                  ))}
+                </nav>
+              ) : null}
               {isInstitutionalCase ? (
                 <dl className="mt-9 grid gap-px overflow-hidden rounded-md border border-white/12 bg-white/12 sm:grid-cols-2">
                   {[

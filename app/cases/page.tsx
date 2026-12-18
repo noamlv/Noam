@@ -51,9 +51,9 @@ export default async function CasesPage() {
         <Container>
           <div className="grid gap-8 md:grid-cols-[0.58fr_1fr] md:items-end">
             <div><Eyebrow>Experiencia institucional</Eyebrow><Heading size="xl">Consultorías para instituciones públicas</Heading></div>
-            <p className="max-w-2xl text-sm leading-7 text-ink/68 md:justify-self-end">Tres encargos realizados como consultor independiente para entidades públicas. Las versiones abiertas describen problema, alcance, método y productos, pero no exponen información contractual reservada.</p>
+            <p className="max-w-2xl text-sm leading-7 text-ink/68 md:justify-self-end">Noam López Villanes realizó estas consultorías como profesional independiente. Cada ficha presenta el encargo, el método y los resultados que pueden compartirse.</p>
           </div>
-          <div className="mt-12 grid gap-4 lg:grid-cols-3">
+          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {institutionalCases.map((item, index) => <InstitutionalCaseCard key={item.url} item={item} index={index} />)}
           </div>
         </Container>

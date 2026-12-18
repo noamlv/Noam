@@ -126,7 +126,7 @@ export default async function HomePage() {
             <Heading size="xl">Nuestra experiencia</Heading>
             <Button href="/cases" variant="ghost" className="gap-2">Ver experiencias <ArrowRight className="h-4 w-4" aria-hidden /></Button>
           </div>
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {institutionalCases.map((item) => (
               <NextLink key={item.slug} href={item.url} className="group flex flex-col overflow-hidden rounded-lg border border-border bg-white transition-colors hover:border-rust">
                 <ResourceThumb item={item} className="h-32" />

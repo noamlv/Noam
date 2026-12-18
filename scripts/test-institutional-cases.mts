@@ -4,9 +4,9 @@ import assert from "node:assert/strict";
 import { getInstitutionalCases, getInstitutionalCasesForService } from "../lib/institutional-cases.ts";
 
 const cases = await getInstitutionalCases();
-assert.equal(cases.length, 3, "La vitrina institucional debe contener tres casos reales");
+assert.equal(cases.length, 4, "Se esperan cuatro consultorías institucionales");
 
-const expectedClients = new Set(["CONCYTEC", "Instituto Peruano del Deporte (IPD)", "Gobierno Regional del Cusco"]);
+const expectedClients = new Set(["Jurado Nacional de Elecciones (JNE)", "CONCYTEC", "Instituto Peruano del Deporte (IPD)", "Gobierno Regional del Cusco"]);
 
 for (const item of cases) {
   assert.ok(item.client && expectedClients.has(item.client), `Cliente institucional inesperado: ${item.client}`);
@@ -20,4 +20,10 @@ assert.equal((await getInstitutionalCasesForService("estudios-diagnosticos-evalu
 assert.equal((await getInstitutionalCasesForService("observatorios-sistemas-decision")).length, 1);
 assert.equal((await getInstitutionalCasesForService("ia-transformacion-gestion")).length, 0);
 
-console.log("Institutional cases OK: 3 casos, logos locales y relaciones de servicio verificadas");
+const jne = cases.find((item) => item.slug === "jne-erm-2026");
+assert.deepEqual(jne?.resources?.map((r) => r.href), ["/jne-2026/", "/jne-2026/fuentes.html"]);
+for (const resource of jne?.resources ?? []) {
+  const file = resource.href.endsWith("/") ? resource.href + "index.html" : resource.href;
+  assert.ok(fs.existsSync(path.join(process.cwd(), "public", file)), file);
+}
+console.log("Institutional cases OK: 4 casos, logos locales y relaciones de servicio verificadas");

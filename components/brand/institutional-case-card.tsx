@@ -29,11 +29,16 @@ export function InstitutionalCaseCard({ item, index, className, compact = false 
         <div className="mt-auto pt-8">
           {!compact ? <div className="flex items-start gap-2 border-t border-border pt-5 text-[10px] leading-5 text-muted">
             <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rust" aria-hidden />
-            <span>Versión pública sin entregables ni información reservada.</span>
+            <span>{item.resources?.length ? "Informes públicos y fuentes del estudio." : "Versión pública sin entregables ni información reservada."}</span>
           </div> : null}
           <NextLink href={item.url} className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors duration-200 hover:text-rust">
             Conocer el trabajo <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
           </NextLink>
+          {item.resources?.[0] && (
+            <a className="mt-3 flex w-fit items-center gap-2 text-sm font-medium text-rust hover:underline" href={item.resources[0].href}>
+              {item.resources[0].label} <ArrowRight className="h-4 w-4" aria-hidden />
+            </a>
+          )}
         </div>
       </div>
     </article>
