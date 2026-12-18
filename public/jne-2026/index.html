@@ -10,52 +10,48 @@
 <meta property="og:url" content="https://noam.pe/jne-2026/">
 <meta property="og:image" content="https://noam.pe/jne-2026/assets/trujillo.webp">
 <meta property="og:image:alt" content="Recreación con IA de dos personas que consultan un plano en Trujillo.">
-<link rel="stylesheet" href="assets/portal.css?v=20261218-2"><script>function indiceAnterior(){if(location.hash==="#fuentes")location.replace("fuentes.html")}indiceAnterior();addEventListener("hashchange",indiceAnterior)</script></head>
+<link rel="stylesheet" href="assets/portal.css?v=20261218-3"><script>function indiceAnterior(){if(location.hash==="#fuentes")location.replace("fuentes.html")}indiceAnterior();addEventListener("hashchange",indiceAnterior)</script></head>
 <body class="tema-editorial solo-portada"><a class="skip" href="fuentes.html">Ir a los informes</a>
 <header class="mast wrap"><div class="identidad"><img src="assets/jne.png" width="57" height="54" alt="Jurado Nacional de Elecciones"><span aria-hidden="true">Jurado Nacional de Elecciones</span></div><span class="edicion">Perú 2026</span></header>
 <main id="portada" class="wrap" tabindex="-1">
 <section class="hero" aria-labelledby="titular"><div class="copy"><p class="kicker">Elecciones regionales y municipales 2026</p><h1 id="titular">Amenazas y extorsión contra candidatos</h1><p class="bajada">Seis informes sobre las condiciones de campaña en el Perú, con un mapa de 108 episodios y entrevistas en 14 regiones.</p><a class="boton" href="fuentes.html">Ver informes</a></div>
-<figure class="arte">
-  <img src="assets/trujillo.webp" width="1536" height="1024" fetchpriority="high" alt="Recreación de una escena en Trujillo. Dos personas consultan un plano antes de una reunión.">
-  <img class="segunda" src="assets/lima-norte.webp" width="1536" height="1024" alt="Recreación de una reunión al aire libre en Lima Norte. Una vecina levanta la mano para intervenir.">
-  <figcaption>Recreación con IA</figcaption>
-  <button class="reproduccion" type="button" hidden>
-    <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
-      <path class="pausa" d="M4 2h3v12H4zm5 0h3v12H9z"/>
-      <path class="inicio" d="M4 2v12l10-6z"/>
-    </svg>
-  </button>
+<figure class="arte" aria-label="Escenas de campaña recreadas con inteligencia artificial">
+  <img src="assets/trujillo.webp" width="1536" height="1024" fetchpriority="high" alt="Dos personas consultan un plano antes de una reunión en Trujillo.">
+  <img src="assets/lima-norte.webp" width="1536" height="1024" alt="Una vecina levanta la mano en una reunión al aire libre en Lima Norte.">
+  <img src="assets/huanchaco.webp" width="1536" height="1024" alt="Una mujer escucha a una vendedora de frutas en un mercado de Huanchaco.">
 </figure>
 </section>
 </main>
 <script>
-  const fotos = document.querySelectorAll(".arte img");
-  const control = document.querySelector(".reproduccion");
-  const reducir = matchMedia("(prefers-reduced-motion: reduce)");
+  const imagenes = Array.from(document.querySelectorAll(".arte img"));
+  const reducirMovimiento = matchMedia("(prefers-reduced-motion: reduce)");
 
-  Promise.all([...fotos].map(foto => foto.decode())).then(() => {
-    const fundido = fotos[1].animate([
-      { opacity: 0, offset: 0 },
-      { opacity: 0, offset: 0.42, easing: "ease-in-out" },
-      { opacity: 1, offset: 0.5 },
-      { opacity: 1, offset: 0.92, easing: "ease-in-out" },
-      { opacity: 0, offset: 1 }
-    ], { duration: 12000, iterations: Infinity });
+  Promise.allSettled(imagenes.map(imagen => imagen.decode())).then(() => {
+    const fotos = imagenes.filter(imagen => imagen.naturalWidth > 0);
+    if (!fotos.length) return;
 
-    function reproducir(activo) {
-      if (activo) fundido.play();
-      else fundido.pause();
-      control.classList.toggle("en-pausa", !activo);
-      control.title = activo ? "Pausar las imágenes" : "Reproducir las imágenes";
-      control.setAttribute("aria-label", control.title);
+    let actual = 0;
+    let intervalo;
+    fotos[0].classList.add("actual");
+
+    function avanzar() {
+      const anterior = fotos[actual];
+      actual = (actual + 1) % fotos.length;
+      for (const foto of fotos) {
+        foto.classList.toggle("anterior", foto === anterior);
+        foto.classList.toggle("actual", foto === fotos[actual]);
+      }
     }
-    reproducir(!reducir.matches);
-    control.hidden = false;
-    control.addEventListener("click", () => reproducir(fundido.playState === "paused"));
-    reducir.addEventListener("change", () => reproducir(!reducir.matches));
-  }).catch(() => {
-    // Si una foto no se carga, se conserva la otra sin animación.
-    if (!fotos[0].naturalWidth) fotos[1].style.opacity = 1;
+
+    function programar() {
+      clearInterval(intervalo);
+      if (fotos.length > 1 && !reducirMovimiento.matches && !document.hidden) {
+        intervalo = setInterval(avanzar, 6000);
+      }
+    }
+    programar();
+    reducirMovimiento.addEventListener("change", programar);
+    document.addEventListener("visibilitychange", programar);
   });
 </script>
 </body></html>

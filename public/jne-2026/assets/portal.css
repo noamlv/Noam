@@ -17,7 +17,7 @@ h1{font:700 clamp(52px,5.2vw,85px)/.97 var(--sans);letter-spacing:-.064em;text-w
 .bajada{font-size:clamp(16px,1.25vw,19px);max-width:43ch;line-height:1.5;color:#444}
 .boton{display:inline-flex;gap:18px;min-height:43px;background:var(--rojo);color:white;text-decoration:none;margin-top:23px;padding:10px 17px;font-weight:650;font-size:14px}
 .boton:hover{background:#921622}.boton span{font-size:18px;line-height:1}
-.arte{min-width:0}.arte img{display:block;width:100%;height:auto}.arte figcaption,.pie,.periodo,.fecha{font-size:12px;color:var(--gris)}
+.arte{min-width:0}.arte img{display:block;width:100%;height:auto}.pie,.periodo,.fecha{font-size:12px;color:var(--gris)}
 #fuentes{border-top:2px solid var(--tinta);padding-bottom:48px;scroll-margin-top:14px}
 .sectionhead{justify-content:space-between;gap:12px;padding:18px 0 23px;align-items:baseline}
 h2{font:500 clamp(28px,2.7vw,42px)/1.1 var(--serif);letter-spacing:-.045em}
@@ -86,31 +86,15 @@ h3 a{text-decoration:none}h3 a:after{content:"";position:absolute;inset:0}articl
   .catalogo:has(> li:nth-child(4):last-child) > li:nth-child(odd) {padding-left:0;border-left:0}
 }
 
-.solo-portada .arte { position: relative; aspect-ratio: 3 / 2; }
-.arte .segunda { position: absolute; inset: 0; opacity: 0; }
-.solo-portada .arte figcaption {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 38px 14px 12px;
-  color: white;
-  background: linear-gradient(transparent, rgb(0 0 0 / 64%));
-  font-size: 12px;
-  pointer-events: none;
+.solo-portada .arte { position: relative; width: 100%; aspect-ratio: 3 / 2; isolation: isolate; }
+.arte img { position: absolute; inset: 0; opacity: 0; }
+.arte img:first-child, .arte img.anterior, .arte img.actual { opacity: 1; }
+.arte img.anterior { z-index: 1; }
+.arte img.actual { z-index: 2; }
+@media (prefers-reduced-motion: no-preference) {
+  .arte:has(.anterior) .actual { animation: fundido 1s ease-in-out; }
 }
-.reproduccion {
-  position: absolute;
-  right: 10px;
-  bottom: 8px;
-  width: 36px;
-  height: 36px;
-  border: 1px solid rgb(255 255 255 / 60%);
-  border-radius: 50%;
-  background: rgb(0 0 0 / 46%);
-  color: white;
-  cursor: pointer;
+@keyframes fundido {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
-.reproduccion svg { display: block; margin: auto; }
-.reproduccion:hover { background: rgb(0 0 0 / 78%); }
-.reproduccion:focus-visible { outline: 3px solid white; outline-offset: 2px; }
-.reproduccion .inicio, .reproduccion.en-pausa .pausa { display: none; }
-.reproduccion.en-pausa .inicio { display: inline; }
