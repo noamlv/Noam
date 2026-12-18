@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import nextConfig from "../next.config.mjs";
 import path from "node:path";
 import assert from "node:assert/strict";
 import { getInstitutionalCases, getInstitutionalCasesForService } from "../lib/institutional-cases.ts";
@@ -21,9 +22,14 @@ assert.equal((await getInstitutionalCasesForService("observatorios-sistemas-deci
 assert.equal((await getInstitutionalCasesForService("ia-transformacion-gestion")).length, 0);
 
 const jne = cases.find((item) => item.slug === "jne-erm-2026");
-assert.deepEqual(jne?.resources?.map((r) => r.href), ["/jne-2026/", "/jne-2026/fuentes.html"]);
+assert.deepEqual(jne?.resources?.map((r) => r.href), ["/jne2026", "/jne-2026/fuentes.html"]);
+const rewrites = await nextConfig.rewrites();
+const redirects = await nextConfig.redirects();
+for (const url of ["/jne-2026", "/jne-2026/", "/jne-2026/index.html"]) {
+  assert.ok(redirects.some((rule) => rule.source === url && rule.destination === "/jne2026" && rule.permanent));
+}
 for (const resource of jne?.resources ?? []) {
-  const file = resource.href.endsWith("/") ? resource.href + "index.html" : resource.href;
+  const file = rewrites.find((rule) => rule.source === resource.href)?.destination ?? resource.href;
   assert.ok(fs.existsSync(path.join(process.cwd(), "public", file)), file);
 }
 console.log("Institutional cases OK: 4 casos, logos locales y relaciones de servicio verificadas");

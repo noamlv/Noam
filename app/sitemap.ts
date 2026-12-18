@@ -53,7 +53,7 @@ const staticRoutes = [
   "/services",
   "/solutions",
   "/cases",
-  "/jne-2026/",
+  "/jne2026",
   "/jne-2026/fuentes.html",
   "/about",
   "/como-trabajamos",

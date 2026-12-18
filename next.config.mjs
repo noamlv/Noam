@@ -1,5 +1,5 @@
 const isProduction = process.env.NODE_ENV === "production";
-const directoryPages = ["jne-2026", "propuestas/cpol", "propuestas/cpol/aplicativo", "unodc", "unodc/momento-2", "unodc/momento-3", "cursos/crimen-poder-y-estado", "cursos/crimen-poder-y-estado/preguntas", "cursos/crimen-poder-y-estado/preguntas/panel"];
+const directoryPages = ["propuestas/cpol", "propuestas/cpol/aplicativo", "unodc", "unodc/momento-2", "unodc/momento-3", "cursos/crimen-poder-y-estado", "cursos/crimen-poder-y-estado/preguntas", "cursos/crimen-poder-y-estado/preguntas/panel"];
 
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -46,6 +46,11 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      ...["/jne-2026", "/jne-2026/", "/jne-2026/index.html", "/jne2026/index.html"].map((source) => ({
+        source,
+        destination: "/jne2026",
+        permanent: true
+      })),
       ...directoryPages.map((path) => ({
         source: `/:directory(${path}$)`,
         destination: `/${path}/`,
@@ -134,7 +139,10 @@ const nextConfig = {
     ];
   },
   async rewrites() {
-    return directoryPages.map((path) => ({ source: `/${path}/`, destination: `/${path}/index.html` }));
+    return [
+      { source: "/jne2026", destination: "/jne-2026/index.html" },
+      ...directoryPages.map((path) => ({ source: `/${path}/`, destination: `/${path}/index.html` }))
+    ];
   },
   async headers() {
     return [
