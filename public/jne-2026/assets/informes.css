@@ -1,0 +1,44 @@
+/* Encabezado común de los seis informes de las ERM. */
+#title-block-header h1.title {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+#title-block-header .subtitle {
+  text-wrap: pretty;
+  line-height: 1.4;
+  font-weight: 400;
+}
+.volver-informes {
+  margin: 1rem 0;
+  font: 600 .88rem system-ui, sans-serif;
+}
+.volver-informes a { color: #8b2338; text-decoration: none; }
+.volver-informes a:hover, .volver-informes a:focus-visible { text-decoration: underline; }
+#quarto-skip-link:focus {
+  position: fixed;
+  z-index: 1100;
+  top: .5rem;
+  left: .5rem;
+  padding: .5rem .85rem;
+  color: #8b2338;
+  background: white;
+  outline: 2px solid currentColor;
+}
+#TOC #toc-title { font-weight: 600; color: #542636; }
+#TOC a.nav-link:is(.active, :hover, :focus-visible) {
+  color: #991634;
+  border-left-color: currentColor;
+}
+@media screen and (max-width: 575px) {
+  #title-block-header .subtitle { font-size: 1.08rem; }
+  #title-block-header h1.title { font-size: clamp(1.9rem, 9vw, 2.2rem); }
+  main section h2 { font-size: clamp(1.45rem, 7vw, 1.8rem); overflow-wrap: anywhere; }
+  main section > table.table { hyphens: auto; overflow-wrap: anywhere; }
+  main section > table.table :is(td, th) { padding-inline: .35rem; }
+}
+@media screen and (max-width: 379px) {
+  #title-block-header .quarto-title-meta { grid-template-columns: 1fr; row-gap: .45rem; }
+}
+@media print {
+  .volver-informes, #quarto-skip-link { display: none; }
+}
