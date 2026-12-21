@@ -22,7 +22,7 @@ assert.equal((await getInstitutionalCasesForService("observatorios-sistemas-deci
 assert.equal((await getInstitutionalCasesForService("ia-transformacion-gestion")).length, 0);
 
 const jne = cases.find((item) => item.slug === "jne-erm-2026");
-assert.deepEqual(jne?.resources?.map((r) => r.href), ["/jne2026", "/jne-2026/fuentes.html"]);
+assert.deepEqual(jne?.resources?.map((r) => r.href), ["/jne2026", "/jne-2026/fuentes.html", "/jne2026/presentacion"]);
 const rewrites = await nextConfig.rewrites();
 const redirects = await nextConfig.redirects();
 for (const url of ["/jne-2026", "/jne-2026/", "/jne-2026/index.html"]) {
@@ -31,5 +31,14 @@ for (const url of ["/jne-2026", "/jne-2026/", "/jne-2026/index.html"]) {
 for (const resource of jne?.resources ?? []) {
   const file = rewrites.find((rule) => rule.source === resource.href)?.destination ?? resource.href;
   assert.ok(fs.existsSync(path.join(process.cwd(), "public", file)), file);
+}
+for (const page of ["index", "fuentes"]) {
+  const html = fs.readFileSync(`public/jne-2026/${page}.html`, "utf8");
+  assert.ok(html.includes('href="/jne2026/presentacion"'), page);
+}
+const slides = fs.readFileSync("public/jne-2026/presentacion.html", "utf8");
+assert.ok(slides.includes("Competir bajo amenaza"));
+for (const [, file] of slides.matchAll(/["(](\/jne-2026\/assets\/[\w.\/-]+)/g)) {
+  assert.ok(fs.existsSync(path.join("public", file)), file);
 }
 console.log("Institutional cases OK: 4 casos, logos locales y relaciones de servicio verificadas");

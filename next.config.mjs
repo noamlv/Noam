@@ -141,6 +141,7 @@ const nextConfig = {
   async rewrites() {
     return [
       { source: "/jne2026", destination: "/jne-2026/index.html" },
+      { source: "/jne2026/presentacion", destination: "/jne-2026/presentacion.html" },
       ...directoryPages.map((path) => ({ source: `/${path}/`, destination: `/${path}/index.html` }))
     ];
   },
