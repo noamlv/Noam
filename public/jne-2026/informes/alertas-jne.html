@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -10,10 +10,14 @@
 
 <title>Alertas contra actores políticos</title>
 <style>
-code{white-space: pre-wrap;}
+
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -30,9 +34,9 @@ margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
  * Licensed MIT © Zeno Rocha
  */
 !function(t,e){"object"==typeof exports&&"object"==typeof module?module.exports=e():"function"==typeof define&&define.amd?define([],e):"object"==typeof exports?exports.ClipboardJS=e():t.ClipboardJS=e()}(this,function(){return n={686:function(t,e,n){"use strict";n.d(e,{default:function(){return b}});var e=n(279),i=n.n(e),e=n(370),u=n.n(e),e=n(817),r=n.n(e);function c(t){try{return document.execCommand(t)}catch(t){return}}var a=function(t){t=r()(t);return c("cut"),t};function o(t,e){var n,o,t=(n=t,o="rtl"===document.documentElement.getAttribute("dir"),(t=document.createElement("textarea")).style.fontSize="12pt",t.style.border="0",t.style.padding="0",t.style.margin="0",t.style.position="absolute",t.style[o?"right":"left"]="-9999px",o=window.pageYOffset||document.documentElement.scrollTop,t.style.top="".concat(o,"px"),t.setAttribute("readonly",""),t.value=n,t);return e.container.appendChild(t),e=r()(t),c("copy"),t.remove(),e}var f=function(t){var e=1<arguments.length&&void 0!==arguments[1]?arguments[1]:{container:document.body},n="";return"string"==typeof t?n=o(t,e):t instanceof HTMLInputElement&&!["text","search","url","tel","password"].includes(null==t?void 0:t.type)?n=o(t.value,e):(n=r()(t),c("copy")),n};function l(t){return(l="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(t){return typeof t}:function(t){return t&&"function"==typeof Symbol&&t.constructor===Symbol&&t!==Symbol.prototype?"symbol":typeof t})(t)}var s=function(){var t=0<arguments.length&&void 0!==arguments[0]?arguments[0]:{},e=t.action,n=void 0===e?"copy":e,o=t.container,e=t.target,t=t.text;if("copy"!==n&&"cut"!==n)throw new Error('Invalid "action" value, use either "copy" or "cut"');if(void 0!==e){if(!e||"object"!==l(e)||1!==e.nodeType)throw new Error('Invalid "target" value, use a valid Element');if("copy"===n&&e.hasAttribute("disabled"))throw new Error('Invalid "target" attribute. Please use "readonly" instead of "disabled" attribute');if("cut"===n&&(e.hasAttribute("readonly")||e.hasAttribute("disabled")))throw new Error('Invalid "target" attribute. You can\'t cut text from elements with "readonly" or "disabled" attributes')}return t?f(t,{container:o}):e?"cut"===n?a(e):f(e,{container:o}):void 0};function p(t){return(p="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(t){return typeof t}:function(t){return t&&"function"==typeof Symbol&&t.constructor===Symbol&&t!==Symbol.prototype?"symbol":typeof t})(t)}function d(t,e){for(var n=0;n<e.length;n++){var o=e[n];o.enumerable=o.enumerable||!1,o.configurable=!0,"value"in o&&(o.writable=!0),Object.defineProperty(t,o.key,o)}}function y(t,e){return(y=Object.setPrototypeOf||function(t,e){return t.__proto__=e,t})(t,e)}function h(n){var o=function(){if("undefined"==typeof Reflect||!Reflect.construct)return!1;if(Reflect.construct.sham)return!1;if("function"==typeof Proxy)return!0;try{return Date.prototype.toString.call(Reflect.construct(Date,[],function(){})),!0}catch(t){return!1}}();return function(){var t,e=v(n);return t=o?(t=v(this).constructor,Reflect.construct(e,arguments,t)):e.apply(this,arguments),e=this,!(t=t)||"object"!==p(t)&&"function"!=typeof t?function(t){if(void 0!==t)return t;throw new ReferenceError("this hasn't been initialised - super() hasn't been called")}(e):t}}function v(t){return(v=Object.setPrototypeOf?Object.getPrototypeOf:function(t){return t.__proto__||Object.getPrototypeOf(t)})(t)}function m(t,e){t="data-clipboard-".concat(t);if(e.hasAttribute(t))return e.getAttribute(t)}var b=function(){!function(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function");t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,writable:!0,configurable:!0}}),e&&y(t,e)}(r,i());var t,e,n,o=h(r);function r(t,e){var n;return function(t){if(!(t instanceof r))throw new TypeError("Cannot call a class as a function")}(this),(n=o.call(this)).resolveOptions(e),n.listenClick(t),n}return t=r,n=[{key:"copy",value:function(t){var e=1<arguments.length&&void 0!==arguments[1]?arguments[1]:{container:document.body};return f(t,e)}},{key:"cut",value:function(t){return a(t)}},{key:"isSupported",value:function(){var t=0<arguments.length&&void 0!==arguments[0]?arguments[0]:["copy","cut"],t="string"==typeof t?[t]:t,e=!!document.queryCommandSupported;return t.forEach(function(t){e=e&&!!document.queryCommandSupported(t)}),e}}],(e=[{key:"resolveOptions",value:function(){var t=0<arguments.length&&void 0!==arguments[0]?arguments[0]:{};this.action="function"==typeof t.action?t.action:this.defaultAction,this.target="function"==typeof t.target?t.target:this.defaultTarget,this.text="function"==typeof t.text?t.text:this.defaultText,this.container="object"===p(t.container)?t.container:document.body}},{key:"listenClick",value:function(t){var e=this;this.listener=u()(t,"click",function(t){return e.onClick(t)})}},{key:"onClick",value:function(t){var e=t.delegateTarget||t.currentTarget,n=this.action(e)||"copy",t=s({action:n,container:this.container,target:this.target(e),text:this.text(e)});this.emit(t?"success":"error",{action:n,text:t,trigger:e,clearSelection:function(){e&&e.focus(),window.getSelection().removeAllRanges()}})}},{key:"defaultAction",value:function(t){return m("action",t)}},{key:"defaultTarget",value:function(t){t=m("target",t);if(t)return document.querySelector(t)}},{key:"defaultText",value:function(t){return m("text",t)}},{key:"destroy",value:function(){this.listener.destroy()}}])&&d(t.prototype,e),n&&d(t,n),r}()},828:function(t){var e;"undefined"==typeof Element||Element.prototype.matches||((e=Element.prototype).matches=e.matchesSelector||e.mozMatchesSelector||e.msMatchesSelector||e.oMatchesSelector||e.webkitMatchesSelector),t.exports=function(t,e){for(;t&&9!==t.nodeType;){if("function"==typeof t.matches&&t.matches(e))return t;t=t.parentNode}}},438:function(t,e,n){var u=n(828);function i(t,e,n,o,r){var i=function(e,n,t,o){return function(t){t.delegateTarget=u(t.target,n),t.delegateTarget&&o.call(e,t)}}.apply(this,arguments);return t.addEventListener(n,i,r),{destroy:function(){t.removeEventListener(n,i,r)}}}t.exports=function(t,e,n,o,r){return"function"==typeof t.addEventListener?i.apply(null,arguments):"function"==typeof n?i.bind(null,document).apply(null,arguments):("string"==typeof t&&(t=document.querySelectorAll(t)),Array.prototype.map.call(t,function(t){return i(t,e,n,o,r)}))}},879:function(t,n){n.node=function(t){return void 0!==t&&t instanceof HTMLElement&&1===t.nodeType},n.nodeList=function(t){var e=Object.prototype.toString.call(t);return void 0!==t&&("[object NodeList]"===e||"[object HTMLCollection]"===e)&&"length"in t&&(0===t.length||n.node(t[0]))},n.string=function(t){return"string"==typeof t||t instanceof String},n.fn=function(t){return"[object Function]"===Object.prototype.toString.call(t)}},370:function(t,e,n){var f=n(879),l=n(438);t.exports=function(t,e,n){if(!t&&!e&&!n)throw new Error("Missing required arguments");if(!f.string(e))throw new TypeError("Second argument must be a String");if(!f.fn(n))throw new TypeError("Third argument must be a Function");if(f.node(t))return c=e,a=n,(u=t).addEventListener(c,a),{destroy:function(){u.removeEventListener(c,a)}};if(f.nodeList(t))return o=t,r=e,i=n,Array.prototype.forEach.call(o,function(t){t.addEventListener(r,i)}),{destroy:function(){Array.prototype.forEach.call(o,function(t){t.removeEventListener(r,i)})}};if(f.string(t))return t=t,e=e,n=n,l(document.body,t,e,n);throw new TypeError("First argument must be a String, HTMLElement, HTMLCollection, or NodeList");var o,r,i,u,c,a}},817:function(t){t.exports=function(t){var e,n="SELECT"===t.nodeName?(t.focus(),t.value):"INPUT"===t.nodeName||"TEXTAREA"===t.nodeName?((e=t.hasAttribute("readonly"))||t.setAttribute("readonly",""),t.select(),t.setSelectionRange(0,t.value.length),e||t.removeAttribute("readonly"),t.value):(t.hasAttribute("contenteditable")&&t.focus(),n=window.getSelection(),(e=document.createRange()).selectNodeContents(t),n.removeAllRanges(),n.addRange(e),n.toString());return n}},279:function(t){function e(){}e.prototype={on:function(t,e,n){var o=this.e||(this.e={});return(o[t]||(o[t]=[])).push({fn:e,ctx:n}),this},once:function(t,e,n){var o=this;function r(){o.off(t,r),e.apply(n,arguments)}return r._=e,this.on(t,r,n)},emit:function(t){for(var e=[].slice.call(arguments,1),n=((this.e||(this.e={}))[t]||[]).slice(),o=0,r=n.length;o<r;o++)n[o].fn.apply(n[o].ctx,e);return this},off:function(t,e){var n=this.e||(this.e={}),o=n[t],r=[];if(o&&e)for(var i=0,u=o.length;i<u;i++)o[i].fn!==e&&o[i].fn._!==e&&r.push(o[i]);return r.length?n[t]=r:delete n[t],this}},t.exports=e,t.exports.TinyEmitter=e}},r={},o.n=function(t){var e=t&&t.__esModule?function(){return t.default}:function(){return t};return o.d(e,{a:e}),e},o.d=function(t,e){for(var n in e)o.o(e,n)&&!o.o(t,n)&&Object.defineProperty(t,n,{enumerable:!0,get:e[n]})},o.o=function(t,e){return Object.prototype.hasOwnProperty.call(t,e)},o(686).default;function o(t){if(r[t])return r[t].exports;var e=r[t]={exports:{}};return n[t](e,e.exports,o),e.exports}var n,r});</script>
-<script src="../assets/quarto/quarto-b39fa1e90dba.js" type="module"></script>
+<script src="../assets/quarto/quarto-3ba42a6c2a25.js" type="module"></script>
 <script src="../assets/quarto/quarto-749ce77dfc9b.js" type="module"></script>
-<script src="../assets/quarto/quarto-084cbc5278b0.js" type="module"></script>
+<script src="../assets/quarto/quarto-eb107f4ee765.js" type="module"></script>
 <script>/**
  * @popperjs/core v2.11.7 - MIT License
  */
@@ -2160,12 +2164,9 @@ vertical-align: -.125em;
 .bi-globe-central-south-asia-fill::before { content: "\f91d"; }
 .bi-globe-europe-africa-fill::before { content: "\f91e"; }
 </style>
-<link href="../assets/quarto/quarto-2b2a7bf9813a.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../assets/quarto/quarto-a84d255ff64e.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <style>
 :root{--bs-link-color:#a31632;--bs-body-color:#222e32} body{line-height:1.6} #title-block-header{border-top:5px solid #ae1936;padding:1.25rem 0 .8rem;border-bottom:1px solid #d8d1d3} h1.title{font-family:Georgia,serif;font-weight:500;font-size:clamp(2.2rem,5vw,3.65rem);line-height:1.06;letter-spacing:-.035em;color:#322c30}.subtitle{color:#60565a} h2{font-family:Georgia,serif;font-size:2rem;line-height:1.14;color:#542636;margin-top:3.6rem} h3{font-size:1.3rem;margin-top:2rem} .table{font-size:.88rem} .table thead{color:#841931;background:#f8f1f2} .table td,.table th{padding:.35rem .6rem} .quarto-figure{margin-top:1.3rem} figcaption{color:#625c60!important} .cell-output-display{overflow-x:auto} #TOC{font-size:.84rem} @media print{#quarto-margin-sidebar{display:none}figure,table{break-inside:avoid}}</style>
-
-
-<link rel="canonical" href="https://noam.pe/jne-2026/informes/alertas-jne.html">
 <link rel="stylesheet" href="../assets/informes.css">
 </head>
 
@@ -2173,36 +2174,37 @@ vertical-align: -.125em;
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
 <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-  <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Contenido</h2>
    
   <ul>
-  <li><a href="#cuándo-se-registraron-las-alertas" id="toc-cuándo-se-registraron-las-alertas" class="nav-link active" data-scroll-target="#cuándo-se-registraron-las-alertas">Cuándo se registraron las alertas</a></li>
-  <li><a href="#dónde-se-concentraron" id="toc-dónde-se-concentraron" class="nav-link" data-scroll-target="#dónde-se-concentraron">Dónde se concentraron</a>
+  <li><a href="#cuándo-se-registraron-las-alertas" id="toc-cuándo-se-registraron-las-alertas" class="nav-link active" data-scroll-target="#cuándo-se-registraron-las-alertas">Distribución temporal de las alertas</a></li>
+  <li><a href="#dónde-se-concentraron" id="toc-dónde-se-concentraron" class="nav-link" data-scroll-target="#dónde-se-concentraron">Concentración territorial de las alertas y las extorsiones</a>
   <ul class="collapse">
-  <li><a href="#dos-escalas-locales" id="toc-dos-escalas-locales" class="nav-link" data-scroll-target="#dos-escalas-locales">Dos escalas locales</a></li>
-  <li><a href="#cuándo-aparecieron-las-extorsiones-en-cada-territorio" id="toc-cuándo-aparecieron-las-extorsiones-en-cada-territorio" class="nav-link" data-scroll-target="#cuándo-aparecieron-las-extorsiones-en-cada-territorio">Cuándo aparecieron las extorsiones en cada territorio</a></li>
+  <li><a href="#dos-escalas-locales" id="toc-dos-escalas-locales" class="nav-link" data-scroll-target="#dos-escalas-locales">La Libertad y Lima Metropolitana a escala local</a></li>
+  <li><a href="#cuándo-aparecieron-las-extorsiones-en-cada-territorio" id="toc-cuándo-aparecieron-las-extorsiones-en-cada-territorio" class="nav-link" data-scroll-target="#cuándo-aparecieron-las-extorsiones-en-cada-territorio">Distribución mensual de las alertas de extorsión por territorio</a></li>
   </ul></li>
-  <li><a href="#a-qué-candidaturas-se-refieren" id="toc-a-qué-candidaturas-se-refieren" class="nav-link" data-scroll-target="#a-qué-candidaturas-se-refieren">A qué candidaturas se refieren</a></li>
-  <li><a href="#qué-se-exigió-en-los-casos-de-extorsión" id="toc-qué-se-exigió-en-los-casos-de-extorsión" class="nav-link" data-scroll-target="#qué-se-exigió-en-los-casos-de-extorsión">Qué se exigió en los casos de extorsión</a>
+  <li><a href="#a-qué-candidaturas-se-refieren" id="toc-a-qué-candidaturas-se-refieren" class="nav-link" data-scroll-target="#a-qué-candidaturas-se-refieren">Candidaturas y organizaciones políticas afectadas</a></li>
+  <li><a href="#qué-se-exigió-en-los-casos-de-extorsión" id="toc-qué-se-exigió-en-los-casos-de-extorsión" class="nav-link" data-scroll-target="#qué-se-exigió-en-los-casos-de-extorsión">Las exigencias bajo amenaza</a>
   <ul class="collapse">
-  <li><a href="#qué-cambió-en-la-campaña" id="toc-qué-cambió-en-la-campaña" class="nav-link" data-scroll-target="#qué-cambió-en-la-campaña">Qué cambió en la campaña</a></li>
+  <li><a href="#qué-cambió-en-la-campaña" id="toc-qué-cambió-en-la-campaña" class="nav-link" data-scroll-target="#qué-cambió-en-la-campaña">Presiones políticas en las alertas de amenazas y ataques</a></li>
   </ul></li>
-  <li><a href="#qué-palabras-aparecen-juntas-en-los-relatos" id="toc-qué-palabras-aparecen-juntas-en-los-relatos" class="nav-link" data-scroll-target="#qué-palabras-aparecen-juntas-en-los-relatos">Qué palabras aparecen juntas en los relatos</a>
+  <li><a href="#qué-palabras-aparecen-juntas-en-los-relatos" id="toc-qué-palabras-aparecen-juntas-en-los-relatos" class="nav-link" data-scroll-target="#qué-palabras-aparecen-juntas-en-los-relatos">Los temas que aparecen en los relatos</a>
   <ul class="collapse">
-  <li><a href="#las-coincidencias-entre-descripciones" id="toc-las-coincidencias-entre-descripciones" class="nav-link" data-scroll-target="#las-coincidencias-entre-descripciones">Las coincidencias entre descripciones</a></li>
+  <li><a href="#las-coincidencias-entre-descripciones" id="toc-las-coincidencias-entre-descripciones" class="nav-link" data-scroll-target="#las-coincidencias-entre-descripciones">Identificación de alertas relacionadas</a></li>
   </ul></li>
-  <li><a href="#fuentes-y-cobertura-territorial" id="toc-fuentes-y-cobertura-territorial" class="nav-link" data-scroll-target="#fuentes-y-cobertura-territorial">Fuentes y cobertura territorial</a></li>
+  <li><a href="#fuentes-y-cobertura-territorial" id="toc-fuentes-y-cobertura-territorial" class="nav-link" data-scroll-target="#fuentes-y-cobertura-territorial">Origen de las alertas y cobertura territorial</a></li>
+  <li><a href="#alcance-del-monitoreo-de-alertas" id="toc-alcance-del-monitoreo-de-alertas" class="nav-link" data-scroll-target="#alcance-del-monitoreo-de-alertas">Alcance del monitoreo de alertas</a></li>
   </ul>
 </nav>
 </div>
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<nav class="volver-informes" aria-label="Volver al portal"><a href="../fuentes.html">← Fuentes analizadas</a></nav>
+<nav class="volver-informes" aria-label="Volver al portal"><a href="../fuentes.html">← Informes del estudio</a></nav>
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Alertas contra actores políticos</h1>
-<p class="subtitle lead">Elecciones regionales y municipales de 2026, según el consolidado de la Dirección Nacional de Estudios, Estrategias y Coordinación Territorial (DNEECT) del JNE</p>
+<p class="subtitle lead">Violencia e intimidación contra candidaturas y equipos de campaña en las Elecciones Regionales y Municipales de 2026</p>
 </div>
 
 
@@ -2231,11 +2233,13 @@ vertical-align: -.125em;
 </header>
 
 
-<p>El Jurado Nacional de Elecciones (JNE) reunió <strong>135 alertas contra actores políticos</strong> entre el 30 de marzo y el 2 de noviembre de 2026. El monitoreo de medios y los reportes de los gestores de la DNEECT recogen lo que candidatos, equipos de campaña y autoridades dieron a conocer durante las elecciones regionales y municipales. El JNE clasificó <strong>58 alertas como amenazas, 49 como ataques y 28 como extorsiones</strong>. En 120 de las 135, la persona afectada postulaba a una alcaldía.</p>
-<p><strong>El departamento de Lima reunió más alertas en total (29) y La Libertad más alertas de extorsión (12).</strong> La lectura de los 28 relatos clasificados como extorsión permite precisar qué se exigía. En 19 se pidió dinero. En tres de esos 19, la presión también alcanzó la decisión de seguir en política o mantener una candidatura. Otros relatos muestran qué ocurrió con la campaña: un candidato suspendió su mitin de cierre y otro pidió protección después de la elección.</p>
+<p>Entre el 30 de marzo y el 2 de noviembre de 2026, la Dirección Nacional de Estudios, Estrategias y Coordinación Territorial (DNEECT) del Jurado Nacional de Elecciones (JNE) reunió <strong>135 alertas</strong> sobre incidentes de violencia e intimidación durante las Elecciones Regionales y Municipales (ERM). En 120 de ellas, la persona afectada postulaba a una alcaldía.</p>
+<p>El registro combina el monitoreo de prensa local y redes sociales con reportes de los gestores territoriales. Recoge, por tanto, los hechos que las candidaturas, sus equipos o las autoridades llegaron a hacer públicos. La unidad de análisis es la alerta. Cada registro cuenta una vez, incluso cuando avisos posteriores vuelven a referirse a la misma persona.</p>
+<p>El JNE clasificó 58 alertas como amenazas, 49 como ataques y 28 como extorsiones. Al leer los relatos de extorsión se identificaron <strong>19 pedidos explícitos de dinero</strong>. En tres de ellos, el cobro se combinó con presiones para dejar la contienda. En Huaura, por ejemplo, un candidato relató que le dieron a elegir entre pagar o retirarse. En Otuzco, otro denunció que le exigían ambas cosas a la vez.</p>
 <section id="cuándo-se-registraron-las-alertas" class="level2">
-<h2 class="anchored" data-anchor-id="cuándo-se-registraron-las-alertas">Cuándo se registraron las alertas</h2>
-<div id="fd8452f9" class="cell" data-execution_count="2">
+<h2 class="anchored" data-anchor-id="cuándo-se-registraron-las-alertas">Distribución temporal de las alertas</h2>
+<p>Las fechas del monitoreo corresponden al día en que se difundió o registró la alerta. Un candidato puede mantener una amenaza en reserva durante días antes de acudir a la prensa y reaparecer semanas después en el registro cuando solicita protección a las autoridades.</p>
+<div id="09f99747" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -2245,8 +2249,8 @@ vertical-align: -.125em;
 </div>
 </div>
 </div>
-<p>Septiembre concentra 61 alertas y octubre, 31. En conjunto reúnen el 68.1% de las alertas del período. La extorsión empezó a aparecer con más frecuencia en agosto: ese mes se registraron nueve casos y en septiembre, diez. Son 19 de los 28 casos de extorsión (67.9%).</p>
-<div id="ff0dc6e7" class="cell" data-execution_count="3">
+<p>El ritmo de registro se aceleró al aproximarse la votación del 4 de octubre. Septiembre (61 alertas) y octubre (31) concentraron el 68.1% de los reportes del período. En esos dos meses el JNE registró 42 amenazas y 36 ataques. La mayor concentración de alertas de extorsión se adelantó un mes. Con nueve en agosto y diez en septiembre, esos dos meses reunieron <strong>19 de las 28 alertas de extorsión</strong> (67.9%).</p>
+<div id="cdf2edae" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="caption-top table table-sm table-striped small">
 <thead>
@@ -2284,11 +2288,12 @@ vertical-align: -.125em;
 </table>
 </div>
 </div>
-<p>Después de la jornada electoral del 4 de octubre se registraron 11 alertas, cuatro de ellas por extorsión. En ese tramo aparecen testimonios de personas a las que la prensa ya identifica como virtuales alcaldes. Una de ellas dijo que había cambiado de número telefónico y otra solicitó protección ante las autoridades.</p>
+<p>Hasta el 3 de octubre se acumularon 123 alertas (91.1% del total) y el día de la votación se registró una amenaza. Entre el 5 de octubre y el 2 de noviembre se añadieron 11 alertas, cuatro de ellas clasificadas como extorsión. La prensa ya identificaba a algunas de las personas afectadas como virtuales alcaldes. Una declaró haber cambiado su número telefónico ante las presiones y otra solicitó resguardo a las autoridades.</p>
 </section>
 <section id="dónde-se-concentraron" class="level2">
-<h2 class="anchored" data-anchor-id="dónde-se-concentraron">Dónde se concentraron</h2>
-<div id="c64e9a7a" class="cell" data-execution_count="4">
+<h2 class="anchored" data-anchor-id="dónde-se-concentraron">Concentración territorial de las alertas y las extorsiones</h2>
+<p>El departamento de Lima reunió el mayor número de alertas de los tres tipos (29). La Libertad encabezó los registros de extorsión (12). Los círculos de ambos mapas representan recuentos por departamento. Para comparar la frecuencia de alertas por candidatura habría que considerar cuántas personas postularon en cada territorio.</p>
+<div id="059507dc" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -2298,10 +2303,10 @@ vertical-align: -.125em;
 </div>
 </div>
 </div>
-<p>El JNE recogió alertas en 23 departamentos y la Provincia Constitucional del Callao. El departamento de Lima y La Libertad reúnen 50 de las 135 (37.0%). La distribución cambia al observar la extorsión: La Libertad registra 12 de las 28 alertas del país (42.9%), seguida por el departamento de Lima con cuatro y Cajamarca con tres.</p>
+<p>El JNE registró alertas en 23 departamentos y en la Provincia Constitucional del Callao. Madre de Dios fue el único departamento sin reportes. Lima (29) y La Libertad (21) reunieron 50 de las 135 alertas del país (37.0%). Las alertas de extorsión se concentraron en ocho departamentos. La Libertad reunió por sí sola <strong>12 de las 28</strong> (42.9%), seguida de Lima (cuatro) y Cajamarca (tres).</p>
 <section id="dos-escalas-locales" class="level3">
-<h3 class="anchored" data-anchor-id="dos-escalas-locales">Dos escalas locales</h3>
-<div id="28bd114c" class="cell" data-execution_count="5">
+<h3 class="anchored" data-anchor-id="dos-escalas-locales">La Libertad y Lima Metropolitana a escala local</h3>
+<div id="744d81fe" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -2311,8 +2316,10 @@ vertical-align: -.125em;
 </div>
 </div>
 </div>
-<p>En La Libertad, cuatro alertas de extorsión corresponden a Trujillo y dos a cada una de otras cuatro provincias: Virú, Pacasmayo, Otuzco y Sánchez Carrión. Lima Metropolitana, que comprende 43 distritos, reúne 22 alertas en 15 de ellos, incluida una extorsión. Las otras tres alertas de extorsión del departamento corresponden a Huaura, en Lima Provincias.</p>
-<div id="46a7f12f" class="cell" data-execution_count="6">
+<p>En La Libertad, la provincia de Trujillo reunió cuatro de las 12 alertas de extorsión. Otras cuatro provincias, dos de la costa (Virú y Pacasmayo) y dos de la sierra (Otuzco y Sánchez Carrión), registraron dos alertas cada una.</p>
+<p>En Lima Metropolitana, el monitoreo recogió 22 alertas en 15 de sus 43 distritos. Solo una se clasificó como extorsión. Las otras tres alertas de extorsión del departamento de Lima correspondieron a la provincia de Huaura, en Lima Provincias.</p>
+<p>El trabajo de campo se organizó en las 15 circunscripciones con segunda elección regional. Para conocer los antecedentes de la campaña en esos territorios se tomaron todas las alertas registradas desde marzo, incluidas las anteriores al 4 de octubre. Lima Provincias comprende las nueve provincias del departamento que participan en la elección regional.</p>
+<div id="491ee142" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
@@ -2441,13 +2448,14 @@ vertical-align: -.125em;
 </table>
 </div>
 <div class="cell-output cell-output-display cell-output-markdown">
-<p>Las 15 circunscripciones donde se realiza el trabajo de campo reúnen <strong>83 alertas</strong>, entre ellas <strong>22 de extorsión</strong>. Las alertas de Lima Provincias corresponden a Huaura, Huaral y Cañete. El mapa metropolitano muestra las alertas de Lima Metropolitana.</p>
+<p>En esas 15 circunscripciones se registraron <strong>83 alertas</strong>, de las cuales <strong>22</strong> se clasificaron como extorsión. En Lima Provincias, el JNE recibió alertas de Huaura, Huaral y Cañete.</p>
 </div>
 </div>
+<p>Estas circunscripciones reunieron el 61.5% de las alertas del país y el 78.6% de las clasificadas como extorsión. Después de La Libertad (21), los mayores recuentos correspondieron a Cajamarca y Áncash (nueve cada una), Junín (ocho), Lima Provincias y Piura (siete cada una). En diez de las 15 circunscripciones solo se registraron amenazas o ataques. Entre ellas se encuentran Junín y Puno, donde las entrevistas permitieron conocer las gestiones de protección y las precauciones que adoptaron los equipos de campaña.</p>
 </section>
 <section id="cuándo-aparecieron-las-extorsiones-en-cada-territorio" class="level3">
-<h3 class="anchored" data-anchor-id="cuándo-aparecieron-las-extorsiones-en-cada-territorio">Cuándo aparecieron las extorsiones en cada territorio</h3>
-<div id="56316cbe" class="cell" data-execution_count="7">
+<h3 class="anchored" data-anchor-id="cuándo-aparecieron-las-extorsiones-en-cada-territorio">Distribución mensual de las alertas de extorsión por territorio</h3>
+<div id="da35e87c" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -2457,12 +2465,12 @@ vertical-align: -.125em;
 </div>
 </div>
 </div>
-<p>En agosto, seis de las nueve extorsiones correspondieron a La Libertad. En septiembre se registraron diez: cuatro en La Libertad, dos en el departamento de Lima y cuatro en otros departamentos. Las 12 alertas liberteñas se refieren a candidaturas a alcaldías, ocho distritales y cuatro provinciales.</p>
+<p>En agosto, La Libertad concentró seis de las nueve alertas de extorsión del país. En septiembre, las diez alertas del mes se repartieron entre La Libertad (cuatro), el departamento de Lima (dos) y otros departamentos (cuatro). Las 12 alertas de extorsión registradas en La Libertad a lo largo del período afectaron a postulantes a alcaldías, ocho distritales y cuatro provinciales.</p>
 </section>
 </section>
 <section id="a-qué-candidaturas-se-refieren" class="level2">
-<h2 class="anchored" data-anchor-id="a-qué-candidaturas-se-refieren">A qué candidaturas se refieren</h2>
-<div id="20be32dd" class="cell" data-execution_count="8">
+<h2 class="anchored" data-anchor-id="a-qué-candidaturas-se-refieren">Candidaturas y organizaciones políticas afectadas</h2>
+<div id="d119fd0c" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -2472,8 +2480,9 @@ vertical-align: -.125em;
 </div>
 </div>
 </div>
-<p>Las candidaturas a alcaldías distritales y provinciales suman 120 de las 135 alertas (88.9%). En extorsión, la concentración municipal llega al 92.9%: 18 casos corresponden a alcaldías distritales y ocho a provinciales. Los otros dos involucran una candidatura al gobierno regional y una a regiduría distrital.</p>
-<div id="a5826b0d" class="cell" data-execution_count="9">
+<p>En <strong>120 de las 135 alertas</strong> (88.9%), la persona afectada postulaba a una alcaldía distrital (87) o provincial (33). Las otras 15 alertas correspondieron a candidaturas a regidurías distritales (ocho) y a gobiernos regionales (siete).</p>
+<p>La concentración municipal llegó al 92.9% entre las 28 alertas de extorsión. Dieciocho correspondieron a postulantes a alcaldías distritales y ocho a provinciales. Las dos restantes involucraron a una persona que postulaba al gobierno regional y a otra que aspiraba a una regiduría distrital.</p>
+<div id="40ce92d9" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
@@ -2539,12 +2548,12 @@ vertical-align: -.125em;
 </table>
 </div>
 </div>
-<p>Los reportes alcanzan candidaturas de 26 organizaciones políticas. Somos Perú, Alianza para el Progreso y Podemos Perú reúnen 58 alertas entre las tres (43.0%). Las otras 23 organizaciones reúnen las 77 alertas restantes. La afiliación corresponde a la candidatura mencionada en el reporte.</p>
+<p>Las 135 alertas alcanzaron a candidaturas de 26 organizaciones políticas. Somos Perú (22), Alianza para el Progreso (20) y Podemos Perú (16) reunieron 58 alertas (43.0%). Les siguieron Renovación Popular (13) y Perú Primero (10). Las otras 21 organizaciones acumularon 54 reportes. En la interpretación de estas diferencias importa considerar que cada organización inscribió un número distinto de candidaturas en el país.</p>
 </section>
 <section id="qué-se-exigió-en-los-casos-de-extorsión" class="level2">
-<h2 class="anchored" data-anchor-id="qué-se-exigió-en-los-casos-de-extorsión">Qué se exigió en los casos de extorsión</h2>
-<p>Los 28 casos llevan la clasificación de extorsión que les asignó el JNE. Para entender lo que ocurrió en campaña, se leyó cada relato con una pregunta: ¿qué le pidieron a la persona afectada? Se distinguieron el pago de dinero, la presión para cambiar una decisión política y el pedido formulado como «colaboración».</p>
-<div id="d41d733b" class="cell" data-execution_count="10">
+<h2 class="anchored" data-anchor-id="qué-se-exigió-en-los-casos-de-extorsión">Las exigencias bajo amenaza</h2>
+<p>La lectura de las 28 alertas que el JNE clasificó como extorsiones permitió distinguir los pedidos expresos de dinero, los cobros acompañados de presiones para dejar la política y los pedidos que los propios candidatos describieron como una «colaboración».</p>
+<div id="80ebf09c" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="caption-top table table-sm table-striped small">
 <thead>
@@ -2579,11 +2588,12 @@ vertical-align: -.125em;
 </table>
 </div>
 </div>
-<p>En <strong>19 de los 28 relatos</strong> aparece una exigencia explícita de dinero (67.9%). En dos de ellos, las personas afectadas dijeron que les habían pedido un pago para evitar la difusión de publicaciones en su contra. Otros tres relatos hablan de «colaborar»: esa es la expresión que emplearon los candidatos al describir lo que les pidieron.</p>
-<p>La relación entre el cobro y la candidatura se aprecia mejor al comparar tres testimonios. En Huaura, el candidato describió el pago y el retiro como dos alternativas. En Otuzco, el postulante dijo que le exigieron ambas cosas y que no cedería al chantaje. En Jaén, relató una secuencia: primero le pidieron retirarse de la política y después le exigieron dinero. <strong>En los tres casos, la propia persona afectada explica cómo se conectaron el dinero y la continuidad de su participación política.</strong></p>
+<p>En <strong>19 de las 28 alertas</strong> (67.9%) hubo un pedido explícito de dinero. En 16 se identificó únicamente la exigencia económica. Dos de estos relatos aluden a pagos para evitar la difusión de publicaciones en contra de la candidatura. En las otras tres alertas, el cobro se combinó con presiones para abandonar la contienda o retirarse de la política.</p>
+<p>En tres relatos, los propios candidatos usaron la palabra «colaborar». Se mantuvieron en una categoría aparte porque los testimonios dejaban abierta la naturaleza del pedido. En las seis alertas restantes (21.4%), la fuente aludió a una extorsión sin precisar qué se reclamaba.</p>
+<p>La relación entre el pago y la posibilidad de seguir en campaña varió en los tres casos en que hubo una exigencia económica y otra política. En Huaura, según el candidato, pagar le habría permitido seguir en la contienda. En Otuzco, el postulante dijo que debía pagar y retirarse, y declaró públicamente que no cedería al chantaje. En Jaén, la exigencia cambió con el paso de los días. Primero le ordenaron apartarse de la política y después le pidieron dinero.</p>
 <section id="qué-cambió-en-la-campaña" class="level3">
-<h3 class="anchored" data-anchor-id="qué-cambió-en-la-campaña">Qué cambió en la campaña</h3>
-<p>La clasificación del JNE permite recuperar también amenazas y ataques en los que se pidió una conducta concreta. Leer la exigencia y la respuesta por separado permite distinguir un intento de interferir en la campaña de una actividad que efectivamente se suspendió.</p>
+<h3 class="anchored" data-anchor-id="qué-cambió-en-la-campaña">Presiones políticas en las alertas de amenazas y ataques</h3>
+<p>Varios reportes que el JNE clasificó como amenazas o ataques describen intentos de interferir en la campaña. En algunos se conoce la actividad que el agresor quería impedir. En otros se sabe, además, qué decisión tomó la persona afectada.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -2614,13 +2624,13 @@ vertical-align: -.125em;
 </tr>
 </tbody>
 </table>
-<p>En Cañete y Pisco, los testimonios precisan qué querían impedir quienes amenazaban: participar en debates o hablar de seguridad. En Sullana y Morropón se conoce además la decisión de la persona afectada. Para reconstruir estos episodios en una entrevista conviene preguntar por ambas cosas: «¿Qué le pidieron?» y «¿Qué hizo usted después?».</p>
+<p>En Cañete y Pisco estaba en juego la posibilidad de que los electores escucharan a los candidatos debatir o pronunciarse sobre seguridad. Los reportes iniciales dejan pendiente establecer si los postulantes pudieron hacerlo. En Sullana, la suspensión del mitin de cierre se hizo pública de inmediato. En Morropón, el virtual alcalde distrital interrumpió sus actividades después de la votación.</p>
 </section>
 </section>
 <section id="qué-palabras-aparecen-juntas-en-los-relatos" class="level2">
-<h2 class="anchored" data-anchor-id="qué-palabras-aparecen-juntas-en-los-relatos">Qué palabras aparecen juntas en los relatos</h2>
-<p>Cada descripción se leyó también como texto. El gráfico mide qué proporción de las alertas de cada tipo menciona a familiares, la campaña, la Policía u otros temas. Se cuenta una sola mención por tema y alerta, aunque la palabra se repita varias veces. Una referencia a la Policía puede aparecer tanto en el relato de una denuncia como en una frase sobre el estado de las diligencias.</p>
-<div id="727d23b0" class="cell" data-execution_count="11">
+<h2 class="anchored" data-anchor-id="qué-palabras-aparecen-juntas-en-los-relatos">Los temas que aparecen en los relatos</h2>
+<p>Se revisaron las 135 descripciones para identificar menciones a la familia, la campaña o los debates, la Policía o las comisarías, los mensajes o llamadas, las garantías o la protección y las expresiones de miedo o preocupación. Cada tema se contó una vez por alerta. Los porcentajes se calcularon por separado para las 58 amenazas, los 49 ataques y las 28 extorsiones.</p>
+<div id="67c4ef6f" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -2630,15 +2640,17 @@ vertical-align: -.125em;
 </div>
 </div>
 </div>
-<div id="e329c6a3" class="cell" data-execution_count="12">
+<div id="ead34a6a" class="cell" data-execution_count="12">
 <div class="cell-output cell-output-display cell-output-markdown">
-<p>En los 28 relatos de extorsión, <strong>10</strong> mencionan mensajes o llamadas y <strong>15</strong> aluden a familiares. Ambas referencias aparecen juntas en <strong>9</strong>. En varios testimonios, los candidatos describen amenazas dirigidas a sus familiares.</p>
+<p>La familia aparece en <strong>15 de los 28</strong> relatos de extorsión (53.6%), frente al 22.4% de las amenazas y el 16.3% de los ataques. De los <strong>10</strong> relatos de extorsión que mencionan mensajes o llamadas, <strong>9</strong> también aluden a familiares. En varios de ellos, los candidatos explicaron que quienes se comunicaron con ellos amenazaron a personas de su familia.</p>
 </div>
 </div>
+<p>Las menciones a la Policía o a una comisaría fueron más frecuentes en los relatos de ataques (57.1%) y amenazas (51.7%) que en los de extorsión (39.3%). Una mención policial puede referirse tanto a la presentación de una denuncia como a una declaración sobre el estado de las diligencias. Las referencias a garantías o protección aparecieron en el 20.7% de las amenazas y en el 7.1% de las extorsiones.</p>
 <section id="las-coincidencias-entre-descripciones" class="level3">
-<h3 class="anchored" data-anchor-id="las-coincidencias-entre-descripciones">Las coincidencias entre descripciones</h3>
-<p>Para localizar relatos parecidos se compararon palabras y pares de palabras consecutivas. La técnica <strong>TF-IDF</strong> asigna más peso a una expresión cuando aparece en un relato y es poco común en el conjunto. La <em>similitud del coseno</em> compara luego los perfiles de dos textos: un valor cercano a uno indica mayor coincidencia de vocabulario. La lectura de cada par permite establecer a quién se refiere.</p>
-<div id="2f6f47e0" class="cell" data-execution_count="13">
+<h3 class="anchored" data-anchor-id="las-coincidencias-entre-descripciones">Identificación de alertas relacionadas</h3>
+<p>Un mismo episodio puede generar una primera noticia sobre la amenaza y, días después, otra sobre un pedido de resguardo. Para localizar descripciones que pudieran estar relacionadas, se compararon las palabras y los pares de palabras consecutivas de los 135 relatos.</p>
+<p>La técnica <strong>TF-IDF</strong> asigna mayor peso a una expresión cuando se repite en un relato y es poco frecuente en el conjunto. Por ejemplo, «Huanchaco» aparece en dos de las 135 descripciones. El nombre del distrito ayuda a distinguir ese par de los demás. Con esos pesos se calculó la <em>similitud del coseno</em> para cada par de alertas. El valor se acerca a 1 cuando los textos dan importancia a expresiones parecidas y es 0 cuando no comparten términos de los que entraron en el cálculo.</p>
+<div id="c55629a0" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="caption-top table table-sm table-striped small">
 <thead>
@@ -2664,12 +2676,13 @@ vertical-align: -.125em;
 </table>
 </div>
 </div>
-<p>En Sánchez Carrión, dos relatos de extorsión comparten provincia, organización política y buena parte del vocabulario. Uno se refiere a una candidatura distrital y el otro a una provincial. En Huanchaco ocurre lo contrario: dos reportes sobre la misma persona describen momentos distintos, primero la amenaza y luego el pedido público de protección. Otuzco y Jaén muestran por qué importa volver al relato: su parecido verbal es bajo (0.12), aunque ambos candidatos describen exigencias económicas y políticas. Cada reporte cuenta como una alerta.</p>
+<p>La lectura de los tres pares seleccionados permite apreciar qué significa cada coincidencia. El puntaje más alto (0.76) correspondió a dos alertas de Sánchez Carrión redactadas en términos muy parecidos. Se trataba de dos candidaturas de la misma organización política, una distrital y otra provincial. En Huanchaco, dos alertas con un parecido menor (0.53) correspondían al mismo virtual alcalde. La primera describía la amenaza y la segunda, su pedido público de protección.</p>
+<p>Los reportes de Otuzco y Jaén compartían poco vocabulario (0.12). En los dos casos, sin embargo, los candidatos describieron exigencias de dinero y de retiro. Una búsqueda limitada a los textos más parecidos habría pasado por alto la relación entre ambas exigencias.</p>
 </section>
 </section>
 <section id="fuentes-y-cobertura-territorial" class="level2">
-<h2 class="anchored" data-anchor-id="fuentes-y-cobertura-territorial">Fuentes y cobertura territorial</h2>
-<div id="f30c23d4" class="cell" data-execution_count="14">
+<h2 class="anchored" data-anchor-id="fuentes-y-cobertura-territorial">Origen de las alertas y cobertura territorial</h2>
+<div id="8703ed51" class="cell" data-execution_count="14">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="caption-top table table-sm table-striped small">
 <thead>
@@ -2728,8 +2741,9 @@ vertical-align: -.125em;
 </table>
 </div>
 </div>
-<p>Las fuentes incluyen medios regionales, páginas locales, cuentas personales y reportes de los gestores. En 19 alertas, el JNE cita una cuenta personal. En dos cita directamente al gestor y en una atribuye la información tanto a un medio como a los gestores. El origen de la noticia ayuda a orientar la entrevista: quien publicó el reporte y quien vivió el hecho pueden aportar testimonios distintos.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Consultar las cifras por departamento y el Callao">
+<p>En 111 de las 135 alertas (82.2%), el JNE citó a un medio de comunicación, a un periodista o a una página informativa local. En otras 19 (14.1%), la fuente fue una cuenta personal en redes sociales. Dos alertas procedieron directamente de un gestor territorial y una combinó prensa y gestores. Un acta de subprefectura y un comunicado completan el recuento.</p>
+<p>Esta composición ayuda a entender qué hechos llegan al registro. El monitoreo recoge sobre todo los episodios que las candidaturas decidieron exponer o que captaron la atención de la prensa local. En cada relato importa precisar qué observó directamente quien publicó la noticia y qué parte corresponde a la versión de la persona afectada.</p>
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -2741,7 +2755,7 @@ vertical-align: -.125em;
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="bb3a4a6b" class="cell" data-execution_count="15">
+<div id="1abadc3c" class="cell" data-execution_count="15">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="caption-top table table-sm table-striped small">
 <thead>
@@ -2933,13 +2947,19 @@ vertical-align: -.125em;
 </table>
 </div>
 </div>
-<p>Las extorsiones corresponden a ocho departamentos. Fuera de La Libertad, el departamento de Lima y Cajamarca aparecen alertas de este tipo en Áncash, Huánuco, Ica, Piura y Ucayali.</p>
+<p>Las 28 alertas de extorsión se distribuyeron entre La Libertad (12), Lima (cuatro), Cajamarca (tres), Áncash, Huánuco, Piura y Ucayali (dos cada uno) e Ica (una). En los otros 16 territorios con alertas se registraron únicamente amenazas o ataques.</p>
 </div>
 </div>
 </div>
-<p><strong>Fuente principal.</strong> Jurado Nacional de Elecciones, DNEECT. (2026). <em>Consolidado de alertas contra actores políticos en el marco de las ERM 2026</em> [Documento de trabajo]. El encabezado consigna el 28 de octubre. El análisis incluye la alerta del 2 de noviembre que cierra el consolidado. Los períodos se calculan con la fecha de cada alerta.</p>
-<p><strong>Cartografía.</strong> Límites administrativos de 2023 de la colección INEI / GeoGPS Perú, Suyo Pomalia. Los símbolos se sitúan dentro de la unidad territorial a la que corresponde cada conteo.</p>
-<p><strong>Lectura de los testimonios.</strong> Las categorías amenaza, ataque y extorsión son las que asignó el JNE. La clasificación de las exigencias y la comparación de los relatos son elaboración propia. Los ejemplos resumen lo que la fuente atribuye a cada persona.</p>
+<p><strong>Fuente principal.</strong> Jurado Nacional de Elecciones, DNEECT. (2026). <em>Consolidado de alertas contra actores políticos en el marco de las ERM 2026</em> [Documento de trabajo]. El encabezado consigna el 28 de octubre. El análisis incluye la última alerta del consolidado, del 2 de noviembre. Los períodos se calcularon con la fecha de cada alerta.</p>
+<p><strong>Cartografía.</strong> Límites administrativos de 2023 de la colección del Instituto Nacional de Estadística e Informática (INEI) y GeoGPS Perú, Suyo Pomalia. Los símbolos se sitúan dentro de la unidad territorial a la que corresponde cada conteo.</p>
+<p><strong>Lectura de los testimonios.</strong> Las categorías de amenaza, ataque y extorsión corresponden a la clasificación del JNE. El equipo de investigación clasificó las exigencias y comparó los relatos. Los ejemplos resumen la versión que cada fuente atribuye a la persona afectada.</p>
+</section>
+<section id="alcance-del-monitoreo-de-alertas" class="level2">
+<h2 class="anchored" data-anchor-id="alcance-del-monitoreo-de-alertas">Alcance del monitoreo de alertas</h2>
+<p>Casi nueve de cada diez alertas involucraron a postulantes a alcaldías. En el caso de las extorsiones, más de la mitad de los relatos mencionaron a familiares. La secuencia de los pedidos en Huaura, Otuzco y Jaén muestra cómo una exigencia económica podía condicionar la continuidad de una candidatura. En Cañete y Pisco, las presiones para faltar a debates o dejar de hablar sobre seguridad aparecieron en otras categorías del registro.</p>
+<p>El seguimiento de las alertas permitió documentar la suspensión del mitin en Sullana y el pedido de protección del virtual alcalde de Huanchaco. Cuando un reporte posterior menciona a la misma persona, cotejar la fecha, el lugar, la exigencia y la respuesta del equipo ayuda a establecer si se trata de una nueva agresión o de una gestión motivada por la amenaza inicial.</p>
+<p><a href="../fuentes.html">Volver a los informes por fuente</a></p>
 </section>
 
 </main>
@@ -3022,7 +3042,8 @@ vertical-align: -.125em;
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3031,8 +3052,69 @@ vertical-align: -.125em;
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3046,6 +3128,7 @@ vertical-align: -.125em;
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3208,44 +3291,54 @@ vertical-align: -.125em;
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3343,6 +3436,9 @@ vertical-align: -.125em;
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
   </script>
 </div> <!-- /content -->
 

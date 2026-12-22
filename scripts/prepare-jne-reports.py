@@ -37,7 +37,7 @@ STYLE = '<link rel="stylesheet" href="../assets/informes.css">'
 SKIP = ('<a id="quarto-skip-link" class="visually-hidden-focusable" '
         'href="#quarto-document-content">Saltar al contenido principal</a>')
 BACK = ('<nav class="volver-informes" aria-label="Volver al portal">'
-        '<a href="../fuentes.html">← Fuentes analizadas</a></nav>')
+        '<a href="../fuentes.html">← Informes del estudio</a></nav>')
 
 
 def apply_header(body):
@@ -48,8 +48,6 @@ def apply_header(body):
         prefix = re.sub(r"(<body[^>]*>)", r"\1" + SKIP, prefix, count=1)
         prefix = prefix.replace('id="quarto-document-content">',
                                 'id="quarto-document-content" tabindex="-1">')
-    prefix = re.sub(r'<nav [^>]*aria-label="Volver al portal"[^>]*>.*?</nav>',
-                    "", prefix, count=1, flags=re.S)
     return prefix.rstrip() + "\n\n" + BACK + "\n" + header + article
 
 
@@ -58,6 +56,11 @@ def prepare(report):
     head, end, body = html.partition("</head>")
     if not end:
         raise ValueError(f"Missing head: {report}")
+    # The interviews report also provides its own offline navigation inside the article.
+    body = re.sub(r'<nav [^>]*aria-label="Volver al portal"[^>]*>.*?</nav>',
+                  "", body, flags=re.S)
+    body = body.replace('href="https://noam.pe/jne-2026/fuentes.html"', 'href="../fuentes.html"')
+    body = body.replace('href="https://noam.pe/jne-2026/informes/', 'href="')
     fixed, total = RESOURCE.subn(externalize, head)
     if STYLE not in fixed:
         fixed = fixed.rstrip() + "\n" + STYLE + "\n"

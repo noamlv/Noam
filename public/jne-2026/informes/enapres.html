@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -10,10 +10,14 @@
 
 <title>Victimización por extorsión</title>
 <style>
-code{white-space: pre-wrap;}
+
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -32,9 +36,9 @@ margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
  * Licensed MIT © Zeno Rocha
  */
 !function(t,e){"object"==typeof exports&&"object"==typeof module?module.exports=e():"function"==typeof define&&define.amd?define([],e):"object"==typeof exports?exports.ClipboardJS=e():t.ClipboardJS=e()}(this,function(){return n={686:function(t,e,n){"use strict";n.d(e,{default:function(){return b}});var e=n(279),i=n.n(e),e=n(370),u=n.n(e),e=n(817),r=n.n(e);function c(t){try{return document.execCommand(t)}catch(t){return}}var a=function(t){t=r()(t);return c("cut"),t};function o(t,e){var n,o,t=(n=t,o="rtl"===document.documentElement.getAttribute("dir"),(t=document.createElement("textarea")).style.fontSize="12pt",t.style.border="0",t.style.padding="0",t.style.margin="0",t.style.position="absolute",t.style[o?"right":"left"]="-9999px",o=window.pageYOffset||document.documentElement.scrollTop,t.style.top="".concat(o,"px"),t.setAttribute("readonly",""),t.value=n,t);return e.container.appendChild(t),e=r()(t),c("copy"),t.remove(),e}var f=function(t){var e=1<arguments.length&&void 0!==arguments[1]?arguments[1]:{container:document.body},n="";return"string"==typeof t?n=o(t,e):t instanceof HTMLInputElement&&!["text","search","url","tel","password"].includes(null==t?void 0:t.type)?n=o(t.value,e):(n=r()(t),c("copy")),n};function l(t){return(l="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(t){return typeof t}:function(t){return t&&"function"==typeof Symbol&&t.constructor===Symbol&&t!==Symbol.prototype?"symbol":typeof t})(t)}var s=function(){var t=0<arguments.length&&void 0!==arguments[0]?arguments[0]:{},e=t.action,n=void 0===e?"copy":e,o=t.container,e=t.target,t=t.text;if("copy"!==n&&"cut"!==n)throw new Error('Invalid "action" value, use either "copy" or "cut"');if(void 0!==e){if(!e||"object"!==l(e)||1!==e.nodeType)throw new Error('Invalid "target" value, use a valid Element');if("copy"===n&&e.hasAttribute("disabled"))throw new Error('Invalid "target" attribute. Please use "readonly" instead of "disabled" attribute');if("cut"===n&&(e.hasAttribute("readonly")||e.hasAttribute("disabled")))throw new Error('Invalid "target" attribute. You can\'t cut text from elements with "readonly" or "disabled" attributes')}return t?f(t,{container:o}):e?"cut"===n?a(e):f(e,{container:o}):void 0};function p(t){return(p="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(t){return typeof t}:function(t){return t&&"function"==typeof Symbol&&t.constructor===Symbol&&t!==Symbol.prototype?"symbol":typeof t})(t)}function d(t,e){for(var n=0;n<e.length;n++){var o=e[n];o.enumerable=o.enumerable||!1,o.configurable=!0,"value"in o&&(o.writable=!0),Object.defineProperty(t,o.key,o)}}function y(t,e){return(y=Object.setPrototypeOf||function(t,e){return t.__proto__=e,t})(t,e)}function h(n){var o=function(){if("undefined"==typeof Reflect||!Reflect.construct)return!1;if(Reflect.construct.sham)return!1;if("function"==typeof Proxy)return!0;try{return Date.prototype.toString.call(Reflect.construct(Date,[],function(){})),!0}catch(t){return!1}}();return function(){var t,e=v(n);return t=o?(t=v(this).constructor,Reflect.construct(e,arguments,t)):e.apply(this,arguments),e=this,!(t=t)||"object"!==p(t)&&"function"!=typeof t?function(t){if(void 0!==t)return t;throw new ReferenceError("this hasn't been initialised - super() hasn't been called")}(e):t}}function v(t){return(v=Object.setPrototypeOf?Object.getPrototypeOf:function(t){return t.__proto__||Object.getPrototypeOf(t)})(t)}function m(t,e){t="data-clipboard-".concat(t);if(e.hasAttribute(t))return e.getAttribute(t)}var b=function(){!function(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function");t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,writable:!0,configurable:!0}}),e&&y(t,e)}(r,i());var t,e,n,o=h(r);function r(t,e){var n;return function(t){if(!(t instanceof r))throw new TypeError("Cannot call a class as a function")}(this),(n=o.call(this)).resolveOptions(e),n.listenClick(t),n}return t=r,n=[{key:"copy",value:function(t){var e=1<arguments.length&&void 0!==arguments[1]?arguments[1]:{container:document.body};return f(t,e)}},{key:"cut",value:function(t){return a(t)}},{key:"isSupported",value:function(){var t=0<arguments.length&&void 0!==arguments[0]?arguments[0]:["copy","cut"],t="string"==typeof t?[t]:t,e=!!document.queryCommandSupported;return t.forEach(function(t){e=e&&!!document.queryCommandSupported(t)}),e}}],(e=[{key:"resolveOptions",value:function(){var t=0<arguments.length&&void 0!==arguments[0]?arguments[0]:{};this.action="function"==typeof t.action?t.action:this.defaultAction,this.target="function"==typeof t.target?t.target:this.defaultTarget,this.text="function"==typeof t.text?t.text:this.defaultText,this.container="object"===p(t.container)?t.container:document.body}},{key:"listenClick",value:function(t){var e=this;this.listener=u()(t,"click",function(t){return e.onClick(t)})}},{key:"onClick",value:function(t){var e=t.delegateTarget||t.currentTarget,n=this.action(e)||"copy",t=s({action:n,container:this.container,target:this.target(e),text:this.text(e)});this.emit(t?"success":"error",{action:n,text:t,trigger:e,clearSelection:function(){e&&e.focus(),window.getSelection().removeAllRanges()}})}},{key:"defaultAction",value:function(t){return m("action",t)}},{key:"defaultTarget",value:function(t){t=m("target",t);if(t)return document.querySelector(t)}},{key:"defaultText",value:function(t){return m("text",t)}},{key:"destroy",value:function(){this.listener.destroy()}}])&&d(t.prototype,e),n&&d(t,n),r}()},828:function(t){var e;"undefined"==typeof Element||Element.prototype.matches||((e=Element.prototype).matches=e.matchesSelector||e.mozMatchesSelector||e.msMatchesSelector||e.oMatchesSelector||e.webkitMatchesSelector),t.exports=function(t,e){for(;t&&9!==t.nodeType;){if("function"==typeof t.matches&&t.matches(e))return t;t=t.parentNode}}},438:function(t,e,n){var u=n(828);function i(t,e,n,o,r){var i=function(e,n,t,o){return function(t){t.delegateTarget=u(t.target,n),t.delegateTarget&&o.call(e,t)}}.apply(this,arguments);return t.addEventListener(n,i,r),{destroy:function(){t.removeEventListener(n,i,r)}}}t.exports=function(t,e,n,o,r){return"function"==typeof t.addEventListener?i.apply(null,arguments):"function"==typeof n?i.bind(null,document).apply(null,arguments):("string"==typeof t&&(t=document.querySelectorAll(t)),Array.prototype.map.call(t,function(t){return i(t,e,n,o,r)}))}},879:function(t,n){n.node=function(t){return void 0!==t&&t instanceof HTMLElement&&1===t.nodeType},n.nodeList=function(t){var e=Object.prototype.toString.call(t);return void 0!==t&&("[object NodeList]"===e||"[object HTMLCollection]"===e)&&"length"in t&&(0===t.length||n.node(t[0]))},n.string=function(t){return"string"==typeof t||t instanceof String},n.fn=function(t){return"[object Function]"===Object.prototype.toString.call(t)}},370:function(t,e,n){var f=n(879),l=n(438);t.exports=function(t,e,n){if(!t&&!e&&!n)throw new Error("Missing required arguments");if(!f.string(e))throw new TypeError("Second argument must be a String");if(!f.fn(n))throw new TypeError("Third argument must be a Function");if(f.node(t))return c=e,a=n,(u=t).addEventListener(c,a),{destroy:function(){u.removeEventListener(c,a)}};if(f.nodeList(t))return o=t,r=e,i=n,Array.prototype.forEach.call(o,function(t){t.addEventListener(r,i)}),{destroy:function(){Array.prototype.forEach.call(o,function(t){t.removeEventListener(r,i)})}};if(f.string(t))return t=t,e=e,n=n,l(document.body,t,e,n);throw new TypeError("First argument must be a String, HTMLElement, HTMLCollection, or NodeList");var o,r,i,u,c,a}},817:function(t){t.exports=function(t){var e,n="SELECT"===t.nodeName?(t.focus(),t.value):"INPUT"===t.nodeName||"TEXTAREA"===t.nodeName?((e=t.hasAttribute("readonly"))||t.setAttribute("readonly",""),t.select(),t.setSelectionRange(0,t.value.length),e||t.removeAttribute("readonly"),t.value):(t.hasAttribute("contenteditable")&&t.focus(),n=window.getSelection(),(e=document.createRange()).selectNodeContents(t),n.removeAllRanges(),n.addRange(e),n.toString());return n}},279:function(t){function e(){}e.prototype={on:function(t,e,n){var o=this.e||(this.e={});return(o[t]||(o[t]=[])).push({fn:e,ctx:n}),this},once:function(t,e,n){var o=this;function r(){o.off(t,r),e.apply(n,arguments)}return r._=e,this.on(t,r,n)},emit:function(t){for(var e=[].slice.call(arguments,1),n=((this.e||(this.e={}))[t]||[]).slice(),o=0,r=n.length;o<r;o++)n[o].fn.apply(n[o].ctx,e);return this},off:function(t,e){var n=this.e||(this.e={}),o=n[t],r=[];if(o&&e)for(var i=0,u=o.length;i<u;i++)o[i].fn!==e&&o[i].fn._!==e&&r.push(o[i]);return r.length?n[t]=r:delete n[t],this}},t.exports=e,t.exports.TinyEmitter=e}},r={},o.n=function(t){var e=t&&t.__esModule?function(){return t.default}:function(){return t};return o.d(e,{a:e}),e},o.d=function(t,e){for(var n in e)o.o(e,n)&&!o.o(t,n)&&Object.defineProperty(t,n,{enumerable:!0,get:e[n]})},o.o=function(t,e){return Object.prototype.hasOwnProperty.call(t,e)},o(686).default;function o(t){if(r[t])return r[t].exports;var e=r[t]={exports:{}};return n[t](e,e.exports,o),e.exports}var n,r});</script>
-<script src="../assets/quarto/quarto-b39fa1e90dba.js" type="module"></script>
+<script src="../assets/quarto/quarto-3ba42a6c2a25.js" type="module"></script>
 <script src="../assets/quarto/quarto-749ce77dfc9b.js" type="module"></script>
-<script src="../assets/quarto/quarto-084cbc5278b0.js" type="module"></script>
+<script src="../assets/quarto/quarto-eb107f4ee765.js" type="module"></script>
 <script>/**
  * @popperjs/core v2.11.7 - MIT License
  */
@@ -2162,7 +2166,7 @@ vertical-align: -.125em;
 .bi-globe-central-south-asia-fill::before { content: "\f91d"; }
 .bi-globe-europe-africa-fill::before { content: "\f91e"; }
 </style>
-<link href="../assets/quarto/quarto-2b2a7bf9813a.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../assets/quarto/quarto-a84d255ff64e.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script>/**
  * Minified by jsDelivr using Terser v5.37.0.
  * Original file: /npm/requirejs@2.3.6/require.js
@@ -2179,9 +2183,6 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 <style>
 :root{--bs-link-color:#a31632;--bs-body-color:#222e32} body{line-height:1.6} #title-block-header{border-top:5px solid #ae1936;padding:1.25rem 0 .8rem;border-bottom:1px solid #d8d1d3} h1.title{font-family:Georgia,serif;font-weight:500;font-size:clamp(2.2rem,5vw,3.65rem);line-height:1.06;letter-spacing:-.035em;color:#322c30}.subtitle{color:#60565a} h2{font-family:Georgia,serif;font-size:2rem;line-height:1.14;color:#542636;margin-top:3.6rem} h3{font-size:1.3rem;margin-top:2rem} .table{font-size:.88rem} .table thead{color:#841931;background:#f8f1f2} .table td,.table th{padding:.35rem .6rem} .quarto-figure{margin-top:1.3rem} figcaption{color:#625c60!important} .cell-output-display{overflow-x:auto} #TOC{font-size:.84rem} @media print{#quarto-margin-sidebar{display:none}figure,table{break-inside:avoid}}</style>
-
-
-<link rel="canonical" href="https://noam.pe/jne-2026/informes/enapres.html">
 <link rel="stylesheet" href="../assets/informes.css">
 </head>
 
@@ -2189,32 +2190,32 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
 <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-  <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Contenido</h2>
    
   <ul>
-  <li><a href="#cómo-cambió-la-victimización" id="toc-cómo-cambió-la-victimización" class="nav-link active" data-scroll-target="#cómo-cambió-la-victimización">Cómo cambió la victimización</a></li>
-  <li><a href="#quiénes-sufrieron-extorsión-y-quiénes-percibieron-riesgo" id="toc-quiénes-sufrieron-extorsión-y-quiénes-percibieron-riesgo" class="nav-link" data-scroll-target="#quiénes-sufrieron-extorsión-y-quiénes-percibieron-riesgo">Quiénes sufrieron extorsión y quiénes percibieron riesgo</a></li>
-  <li><a href="#extorsión-robo-de-celular-y-estafa-en-el-perú-urbano" id="toc-extorsión-robo-de-celular-y-estafa-en-el-perú-urbano" class="nav-link" data-scroll-target="#extorsión-robo-de-celular-y-estafa-en-el-perú-urbano">Extorsión, robo de celular y estafa en el Perú urbano</a></li>
-  <li><a href="#temor-al-delito-según-la-experiencia-de-extorsión" id="toc-temor-al-delito-según-la-experiencia-de-extorsión" class="nav-link" data-scroll-target="#temor-al-delito-según-la-experiencia-de-extorsión">Temor al delito según la experiencia de extorsión</a>
+  <li><a href="#cómo-cambió-la-victimización" id="toc-cómo-cambió-la-victimización" class="nav-link active" data-scroll-target="#cómo-cambió-la-victimización">Evolución de la victimización urbana entre 2012 y 2025</a></li>
+  <li><a href="#quiénes-sufrieron-extorsión-y-quiénes-percibieron-riesgo" id="toc-quiénes-sufrieron-extorsión-y-quiénes-percibieron-riesgo" class="nav-link" data-scroll-target="#quiénes-sufrieron-extorsión-y-quiénes-percibieron-riesgo">Perfil demográfico de las víctimas y percepción de riesgo</a></li>
+  <li><a href="#extorsión-robo-de-celular-y-estafa-en-el-perú-urbano" id="toc-extorsión-robo-de-celular-y-estafa-en-el-perú-urbano" class="nav-link" data-scroll-target="#extorsión-robo-de-celular-y-estafa-en-el-perú-urbano">Concurrencia con el robo de celular y la estafa</a></li>
+  <li><a href="#temor-al-delito-según-la-experiencia-de-extorsión" id="toc-temor-al-delito-según-la-experiencia-de-extorsión" class="nav-link" data-scroll-target="#temor-al-delito-según-la-experiencia-de-extorsión">Temor al delito y conductas de resguardo según la experiencia previa</a>
   <ul class="collapse">
-  <li><a href="#magnitud-de-las-asociaciones" id="toc-magnitud-de-las-asociaciones" class="nav-link" data-scroll-target="#magnitud-de-las-asociaciones">Magnitud de las asociaciones</a></li>
+  <li><a href="#magnitud-de-las-asociaciones" id="toc-magnitud-de-las-asociaciones" class="nav-link" data-scroll-target="#magnitud-de-las-asociaciones">Magnitud estadística de las asociaciones</a></li>
   </ul></li>
-  <li><a href="#los-24-departamentos-y-el-callao" id="toc-los-24-departamentos-y-el-callao" class="nav-link" data-scroll-target="#los-24-departamentos-y-el-callao">Los 24 departamentos y el Callao</a></li>
-  <li><a href="#las-15-circunscripciones-de-segunda-elección-regional" id="toc-las-15-circunscripciones-de-segunda-elección-regional" class="nav-link" data-scroll-target="#las-15-circunscripciones-de-segunda-elección-regional">Las 15 circunscripciones de segunda elección regional</a></li>
-  <li><a href="#cómo-se-produjo-la-amenaza" id="toc-cómo-se-produjo-la-amenaza" class="nav-link" data-scroll-target="#cómo-se-produjo-la-amenaza">Cómo se produjo la amenaza</a></li>
-  <li><a href="#la-denuncia-y-los-motivos-para-dejar-de-denunciar" id="toc-la-denuncia-y-los-motivos-para-dejar-de-denunciar" class="nav-link" data-scroll-target="#la-denuncia-y-los-motivos-para-dejar-de-denunciar">La denuncia y los motivos para dejar de denunciar</a></li>
+  <li><a href="#los-24-departamentos-y-el-callao" id="toc-los-24-departamentos-y-el-callao" class="nav-link" data-scroll-target="#los-24-departamentos-y-el-callao">Distribución territorial en los 24 departamentos y el Callao</a></li>
+  <li><a href="#las-15-circunscripciones-de-segunda-elección-regional" id="toc-las-15-circunscripciones-de-segunda-elección-regional" class="nav-link" data-scroll-target="#las-15-circunscripciones-de-segunda-elección-regional">Línea de base en las 15 circunscripciones con segunda elección regional</a></li>
+  <li><a href="#cómo-se-produjo-la-amenaza" id="toc-cómo-se-produjo-la-amenaza" class="nav-link" data-scroll-target="#cómo-se-produjo-la-amenaza">Canales de contacto, amenazas y reiteración</a></li>
+  <li><a href="#la-denuncia-y-los-motivos-para-dejar-de-denunciar" id="toc-la-denuncia-y-los-motivos-para-dejar-de-denunciar" class="nav-link" data-scroll-target="#la-denuncia-y-los-motivos-para-dejar-de-denunciar">La decisión de denunciar y las razones del subregistro</a></li>
   <li><a href="#fuente-y-cálculo-de-los-indicadores" id="toc-fuente-y-cálculo-de-los-indicadores" class="nav-link" data-scroll-target="#fuente-y-cálculo-de-los-indicadores">Fuente y cálculo de los indicadores</a></li>
   </ul>
 </nav>
 </div>
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<nav class="volver-informes" aria-label="Volver al portal"><a href="../fuentes.html">← Fuentes analizadas</a></nav>
+<nav class="volver-informes" aria-label="Volver al portal"><a href="../fuentes.html">← Informes del estudio</a></nav>
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Victimización por extorsión</h1>
-<p class="subtitle lead">Perú urbano, 2012–2025, según la Encuesta Nacional de Programas Presupuestales (ENAPRES) del INEI</p>
+<p class="subtitle lead">Perú urbano, 2012–2025, según la Encuesta Nacional de Programas Presupuestales (ENAPRES) del Instituto Nacional de Estadística e Informática (INEI)</p>
 </div>
 
 
@@ -2243,11 +2244,13 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </header>
 
 
-<p>En 2025, el INEI situó la victimización por extorsión, incluidos los intentos, en <strong>1.3 por cada 100 personas de 15 años o más</strong> en el Perú urbano. De quienes sufrieron al menos uno de estos hechos, <strong>20.8% presentó una denuncia</strong>. La encuesta también recoge los testimonios de quienes decidieron no denunciar: alrededor de cuatro de cada cinco víctimas. <a href="https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2076/libro.pdf">INEI, <em>Victimización en el Perú 2025</em>, cuadro 1.8 y gráfico 1.16</a>.</p>
-<p>Para el estudio de las elecciones de 2026 interesa saber cuán frecuente era esta experiencia en los territorios donde se hizo campaña. En las 15 circunscripciones de segunda elección regional, la ENAPRES de 2025 permite estimar que <strong>unas 129,000 personas</strong> sufrieron extorsión o un intento. La Libertad destaca por la frecuencia con que sus residentes urbanos declararon estos hechos. Las alertas electorales del JNE permiten examinar después los episodios que afectaron específicamente a actores políticos.</p>
+<p>En 2025, <strong>cuatro de cada cinco residentes urbanos que declararon haber sufrido una extorsión o un intento de este delito</strong> no acudieron a la Policía ni a otra autoridad. La Encuesta Nacional de Programas Presupuestales (ENAPRES) del Instituto Nacional de Estadística e Informática (INEI) pregunta cada año a los residentes urbanos de 15 años o más por los delitos sufridos en los doce meses anteriores a la entrevista.</p>
+<p>El <a href="https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2076/libro.pdf">informe oficial del INEI, <em>Victimización en el Perú 2025</em>, cuadro 1.8 y gráfico 1.16</a> estimó una tasa de 1.3 víctimas por cada 100 personas y estableció que el <strong>20.8% denunció lo ocurrido</strong>. El procesamiento propio de los microdatos anuales arroja una prevalencia de <strong>1.23%</strong>, con un intervalo aproximado de confianza del 95% entre 1.08% y 1.40%, y reproduce el porcentaje de denuncia publicado por el INEI.</p>
+<p>En las zonas urbanas de las 15 circunscripciones con segunda elección regional en 2026, alrededor de <strong>129,000 personas</strong> sufrieron extorsión o un intento según la encuesta de 2025. En La Libertad, la prevalencia de 3.58% casi triplicó el promedio urbano nacional. Estas cifras describen el entorno en el que se iniciaron las campañas para las Elecciones Regionales y Municipales de 2026 (ERM 2026). La ENAPRES recoge las experiencias de la población urbana en general, sin identificar a quienes postularon a cargos públicos ni vincular los hechos con actividades de campaña.</p>
 <section id="cómo-cambió-la-victimización" class="level2">
-<h2 class="anchored" data-anchor-id="cómo-cambió-la-victimización">Cómo cambió la victimización</h2>
-<div id="1035b23c" class="cell" data-execution_count="2">
+<h2 class="anchored" data-anchor-id="cómo-cambió-la-victimización">Evolución de la victimización urbana entre 2012 y 2025</h2>
+<p>Entre 2012 y 2015, el cuestionario de la ENAPRES recogió únicamente la extorsión consumada. A partir de 2016 incorporó una pregunta diferenciada para los intentos de extorsión. Cada año corresponde al de la entrevista y cada persona respondió por los doce meses anteriores. Quien declaró ambos hechos cuenta una sola vez en el indicador conjunto.</p>
+<div id="e15c25f1" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -2257,9 +2260,10 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </div>
 </div>
 </div>
-<p>En 2016 y 2017, algo más de cuatro de cada cien personas declararon extorsión o intento. La mayor parte correspondía a intentos. En 2021 el indicador conjunto llegó a 0.78%. Después fluctuó y pasó de 0.87% en 2024 a 1.23% en 2025. Los años identifican la fecha de entrevista. Cada persona respondió por los doce meses anteriores.</p>
-<p><strong>Extorsión e intento por año, 2012–2025</strong></p>
-<div id="253edafb" class="cell" data-execution_count="3">
+<p>Entre 2024 y 2025, <strong>la proporción de residentes urbanos que declaró haber sufrido una extorsión consumada se duplicó</strong>, al pasar de 0.24% a 0.48%, el registro más alto desde 2012. En esos mismos años, el indicador conjunto de extorsión o intento subió de 0.87% a 1.23%.</p>
+<p>La distinción entre hechos consumados y tentativas permite entender los valores de 2016 y 2017. En esos años, el indicador conjunto superó el 4% de la población urbana (4.30% y 4.35%), debido en gran medida a la frecuencia de los intentos declarados (4.03% y 3.98%). Conforme disminuyeron las tentativas, la proporción de víctimas de uno u otro hecho descendió hasta 0.78% en 2021 y luego fluctuó alrededor del 1%.</p>
+<p><strong>Extorsión e intento declarados por año en el Perú urbano, 2012–2025</strong></p>
+<div id="35819bf4" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <table class="dataframe table caption-top table-sm table-striped small">
 <thead>
@@ -2359,11 +2363,13 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </table>
 </div>
 </div>
-<p>Entre 2012 y 2015, la pregunta disponible permite seguir la extorsión por separado. Desde 2016 se puede identificar también a quienes sufrieron un intento. En 2025, de 60,214 personas con respuesta válida, 201 declararon extorsión y 456 declararon intento. Nueve respondieron afirmativamente a ambas preguntas. El total reúne a <strong>648 personas distintas</strong> y representa a unas <strong>275,000</strong> al aplicar los factores de expansión.</p>
+<p>En 2025 hubo 60,214 entrevistas con respuestas válidas a las dos preguntas de victimización. En esa muestra, 201 personas declararon haber sufrido una extorsión consumada y 456 reportaron un intento. Nueve declararon ambos hechos durante el mismo período, de modo que la muestra reúne <strong>648 víctimas distintas</strong>.</p>
+<p>Los factores anuales de expansión del INEI indican a cuántos residentes urbanos representa cada entrevistado según el diseño de la encuesta. Al ponderar las respuestas se obtiene una estimación nacional cercana a <strong>275,000 personas de 15 años o más</strong> afectadas por extorsión o intento en el Perú urbano.</p>
 </section>
 <section id="quiénes-sufrieron-extorsión-y-quiénes-percibieron-riesgo" class="level2">
-<h2 class="anchored" data-anchor-id="quiénes-sufrieron-extorsión-y-quiénes-percibieron-riesgo">Quiénes sufrieron extorsión y quiénes percibieron riesgo</h2>
-<div id="2f8970b7" class="cell" data-execution_count="4">
+<h2 class="anchored" data-anchor-id="quiénes-sufrieron-extorsión-y-quiénes-percibieron-riesgo">Perfil demográfico de las víctimas y percepción de riesgo</h2>
+<p>La victimización recoge si la persona sufrió una extorsión o un intento durante los doce meses previos a la entrevista. La percepción de riesgo recoge si considera posible sufrir una extorsión en los doce meses siguientes. Ambos indicadores se calculan sobre las respuestas válidas de cada grupo demográfico.</p>
+<div id="c723d759" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -2373,9 +2379,9 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </div>
 </div>
 </div>
-<p>Los mayores porcentajes se observan entre los 25 y los 59 años. Alrededor de 17 de cada 1,000 personas en esas edades declararon extorsión o intento. Entre los jóvenes de 15 a 24 años fueron cinco por cada 1,000 y entre las personas de 60 años o más, seis.</p>
-<p><strong>Experiencia en el último año y riesgo percibido para el siguiente, 2025</strong></p>
-<div id="f92c5ce3" class="cell" data-execution_count="5">
+<p>La victimización se concentró entre los adultos de 25 a 59 años. Cerca de 17 de cada 1,000 personas de 25 a 39 años (1.77%) y de 40 a 59 años (1.72%) declararon haber sufrido una extorsión o un intento. En los dos grupos, la proporción fue más de tres veces la registrada entre los jóvenes de 15 a 24 años (0.51%) y casi el triple de la observada entre las personas de 60 años o más (0.61%). La prevalencia alcanzó el 1.56% entre los hombres y el 0.93% entre las mujeres, con intervalos de confianza que no se superponen.</p>
+<p><strong>Victimización en los últimos doce meses y riesgo percibido para el año siguiente, 2025</strong></p>
+<div id="88bb3fbc" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <table class="dataframe table caption-top table-sm table-striped small">
 <thead>
@@ -2427,12 +2433,13 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </table>
 </div>
 </div>
-<p>La encuesta también preguntó a las personas si creían que podían sufrir una extorsión en los <strong>doce meses siguientes</strong>. En 2025, el 28.4% respondió que sí. La percepción fue mayor entre los hombres (31.8%) que entre las mujeres (25.4%). Entre las personas de 25 a 59 años, cerca de una de cada tres consideraba posible sufrir una extorsión.</p>
+<p>En el conjunto del Perú urbano, el 28.4% de los residentes de 15 años o más consideraba posible sufrir una extorsión en los doce meses siguientes. Entre las personas de 25 a 59 años, prácticamente una de cada tres anticipaba ese peligro (32.6% entre los 25 y 39 años y 33.3% entre los 40 y 59). Los hombres lo expresaban con mayor frecuencia (31.8%) que las mujeres (25.4%).</p>
 </section>
 <section id="extorsión-robo-de-celular-y-estafa-en-el-perú-urbano" class="level2">
-<h2 class="anchored" data-anchor-id="extorsión-robo-de-celular-y-estafa-en-el-perú-urbano">Extorsión, robo de celular y estafa en el Perú urbano</h2>
-<p>En 2025, el <strong>8.94%</strong> de las personas de 15 años o más declaró el robo de un celular en los doce meses anteriores, el <strong>2.00%</strong> sufrió una estafa y el <strong>1.23%</strong> sufrió extorsión o un intento. La ENAPRES pregunta a quienes declararon un robo de dinero, cartera u otras pertenencias si les robaron específicamente el teléfono. Esa respuesta permite identificar el bien sustraído.</p>
-<div id="1441fc62" class="cell" data-execution_count="6">
+<h2 class="anchored" data-anchor-id="extorsión-robo-de-celular-y-estafa-en-el-perú-urbano">Concurrencia con el robo de celular y la estafa</h2>
+<p>Durante los doce meses previos a la entrevista de 2025, el 8.94% de la población urbana de 15 años o más declaró haber sufrido el robo de un teléfono celular, el 2.00% reportó una estafa y el 1.23% señaló una extorsión o un intento. La ENAPRES identifica el robo de celular al preguntar a quienes reportaron el robo de dinero, cartera u otras pertenencias qué objetos les sustrajeron.</p>
+<p>Una misma persona puede sufrir varios delitos durante el año. Para conocer con qué frecuencia coincidieron estas experiencias, se comparó la proporción de personas que declararon el robo de celular o una estafa según hubieran sufrido una extorsión o un intento en el mismo período.</p>
+<div id="e8fe3023" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <table class="dataframe table caption-top table-sm table-striped small">
 <thead>
@@ -2460,11 +2467,12 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </table>
 </div>
 </div>
-<p>De cada 100 personas que sufrieron extorsión o un intento, <strong>16 también declararon el robo de su celular</strong>. Entre quienes no sufrieron extorsión ni intento, fueron alrededor de nueve de cada 100. También fue más frecuente declarar una estafa en el primer grupo (4.9%) que en el segundo (2.0%). Son experiencias que una misma persona reportó dentro de los doce meses previos a la entrevista.</p>
+<p>Dieciséis de cada cien víctimas de extorsión o intento (16.0%) declararon haber sufrido también el robo de su teléfono celular, frente a casi nueve de cada cien (8.9%) entre quienes no atravesaron esa experiencia. La diferencia fue de 7.1 puntos porcentuales. En las estafas, la proporción alcanzó el 4.9% en el primer grupo y el 2.0% en el segundo, una diferencia de 2.9 puntos. La encuesta permite identificar a las personas que sufrieron varios delitos durante el año, aunque se desconoce si los hechos estuvieron relacionados.</p>
 </section>
 <section id="temor-al-delito-según-la-experiencia-de-extorsión" class="level2">
-<h2 class="anchored" data-anchor-id="temor-al-delito-según-la-experiencia-de-extorsión">Temor al delito según la experiencia de extorsión</h2>
-<div id="93cf12a1" class="cell" data-execution_count="7">
+<h2 class="anchored" data-anchor-id="temor-al-delito-según-la-experiencia-de-extorsión">Temor al delito y conductas de resguardo según la experiencia previa</h2>
+<p>La encuesta permite examinar cómo varían la percepción de peligro y los hábitos cotidianos de protección entre las personas que declararon haber sufrido una extorsión o un intento y las que no reportaron esos hechos. Cada cruce comprende a quienes dieron respuestas válidas a ambas preguntas.</p>
+<div id="1569969b" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -2474,8 +2482,8 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </div>
 </div>
 </div>
-<p>La experiencia de extorsión está asociada, sobre todo, con la expectativa de volver a sufrirla. El <strong>71.6%</strong> de las víctimas creía que podía sufrir extorsión en los doce meses siguientes. Entre las demás personas, el <strong>27.9%</strong> contemplaba esa posibilidad. Para este cruce se contó con 24,000 personas que respondieron tanto las preguntas sobre victimización como las de percepción. De ellas, 299 declararon extorsión o intento.</p>
-<div id="4668debe" class="cell" data-execution_count="8">
+<p>La diferencia más pronunciada entre ambos grupos corresponde a la expectativa de sufrir una extorsión en los doce meses siguientes. De las 24,000 personas que respondieron las preguntas de victimización y percepción, 299 declararon haber sufrido una extorsión o un intento. El <strong>71.6%</strong> de quienes ya habían pasado por esa experiencia consideraba posible sufrir una extorsión en el año siguiente, frente al <strong>27.9%</strong> de los demás residentes urbanos.</p>
+<div id="d514ace0" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <table class="dataframe table caption-top table-sm table-striped small">
 <thead>
@@ -2509,10 +2517,12 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </table>
 </div>
 </div>
-<p>El temor también aparece en una decisión cotidiana. El 54.5% de quienes sufrieron extorsión o intento evitaba contestar el celular en la calle por miedo a la delincuencia, frente al 43.3% en el otro grupo. Sentirse inseguro al caminar a solas por el barrio de noche fue frecuente en ambos grupos. Para esta última comparación, el intervalo de la diferencia abarca desde −0.2 hasta 17.7 puntos porcentuales, incluido el cero.</p>
+<p>Más de la mitad de quienes sufrieron una extorsión o un intento (54.5%) evitaba contestar el teléfono celular en la calle por temor a la delincuencia, frente al 43.3% de quienes no reportaron esos hechos.</p>
+<p>La inseguridad al caminar a solas por el barrio durante la noche estaba extendida en ambos grupos (65.9% entre las víctimas y 57.1% en el resto). La diferencia de 8.8 puntos porcentuales tiene un intervalo aproximado de confianza del 95% que va de −0.2 a 17.7 puntos. Como el intervalo incluye el cero, los datos también son compatibles con una diferencia nula en la población.</p>
 <section id="magnitud-de-las-asociaciones" class="level3">
-<h3 class="anchored" data-anchor-id="magnitud-de-las-asociaciones">Magnitud de las asociaciones</h3>
-<div id="53d6ecba" class="cell" data-execution_count="9">
+<h3 class="anchored" data-anchor-id="magnitud-de-las-asociaciones">Magnitud estadística de las asociaciones</h3>
+<p>El coeficiente <em>phi</em> (φ) mide la asociación entre dos respuestas de sí o no y varía entre −1 y 1. Un valor positivo indica que la otra experiencia, percepción o conducta fue más frecuente entre quienes sufrieron extorsión o intento. La última columna expresa la diferencia en puntos porcentuales y su intervalo de confianza del 95%.</p>
+<div id="3060f29d" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <table class="dataframe table caption-top table-sm table-striped small">
 <thead>
@@ -2558,13 +2568,13 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </table>
 </div>
 </div>
-<p>El coeficiente <em>phi</em> (φ) mide cuánto coinciden dos respuestas de sí o no entre las mismas personas. Va de −1 a 1. Un valor positivo indica que quien declaró extorsión o intento también tendió a declarar la otra experiencia. La relación más marcada se observa con la percepción de sufrir extorsión (φ = 0.104). La diferencia entre grupos, <strong>43.7 puntos</strong>, expresa ese resultado en una escala más fácil de interpretar. Los cruces describen asociaciones individuales sin ajuste por edad, sexo o territorio.</p>
+<p>La asociación más marcada se observa entre la experiencia previa de extorsión o intento y la expectativa de sufrir una extorsión (φ = 0.104). La diferencia de <strong>43.7 puntos porcentuales</strong> tiene un intervalo de confianza de 35.8 a 51.7 puntos. Las asociaciones son menores en el robo de celular (φ = 0.028), la precaución al contestar el teléfono en la calle (φ = 0.025), la estafa (φ = 0.023) y la inseguridad al caminar de noche (φ = 0.019). Los cruces describen asociaciones individuales sin ajuste por edad, sexo o territorio. Por ello, se desconoce cuánto del temor se explica por la experiencia previa.</p>
 </section>
 </section>
 <section id="los-24-departamentos-y-el-callao" class="level2">
-<h2 class="anchored" data-anchor-id="los-24-departamentos-y-el-callao">Los 24 departamentos y el Callao</h2>
-<p>La comparación comprende la población urbana de los 24 departamentos y de la Provincia Constitucional del Callao. El total departamental de Lima reúne a Lima Metropolitana, con 43 distritos, y a Lima Provincias, con nueve provincias. El apartado de segunda elección regional presenta Lima Provincias como circunscripción propia.</p>
-<div id="23482026" class="cell" data-execution_count="10">
+<h2 class="anchored" data-anchor-id="los-24-departamentos-y-el-callao">Distribución territorial en los 24 departamentos y el Callao</h2>
+<p>La ENAPRES asigna a cada persona al departamento donde reside habitualmente, con independencia de dónde ocurrió la extorsión o el intento. En esta comparación, el departamento de Lima agrupa los 43 distritos de Lima Metropolitana y las nueve provincias de Lima Provincias. La Provincia Constitucional del Callao se presenta por separado.</p>
+<div id="6e1e3026" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -2574,9 +2584,9 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </div>
 </div>
 </div>
-<p>La Libertad registró el mayor porcentaje de residentes urbanos que declararon extorsión o intento (<strong>3.58%</strong>, intervalo de 2.87% a 4.47%). En <strong>Lima Metropolitana</strong>, la estimación fue de <strong>1.24%</strong>. El total del departamento de Lima fue de <strong>1.18%</strong> y el del Callao, de <strong>1.26%</strong>. El gráfico muestra el margen de incertidumbre junto a cada estimación departamental.</p>
-<p><strong>Victimización y percepción de inseguridad entre residentes urbanos, 2025</strong></p>
-<div id="c16d1baa" class="cell" data-execution_count="11">
+<p>En La Libertad, el <strong>3.58%</strong> de los residentes urbanos declaró extorsión o intento en 2025. Incluso el límite inferior de su intervalo de confianza (2.87% a 4.47%) supera el promedio urbano nacional de 1.23%. La prevalencia en el departamento de Lima fue de 1.18%, cercana al 1.24% de Lima Metropolitana y al 1.26% del Callao. Para interpretar el volumen de casos que concentra la capital en los registros policiales conviene tener en cuenta el tamaño de su población.</p>
+<p><strong>Victimización y percepción de inseguridad entre residentes urbanos por departamento, 2025</strong></p>
+<div id="0dc2b705" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-display">
 <table class="dataframe table caption-top table-sm table-striped small">
 <thead>
@@ -2768,11 +2778,13 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </table>
 </div>
 </div>
-<p>En Puno, el 14.35% declaró que le habían robado el celular y el 79.1% se sentía inseguro al caminar solo por su barrio de noche. En La Libertad, donde fue más frecuente la experiencia de extorsión, esos porcentajes fueron 6.75% y 54.1%. En Madre de Dios, el 53.0% creía que podía sufrir una extorsión en los doce meses siguientes.</p>
+<p>En Puno se registraron los porcentajes más altos del país de inseguridad al caminar de noche (79.1%) y robo de celular (14.35%). En La Libertad, donde la victimización por extorsión o intento casi quintuplicó la de Puno (3.58% y 0.73%, respectivamente), tanto la inseguridad nocturna (54.1%) como el robo de celular (6.75%) fueron menos frecuentes.</p>
+<p>En Madre de Dios, más de la mitad de la población urbana (53.0%) creía posible sufrir una extorsión en el año siguiente y el 1.24% declaró haber sufrido una extorsión o un intento en los doce meses previos. La experiencia que los residentes comunican y el peligro que anticipan ofrecen dos perspectivas distintas sobre las condiciones de seguridad en que se realiza una campaña electoral.</p>
 </section>
 <section id="las-15-circunscripciones-de-segunda-elección-regional" class="level2">
-<h2 class="anchored" data-anchor-id="las-15-circunscripciones-de-segunda-elección-regional">Las 15 circunscripciones de segunda elección regional</h2>
-<div id="2b2fcd38" class="cell" data-execution_count="12">
+<h2 class="anchored" data-anchor-id="las-15-circunscripciones-de-segunda-elección-regional">Línea de base en las 15 circunscripciones con segunda elección regional</h2>
+<p>El trabajo de campo cualitativo de 2026 se organizó en las 15 circunscripciones donde los equipos territoriales del Jurado Nacional de Elecciones (JNE) permanecieron activos durante la segunda elección regional. Para conocer las condiciones previas a la campaña, se analizaron las respuestas de sus residentes urbanos en la ENAPRES de 2025. En esta comparación, Lima Provincias comprende las nueve provincias que participan en la elección regional y excluye a Lima Metropolitana.</p>
+<div id="ab4514a9" class="cell" data-execution_count="12">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -2782,9 +2794,10 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </div>
 </div>
 </div>
-<p>En conjunto, el 1.34% de los residentes urbanos de estas circunscripciones declaró extorsión o intento en 2025. En La Libertad, la cifra llegó a <strong>3.58%</strong>, unas 36 personas por cada 1,000. Las líneas horizontales muestran la precisión de cada estimación. En Cajamarca, por ejemplo, el intervalo va de 0.39% a 1.74%.</p>
-<p><strong>Victimización y riesgo percibido por circunscripción, 2025</strong></p>
-<div id="85a6eb6c" class="cell" data-execution_count="13">
+<p>En el conjunto de estas circunscripciones, el <strong>1.34%</strong> de los residentes urbanos de 15 años o más declaró haber sufrido una extorsión o un intento, lo que equivale a unas 129,000 personas. En La Libertad fueron alrededor de 36 víctimas por cada 1,000 residentes urbanos (3.58%).</p>
+<p>En las otras 14 circunscripciones, el coeficiente de variación supera el 15%, por lo que sus estimaciones son referenciales. En Cajamarca, por ejemplo, la estimación puntual de 0.82% tiene un intervalo de confianza de 0.39% a 1.74%. Con ese margen de incertidumbre, pequeñas diferencias entre territorios pueden deberse al muestreo.</p>
+<p><strong>Victimización y riesgo percibido en las 15 circunscripciones del trabajo de campo, 2025</strong></p>
+<div id="995d33e6" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-display">
 <table class="dataframe table caption-top table-sm table-striped small">
 <thead>
@@ -2890,13 +2903,13 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </table>
 </div>
 </div>
-<p>En Puno, el 41.4% de los residentes urbanos creía que podía sufrir una extorsión en los doce meses siguientes y el 0.73% declaró haberla sufrido o haber afrontado un intento en los doce meses previos. En La Libertad, esos porcentajes fueron 35.1% y 3.58%. Lima Provincias comprende las nueve provincias de la región que participan en la elección regional.</p>
+<p>Entre las 15 circunscripciones, Puno encabezó la percepción de riesgo de extorsión (41.4%), por delante de La Libertad (35.1%) y Arequipa (34.1%). En Puno y Arequipa, la victimización declarada (0.73% y 0.90%, respectivamente) quedó por debajo del promedio urbano nacional. En Junín, donde el 1.52% declaró una extorsión o un intento, el 21.0% consideraba posible sufrir una extorsión. En Tumbes, esas proporciones fueron de 1.06% y 15.8%.</p>
 </section>
 <section id="cómo-se-produjo-la-amenaza" class="level2">
-<h2 class="anchored" data-anchor-id="cómo-se-produjo-la-amenaza">Cómo se produjo la amenaza</h2>
-<p>En 2025 se pidió a cada víctima describir el episodio que consideraba más grave dentro de cada tipo de hecho. La comparación permite distinguir cómo se estableció el contacto y qué consecuencia anunció el agresor.</p>
-<p><strong>Medio de contacto en el episodio más grave, 2025</strong></p>
-<div id="af5e3e95" class="cell" data-execution_count="14">
+<h2 class="anchored" data-anchor-id="cómo-se-produjo-la-amenaza">Canales de contacto, amenazas y reiteración</h2>
+<p>En 2025, la ENAPRES pidió a las víctimas que describieran el episodio más grave de cada categoría. En particular, preguntó por el medio de contacto utilizado y el daño anunciado por el agresor. Las personas que sufrieron ambos hechos pudieron describir una extorsión consumada y una tentativa. Cada columna recoge las respuestas válidas para esa modalidad.</p>
+<p><strong>Medio de contacto utilizado en el episodio más grave, 2025</strong></p>
+<div id="050bb222" class="cell" data-execution_count="14">
 <div class="cell-output cell-output-display">
 <table class="dataframe table caption-top table-sm table-striped small">
 <thead>
@@ -2936,9 +2949,9 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </table>
 </div>
 </div>
-<p>Las llamadas y los SMS fueron el medio más frecuente en ambos grupos. Aparecieron en el 58.2% de los intentos y en el 37.2% de las extorsiones. El contacto cara a cara tuvo mayor presencia entre quienes declararon extorsión (33.6%) que entre quienes declararon un intento (12.2%).</p>
-<p><strong>Consecuencia anunciada por quien hizo la amenaza, 2025</strong></p>
-<div id="b9614a8d" class="cell" data-execution_count="15">
+<p>Entre quienes declararon un intento, casi seis de cada diez (58.2%) recibieron la exigencia por llamada o mensaje de texto (SMS) y el 12.2% tuvo contacto cara a cara con el agresor. Entre las víctimas de extorsión consumada, el contacto presencial alcanzó el <strong>33.6%</strong>, una frecuencia cercana a la de las llamadas o SMS (37.2%). Las redes sociales y la mensajería por internet tuvieron un peso similar en hechos consumados e intentos (29.2% y 29.3%, respectivamente).</p>
+<p><strong>Daño anunciado por quien formuló la amenaza en el episodio más grave, 2025</strong></p>
+<div id="bdccc4cc" class="cell" data-execution_count="15">
 <div class="cell-output cell-output-display">
 <table class="dataframe table caption-top table-sm table-striped small">
 <thead>
@@ -2993,11 +3006,12 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </table>
 </div>
 </div>
-<p>La amenaza más frecuente fue lastimar a un familiar o conocido. La mencionaron seis de cada diez víctimas en ambos grupos. También hubo hechos repetidos durante el año de referencia. El 26.9% de quienes sufrieron extorsión y el 33.7% de quienes sufrieron intento declararon dos o más episodios del tipo correspondiente.</p>
+<p>En ambas modalidades, el <strong>61.6%</strong> de las víctimas declaró que el agresor amenazó con lastimar a un familiar o a una persona conocida. La amenaza de secuestrar a un familiar o conocido alcanzó el 7.0% entre las extorsiones consumadas y el 2.0% entre los intentos. En conjunto, casi siete de cada diez víctimas de extorsión consumada señalaron que el daño anunciado se dirigía contra alguien de su entorno cercano.</p>
+<p>El 26.9% de quienes declararon una extorsión consumada y el 33.7% de quienes reportaron un intento señalaron haber sufrido dos o más episodios de la modalidad correspondiente durante los doce meses previos. La reiteración y las amenazas a familiares tienen especial importancia para el análisis de las campañas, en las que se hacen públicos los recorridos y lugares de reunión de las candidaturas.</p>
 </section>
 <section id="la-denuncia-y-los-motivos-para-dejar-de-denunciar" class="level2">
-<h2 class="anchored" data-anchor-id="la-denuncia-y-los-motivos-para-dejar-de-denunciar">La denuncia y los motivos para dejar de denunciar</h2>
-<div id="d677671b" class="cell" data-execution_count="16">
+<h2 class="anchored" data-anchor-id="la-denuncia-y-los-motivos-para-dejar-de-denunciar">La decisión de denunciar y las razones del subregistro</h2>
+<div id="66541e87" class="cell" data-execution_count="16">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -3007,9 +3021,9 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </div>
 </div>
 </div>
-<p>Entre quienes declararon extorsión, aproximadamente una de cada cuatro personas denunció. Entre quienes declararon un intento, lo hizo menos de una de cada cinco. El registro policial que se consulta en este portal recoge una parte de esas experiencias. La ENAPRES permite escuchar también las razones de quienes decidieron dejar el hecho sin denunciar.</p>
-<p><strong>Motivo principal de quienes no denunciaron, 2025</strong></p>
-<div id="6410b634" class="cell" data-execution_count="17">
+<p>Apenas una de cada cinco víctimas llevó lo ocurrido ante las autoridades. El porcentaje de denuncia alcanzó el <strong>20.8%</strong> en el conjunto de quienes sufrieron extorsión o intento, el <strong>24.0%</strong> entre las víctimas de extorsión consumada y el <strong>18.3%</strong> entre quienes atravesaron una tentativa. El primer porcentaje cuenta una sola vez a quienes declararon ambos hechos. A quienes optaron por no denunciar, la ENAPRES les preguntó por el motivo principal de su decisión.</p>
+<p><strong>Motivo principal declarado por las víctimas que no denunciaron, 2025</strong></p>
+<div id="c21f997d" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-display">
 <table class="dataframe table caption-top table-sm table-striped small">
 <thead>
@@ -3059,13 +3073,16 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </table>
 </div>
 </div>
-<p>Considerar la denuncia una pérdida de tiempo fue el motivo más frecuente en ambos grupos. El miedo a represalias tuvo un peso distinto. Lo mencionó el 27.5% de quienes dejaron de denunciar una extorsión y el 12.2% de quienes dejaron de denunciar un intento. Cada persona eligió el motivo principal para el tipo de hecho correspondiente.</p>
+<p>Tanto en las extorsiones consumadas como en los intentos predominó la convicción de que denunciar sería una pérdida de tiempo (32.1% y 36.7%, respectivamente). La desconfianza hacia la Policía tuvo un peso similar en ambas categorías (24.6% y 23.7%).</p>
+<p>La diferencia más marcada se observa en el <strong>temor a represalias</strong>. Entre las víctimas de extorsión consumada, el 27.5% lo señaló como la razón principal para dejar de denunciar, más del doble que entre quienes sufrieron un intento (12.2%). Por su parte, el 13.4% de quienes sufrieron un intento consideró el episodio de poca importancia. Entre las víctimas de extorsión consumada, esa proporción se redujo al 0.3%.</p>
+<p>En el año previo a las ERM 2026 se duplicó la proporción de residentes urbanos que declararon una extorsión consumada. La victimización por extorsión o intento se concentró en La Libertad y en la población de 25 a 59 años. Las amenazas alcanzaron con frecuencia a los familiares y más de la cuarta parte de las víctimas de extorsión consumada sufrió episodios reiterados.</p>
+<p>Para el estudio de las campañas, la decisión de denunciar delimita lo que puede conocerse a través del registro policial. Cerca de cuatro de cada cinco víctimas quedaron fuera de ese registro. En el caso de las candidaturas, las entrevistas permiten examinar también qué costos políticos anticipaban los equipos al decidir si pedían protección.</p>
 </section>
 <section id="fuente-y-cálculo-de-los-indicadores" class="level2">
 <h2 class="anchored" data-anchor-id="fuente-y-cálculo-de-los-indicadores">Fuente y cálculo de los indicadores</h2>
-<p><strong>Población y período.</strong> Se analizaron los módulos anuales de seguridad ciudadana de la Encuesta Nacional de Programas Presupuestales del INEI. La población de referencia son los residentes habituales de viviendas urbanas de 15 años o más. Se utilizaron entrevistas completas o incompletas con respuesta válida en la pregunta correspondiente. La serie empieza en 2012, primer año de los archivos consultados con respuestas a la pregunta de extorsión en los doce meses de levantamiento. <a href="https://proyectos.inei.gob.pe/microdatos/">INEI, portal de microdatos</a>.</p>
-<p><strong>Personas y tipos de hecho.</strong> La encuesta distingue la extorsión del intento de obtener dinero u otros bienes mediante una amenaza. La serie de extorsión usa la pregunta específica de cada año. Desde 2016, el indicador conjunto identifica a quienes contestaron sí a extorsión, intento o ambos. Se calcularon porcentajes ponderados con el factor anual de victimización y con el factor calibrado en 2020 y 2021. Para percepción se usó el factor específico del módulo en 2024 y 2025. Los perfiles territoriales corresponden al lugar de residencia de la persona entrevistada.</p>
-<p><strong>Comparación con el informe del INEI.</strong> El cuadro 1.8 del informe oficial publica 1.3 víctimas por cada 100 habitantes urbanos en 2025. El cálculo propio con los archivos anuales del estudio arroja 1.23% (intervalo aproximado del 95% de 1.08% a 1.40%). Los gráficos, los perfiles y las comparaciones territoriales de este informe emplean el cálculo propio. El 20.8% que declaró haber denunciado coincide con el gráfico 1.16 del INEI. <a href="https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2076/libro.pdf">INEI, <em>Victimización en el Perú 2025</em></a>.</p>
+<p><strong>Población y período.</strong> Se analizaron los módulos anuales de seguridad ciudadana de la ENAPRES. La población de referencia comprende a las personas de 15 años o más que residen habitualmente en viviendas urbanas. Se incluyeron entrevistas completas o incompletas con respuesta válida a la pregunta analizada. La serie comienza en 2012, el primer año consultado en que se dispuso de respuestas a la pregunta sobre extorsión durante los doce meses del levantamiento (<a href="https://proyectos.inei.gob.pe/microdatos/">INEI, portal de microdatos</a>).</p>
+<p><strong>Personas y tipos de hecho.</strong> La encuesta distingue la extorsión del intento de obtener dinero u otros bienes mediante una amenaza. Para la serie de extorsión se empleó la pregunta específica de cada año. Desde 2016, el indicador conjunto incluye a quienes respondieron afirmativamente a una o ambas preguntas. Para estimar la victimización se aplicó el factor anual de expansión y, en 2020 y 2021, el factor calibrado. Para la percepción se utilizó el factor específico del módulo en 2024 y 2025.</p>
+<p><strong>Comparación con el informe del INEI.</strong> El cuadro 1.8 del informe oficial consigna 1.3 víctimas por cada 100 habitantes urbanos de 15 años o más (<a href="https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2076/libro.pdf">INEI, <em>Victimización en el Perú 2025</em></a>). Con los archivos anuales del estudio se obtuvo 1.23% (intervalo aproximado del 95% de 1.08% a 1.40%). Los gráficos y las comparaciones de este informe emplean el cálculo propio. El porcentaje de víctimas que denunció (20.8%) coincide con el del gráfico 1.16 del INEI.</p>
 <p><strong>Cruces individuales de 2025.</strong> Cada comparación reúne a quienes dieron respuestas válidas para ambas variables. El robo de celular combina las preguntas 424 (ítem 9) y 458. Se cuenta como ausencia de robo la respuesta negativa al ítem 9 y se excluye el código «no tiene». La estafa corresponde al ítem 21. La expectativa de extorsión y la inseguridad al caminar de noche proceden de las preguntas 402 y 405, ponderadas con el factor del módulo de percepción. La pregunta 466 recoge si la persona evita contestar el celular en la calle por temor. Para cada cruce se calculó la correlación de Pearson ponderada entre indicadores binarios (φ) y la diferencia de proporciones con un intervalo aproximado por conglomerados. La encuesta recoge ambas respuestas en una misma entrevista.</p>
 <p><strong>Precisión.</strong> Los intervalos aproximan la variabilidad entre conglomerados de muestreo mediante linealización de la proporción ponderada y transformación logística, sin ajuste por estratificación. En las 15 circunscripciones, salvo La Libertad, el coeficiente de variación de la victimización supera el 15%. Sus cifras son referenciales. En las tablas sobre contacto, amenaza y denuncia, cada columna tiene como base las respuestas válidas de las víctimas de ese tipo de hecho. Las diferencias de una décima en las sumas se deben al redondeo.</p>
 <p><a href="../fuentes.html">Volver a los informes por fuente</a></p>
@@ -3151,7 +3168,8 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3160,8 +3178,69 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -3175,6 +3254,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3337,44 +3417,54 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3472,6 +3562,9 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
   </script>
 </div> <!-- /content -->
 

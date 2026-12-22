@@ -3,56 +3,56 @@
   "institucion": "Jurado Nacional de Elecciones",
   "lugar": "Perú",
   "anio": 2026,
-  "fecha": "2026-12-17",
-  "fecha_visible": "17 de diciembre de 2026",
+  "fecha": "2026-12-21",
+  "fecha_visible": "21 de diciembre de 2026",
   "proceso": "Elecciones regionales y municipales 2026",
-  "titulo": "Amenazas y extorsión contra candidatos",
-  "bajada": "Seis informes sobre las condiciones de campaña en el Perú, con un mapa de 108 episodios y entrevistas en 14 regiones.",
-  "imagen": "trujillo.webp",
-  "imagen_movil": "trujillo.webp",
-  "alt": "Recreación de una escena en Trujillo. Dos personas consultan un plano antes de una reunión.",
+  "titulo": "Competir bajo amenaza",
+  "bajada": "Seis informes sobre la extorsión y las decisiones de campaña en el Perú, con 108 episodios documentados y entrevistas en 14 regiones.",
+  "imagen": "presentacion/caminata-comas.webp",
+  "imagen_movil": "presentacion/caminata-comas.webp",
+  "alt": "Vista aérea de una caminata electoral por una avenida de Comas.",
   "mapa": "peru.webp",
   "fuentes": [
     {
       "archivo": "enapres.html",
-      "fuente": "INEI / ENAPRES",
+      "fuente": "INEI · ENAPRES",
       "titulo": "Victimización por extorsión",
-      "descripcion": "Personas que sufrieron extorsión o un intento de extorsión en el Perú urbano.",
+      "descripcion": "En 2025, una de cada cinco víctimas de extorsión o intento de extorsión en el Perú urbano denunció el hecho.",
       "periodo": "2012 a 2025"
     },
     {
       "archivo": "denuncias-sidpol.html",
-      "fuente": "MININTER / PNP / SIDPOL",
+      "fuente": "PNP · SIDPOL",
       "titulo": "Denuncias por extorsión",
-      "descripcion": "Modalidades de extorsión, lugar del hecho y tiempo hasta el registro policial.",
+      "descripcion": "De las 1,741 denuncias registradas del 4 al 31 de octubre de 2026, 220 (12.6%) correspondían a hechos previos a la votación.",
       "periodo": "Enero de 2019 a octubre de 2026"
     },
     {
       "archivo": "alertas-jne.html",
-      "fuente": "JNE / DNEECT",
+      "fuente": "JNE · DNEECT",
       "titulo": "Alertas contra actores políticos",
-      "descripcion": "Amenazas, ataques y extorsiones reportados durante y después de la campaña.",
+      "descripcion": "En 120 de las 135 alertas que registró el JNE, la persona afectada postulaba a una alcaldía.",
       "periodo": "Marzo a noviembre de 2026"
     },
     {
       "archivo": "prevencope.html",
-      "fuente": "JNE / PREVENCOPE",
+      "fuente": "JNE · PREVENCOPE",
       "titulo": "Riesgos electorales",
-      "descripcion": "Riesgos registrados en las elecciones generales y en las ERM de 2026.",
+      "descripcion": "En seis de los 38 episodios con una exigencia bajo amenaza, el pedido de dinero se vinculó con una decisión política.",
       "periodo": "Corte al 17 de noviembre de 2026"
     },
     {
       "archivo": "casos-campana.html",
-      "fuente": "JNE / Análisis integrado",
+      "fuente": "JNE · Mapa interactivo",
       "titulo": "Amenazas, extorsión y ataques en las ERM 2026",
-      "descripcion": "Mapa nacional de 108 episodios y análisis de los pedidos de dinero y las presiones sobre las candidaturas.",
+      "descripcion": "Los 108 episodios identificados afectaron a 102 personas o grupos en 19 departamentos y el Callao.",
       "periodo": "Mayo a noviembre de 2026"
     },
     {
       "archivo": "entrevistas.html",
-      "fuente": "JNE / Entrevistas",
+      "fuente": "JNE · Entrevistas",
       "titulo": "Amenazas y decisiones de campaña en las ERM 2026",
-      "descripcion": "Cómo respondieron los equipos de campaña y las autoridades a las amenazas. Entrevistas en 14 regiones.",
+      "descripcion": "Las entrevistas en 14 regiones documentan cambios de recorrido, pedidos de protección y decisiones de los equipos de campaña.",
       "periodo": "Corte al 16 de diciembre de 2026"
     }
   ],
@@ -96,5 +96,42 @@
       ]
     ]
   },
-  "indice_bajo_demanda": true
+  "indice_bajo_demanda": true,
+  "fotografias": [
+    {
+      "archivo": "presentacion/caminata-comas.webp",
+      "pie": "Caminata de campaña en Comas, Lima",
+      "alt": "Vista aérea de una caminata electoral por una avenida de Comas.",
+      "credito": "Archivo de campaña de Raúl Díaz",
+      "enlace": "https://rauldiaz.pe/"
+    },
+    {
+      "archivo": "presentacion/debate-canete.webp",
+      "pie": "Debate por la alcaldía provincial de Cañete",
+      "alt": "Dos participantes en los atriles de la Casa de la Cultura de Cañete.",
+      "credito": "Lima Sur Noticias",
+      "enlace": "https://wilfredocayllahua.com/2026/09/19/empezo-el-debate-de-candidatos-a-la-alcaldia-de-canete/"
+    },
+    {
+      "archivo": "presentacion/caravana-rimac.webp",
+      "pie": "Caravana de cierre de campaña en el Rímac, Lima",
+      "alt": "Candidatos y simpatizantes recorren el Rímac en una caravana de vehículos.",
+      "credito": "HCC Noticias",
+      "enlace": "https://hccnoticias.com/isabel-ayala-cierra-campana-en-el-rimac-con-una-caravana-celeste-de-mas-de-mil-vehiculos/"
+    },
+    {
+      "archivo": "presentacion/mitin-ate.webp",
+      "pie": "Interrupción de un mitin en Ate, Lima",
+      "alt": "El equipo de seguridad se acerca a Franco Vidal durante un mitin en Ate.",
+      "credito": "Infobae Perú",
+      "enlace": "https://www.infobae.com/peru/2026/09/21/te-estan-apuntando-seguridad-interrumpe-mitin-y-retira-al-alcalde-streamer-franco-vidal-ante-posible-peligro/"
+    },
+    {
+      "archivo": "presentacion/alto-trujillo.webp",
+      "pie": "Danilo Polo ante la prensa en Alto Trujillo",
+      "alt": "El candidato a la alcaldía de Alto Trujillo muestra su teléfono al hablar de las amenazas que denunció.",
+      "credito": "Infobae Perú",
+      "enlace": "https://www.infobae.com/peru/2026/08/12/dos-candidatos-a-alcaldias-de-la-libertad-denuncian-extorsiones-y-les-exigen-s-20-mil-y-s-50-mil-para-no-atentar-contra-sus-familias/"
+    }
+  ]
 }
