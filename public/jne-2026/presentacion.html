@@ -746,10 +746,15 @@ dialog{background:var(--paper);color:var(--ink);padding:0;border:0;width:min(116
 .forceSummary .forceMethod{color:var(--muted);font-size:33px;line-height:1.22;margin-top:15px}
 .forceGrid{padding:0;margin:48px 0 0;list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:26px;flex:1;min-height:0}
 .qual .forceGrid{margin-top:32px}
-.forceCard{grid-column:span 2;background:#fff;border:2px solid #d9dcde;padding:23px 28px 20px}
+.forceCard{grid-column:span 2;--accent:#9e2437;padding:25px 30px 22px}
+.forceCard:nth-child(1){background:#f6e1dd}
+.forceCard:nth-child(2){background:#dfebf5}
+.forceCard:nth-child(3){background:#dfede4}
+.forceCard:nth-child(4){background:#f6e9cc}
+.forceCard:nth-child(5){background:#eae5f4}
+.forceCard:nth-child(6){background:#dcefed}
 .quant .forceCard:nth-child(n+4){grid-column:span 3}
-.forceCard>span{font:500 36px/1 var(--serif);color:var(--accent);display:flex;gap:21px;align-items:center;font-variant-numeric:lining-nums}
-.forceCard>span:after{content:"";height:2px;flex:1;background:var(--hair)}
+.forceCard>span{font:500 36px/1 var(--serif);color:var(--accent);display:block;font-variant-numeric:lining-nums}
 .forceCard h3{font-size:43px;line-height:1.08;margin-top:14px;letter-spacing:-.025em}
 .forceCard p{font-size:34px;line-height:1.2;margin-top:12px}
 .forceCard strong{font-weight:600;color:var(--accent)}
@@ -863,7 +868,7 @@ dialog{background:var(--paper);color:var(--ink);padding:0;border:0;width:min(116
 <li class="forceCard"><span aria-hidden="true">01</span><h3>Libertad de campaña</h3><p>En Amazonas, las amenazas buscaban impedir visitas a algunos caseríos.</p></li>
 <li class="forceCard"><span aria-hidden="true">02</span><h3>El costo de pedir ayuda</h3><p>Un equipo de Puno temía que pedir protección pareciera una forma de ganar simpatías.</p></li>
 <li class="forceCard"><span aria-hidden="true">03</span><h3>Autonomía del equipo</h3><p>En Áncash, una persona intentó entrar al equipo de prensa mediante amenazas.</p></li>
-<li class="forceCard"><span aria-hidden="true">04</span><h3>Seguimiento del resguardo</h3><p>En Junín se elaboró un plan policial. En Cajamarca, la Policía acompañó al candidato.</p></li>
+<li class="forceCard"><span aria-hidden="true">04</span><h3>Policiamiento disuasivo</h3><p>En Junín hubo un plan policial y en Cajamarca, patrullajes y acompañamiento.</p></li>
 <li class="forceCard"><span aria-hidden="true">05</span><h3>Tiempo y gastos</h3><p>El equipo de Moquegua cambió la ruta y contrató seguridad la víspera del cierre.</p></li>
 <li class="forceCard"><span aria-hidden="true">06</span><h3>Seguir en campaña</h3><p>Una candidata de La Libertad siguió en carrera pese a que le exigieron dinero y el retiro.</p></li>
 </ol></main></section>
