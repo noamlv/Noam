@@ -28,6 +28,24 @@ const curatedEntries: SearchEntry[] = [
   { id: "product:water-sanitation", title: "Agua y saneamiento por distrito en Perú", description: "Explorador de cobertura de agua y servicio higiénico por red pública para 1,892 distritos con resultados oficiales de los Censos Nacionales 2025.", href: "/dataperu/agua-saneamiento", kind: "product", label: "Datos territoriales", topic: "gobierno", featured: true, keywords: ["agua por red pública", "saneamiento", "servicio higiénico", "desagüe", "brecha de agua", "censo 2025", "INEI", "distrito", "municipalidad", "viviendas", "Perú"] },
   { id: "product:education", title: "Matrícula escolar por distrito en Perú", description: "Explorador de matrícula EBR, nivel, ámbito, gestión y procedencia del dato para 1,892 distritos con información oficial del Minedu 2025.", href: "/dataperu/educacion", kind: "product", label: "Datos territoriales", topic: "gobierno", featured: true, keywords: ["educación", "matrícula escolar", "matrícula EBR", "educación básica regular", "Minedu", "Censo Educativo", "inicial", "primaria", "secundaria", "educación rural", "UGEL", "DRE", "distrito", "municipalidad", "Perú"] },
   { id: "electoral:erm", title: "Elecciones regionales y municipales 2026", description: "Inteligencia para preparar elección, transferencia y primeros meses de gestión subnacional.", href: "/electoral/erm-2026", kind: "product", label: "Elecciones y gestión", topic: "gobierno", featured: true, keywords: ["ERM", "alcaldes", "gobernadores", "transferencia", "100 días"] },
+  {
+    id: "jne:estudio", title: "Competir bajo amenaza", href: "/jne2026",
+    description: "Estudio del JNE sobre extorsión, intimidación y decisiones de campaña en las elecciones regionales y municipales de 2026.",
+    kind: "evidence", label: "Estudio del JNE", topic: "gobierno",
+    keywords: ["Jurado Nacional de Elecciones", "ERM 2026", "candidaturas", "violencia electoral"]
+  },
+  {
+    id: "jne:presentacion", title: "Presentación de Competir bajo amenaza", href: "/jne2026/presentacion",
+    description: "Presentación del estudio del JNE con un mapa interactivo de 108 episodios de campaña y testimonios sobre las amenazas.",
+    kind: "evidence", label: "Presentación", topic: "gobierno",
+    keywords: ["Jurado Nacional de Elecciones", "ERM 2026", "extorsión", "diapositivas", "mapa de casos"]
+  },
+  {
+    id: "jne:informes", title: "Informes de Competir bajo amenaza", href: "/jne-2026/fuentes.html",
+    description: "Informes del estudio del JNE sobre extorsión, denuncias policiales, alertas, riesgos electorales, episodios de campaña y entrevistas.",
+    kind: "evidence", label: "Informes", topic: "gobierno",
+    keywords: ["Jurado Nacional de Elecciones", "ERM 2026", "fuentes", "ENAPRES", "SIDPOL", "PREVENCOPE"]
+  },
   { id: "product:scope", title: "Diseñador de alcance NOAM", description: "Convierte una necesidad institucional en un brief inicial para estudios, observatorios o IA.", href: "/diagnostico", kind: "product", label: "Herramienta", topic: "gobierno", keywords: ["brief", "cotización", "alcance", "proyecto", "consultoría"] },
   { id: "guide:service-directory", title: "Servicios de análisis de datos para gobiernos y empresas", description: "Directorio para encontrar diagnósticos, evaluaciones, encuestas, observatorios, dashboards, estudios de mercado e IA por decisión o tema de gestión.", href: "/services", kind: "solution", label: "Directorio de servicios", topic: "gobierno", featured: true, keywords: ["servicios de análisis de datos", "consultoría de datos", "consultoría gobierno", "estudio", "diagnóstico", "línea de base", "evaluación de impacto", "encuesta", "observatorio", "dashboard", "visor", "inteligencia artificial", "municipalidad", "gobierno regional", "gobierno nacional", "empresa", "Perú"] },
   { id: "guide:contract-analysis", title: "Cómo abordar un problema con análisis de datos", description: "Guía para elegir entre diagnóstico, línea de base, evaluación, encuesta, observatorio, dashboard o IA aplicada antes de solicitar una propuesta.", href: "/contratar-analisis-datos", kind: "solution", label: "Guía de orientación", topic: "gobierno", featured: true, keywords: ["consultoría", "servicio", "contratar", "análisis de datos", "estudio", "línea de base", "evaluación de impacto", "encuesta", "dashboard", "observatorio", "gobierno regional", "municipalidad"] },
