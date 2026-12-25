@@ -8,7 +8,7 @@
   --noam-muted: #64748B;
   --noam-border: #E2E8F0;
 
-  --noam-font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --noam-font-sans: ui-sans-serif, system-ui, sans-serif;
   --noam-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -24,9 +24,31 @@
 .noam-logo {
   display: inline-block;
   color: var(--noam-ink);
-  height: 28px;
-  width: auto;
+  font-family: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
   vertical-align: middle;
+}
+
+.noam-logo__o {
+  position: relative;
+}
+
+.noam-logo__o > span {
+  visibility: hidden;
+}
+
+.noam-logo__o > svg {
+  position: absolute;
+  top: 50%;
+  left: calc(50% - 0.03em);
+  width: 0.78em;
+  width: 1.08cap;
+  height: auto;
+  transform: translate(-50%, -50%);
 }
 
 .dark .noam-logo,

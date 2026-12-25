@@ -1,21 +1,27 @@
-import type { SVGProps } from "react";
+import type { AriaAttributes } from "react";
 
-type NoamLogoProps = SVGProps<SVGSVGElement> & {
+type NoamLogoProps = AriaAttributes & {
   variant?: "wordmark" | "isotipo";
+  className?: string;
 };
 
-// The external paths inherit currentColor and are cached across pages.
 export function NoamLogo({ variant = "wordmark", className = "", ...props }: NoamLogoProps) {
-  const enso = variant === "isotipo";
+  const enso = <use href="/noam-enso.svg#enso" />;
+  if (variant === "isotipo") {
+    return (
+      <svg viewBox="0 0 600 600" role="img" aria-label="NOAM" className={`noam-enso ${className}`.trim()} {...props}>
+        {enso}
+      </svg>
+    );
+  }
+
+  // Place the SVG before the hidden O to preserve the original O-A kerning.
   return (
-    <svg
-      viewBox={enso ? "0 0 600 600" : "0 0 404 105"}
-      role="img"
-      aria-label="NOAM"
-      className={`${enso ? "noam-enso" : "noam-logo"} ${className}`.trim()}
-      {...props}
-    >
-      <use href={enso ? "/noam-enso.svg#enso" : "/wordmark.svg#wordmark"} />
-    </svg>
+    <span role="img" aria-label="NOAM" className={`noam-logo ${className}`.trim()} {...props}>
+      N<span className="noam-logo__o">
+        <svg viewBox="26 26 548 548" aria-hidden="true">{enso}</svg>
+        <span>O</span>
+      </span>AM
+    </span>
   );
 }
