@@ -2,6 +2,7 @@
 
 import { Download, RotateCcw, ShieldCheck } from "lucide-react";
 import NextLink from "next/link";
+import { NoamLogo } from "@/components/brand/NoamLogo";
 import { useMemo, useState } from "react";
 import {
   aiUseCases,
@@ -180,7 +181,10 @@ export function AiUseCaseLab() {
 
       <section className="ai-assessment-print hidden bg-white text-[#15211d]" aria-hidden="true">
         <header className="flex items-start justify-between border-b-2 border-[#15211d] pb-5">
-          <div><p className="text-xl font-semibold tracking-[0.18em]">NOAM</p><p className="mt-1 text-[9px] uppercase tracking-[0.16em] text-[#5f665f]">Gobierno · Datos · IA</p></div>
+          <div>
+            <NoamLogo variant="isotipo" />
+            <p className="mt-1 text-[9px] uppercase tracking-[0.16em] text-[#5f665f]">Gobierno · Datos · IA</p>
+          </div>
           <div className="text-right"><p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-[#b95337]">Evaluación inicial</p><p className="mt-1 text-[9px] text-[#777]">Metodología v1.0 · noam.pe</p></div>
         </header>
         <div className="mt-8 grid grid-cols-[1fr_130px] gap-8">

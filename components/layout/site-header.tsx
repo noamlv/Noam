@@ -1,5 +1,6 @@
 import { Menu } from "lucide-react";
 import NextLink from "next/link";
+import { NoamLogo } from "@/components/brand/NoamLogo";
 import { siteConfig } from "@/lib/site-config";
 import { Container } from "@/components/ui";
 import { SiteSearchTrigger } from "@/components/search/site-search-trigger";
@@ -10,10 +11,10 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-ink/10 bg-white/95 backdrop-blur-xl print:hidden">
       <Container as="nav" className="flex min-h-[4.75rem] items-center justify-between gap-6">
-        <NextLink href="/" className="group inline-flex min-h-11 items-center gap-3" aria-label="NOAM, inicio">
-          <span className="text-lg font-semibold tracking-[0.16em] text-ink">NOAM</span>
-          <span className="h-4 w-px bg-border-strong transition-colors group-hover:bg-rust" aria-hidden />
-          <span className="hidden text-[10px] font-semibold uppercase tracking-[0.16em] text-muted sm:inline">Gobierno · Datos · IA</span>
+        <NextLink href="/" className="group inline-flex min-h-11 shrink-0 items-center gap-3" aria-label="NOAM, inicio">
+          <NoamLogo variant="wordmark" aria-hidden="true" />
+          <span className="hidden h-4 w-px bg-border-strong transition-colors group-hover:bg-rust sm:block lg:hidden xl:block" aria-hidden />
+          <span className="hidden whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.16em] text-muted sm:inline lg:hidden xl:inline">Gobierno · Datos · IA</span>
         </NextLink>
 
         <div className="hidden items-center gap-5 lg:flex xl:gap-7">

@@ -8,7 +8,9 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { organizationJsonLd, personJsonLd, websiteJsonLd } from "@/lib/seo";
 import { runtimeCapabilities } from "@/lib/runtime-capabilities";
 import { siteConfig } from "@/lib/site-config";
+import brand from "@/tokens/brand-tokens.json";
 import "@/app/globals.css";
+import "@/tokens/brand.css";
 
 const sans = Manrope({
   subsets: ["latin"],
@@ -29,8 +31,12 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    shortcut: "/icon.svg"
+    icon: [
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon.svg", sizes: "any", type: "image/svg+xml" }
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }]
   },
   formatDetection: {
     email: false,
@@ -79,7 +85,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: brand.colors.white,
   colorScheme: "light"
 };
 

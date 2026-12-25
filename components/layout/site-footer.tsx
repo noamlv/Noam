@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import NextLink from "next/link";
+import { NoamLogo } from "@/components/brand/NoamLogo";
 import { WhatsAppLink } from "@/components/commercial/whatsapp-link";
 import { siteConfig } from "@/lib/site-config";
 import { Container } from "@/components/ui";
@@ -33,11 +34,11 @@ const standards = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 bg-[#15211d] text-[#f4f1e8] print:hidden">
+    <footer className="mt-24 bg-[var(--noam-ink)] text-white print:hidden">
       <Container className="py-14 md:py-20">
         <div className="grid gap-12 border-b border-white/15 pb-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_0.8fr_0.7fr] md:pb-20">
           <div>
-            <p className="text-lg font-semibold tracking-[0.16em]">NOAM</p>
+            <NoamLogo variant="wordmark" className="noam-logo--dark" />
             <p className="mt-6 max-w-lg text-2xl leading-tight tracking-[-0.035em] text-white/92 md:text-3xl">
               Estudios y análisis de datos para gobiernos y empresas.
             </p>

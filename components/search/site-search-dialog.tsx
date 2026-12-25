@@ -2,6 +2,7 @@
 
 import { ArrowUp, ArrowUpRight, X } from "lucide-react";
 import NextLink from "next/link";
+import { NoamLogo } from "@/components/brand/NoamLogo";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { isPublicSearchPath, normalizeSearchText, searchEntries, type SearchEntry } from "@/lib/search-core";
 
@@ -102,7 +103,7 @@ export function SiteSearchDialog({ id, onClose }: { id: string; onClose: () => v
       }}
       className="fixed inset-0 m-0 h-[100dvh] max-h-none w-full max-w-none overflow-y-auto overscroll-contain border-0 bg-white p-0 text-ink backdrop:bg-white">
       <header className="sticky top-0 z-10 mx-auto flex min-h-16 max-w-[var(--max-width-lg)] items-center justify-between gap-4 bg-white px-5 pt-[env(safe-area-inset-top)] sm:px-10">
-        <span className="text-lg font-semibold tracking-[0.16em]">NOAM</span>
+        <NoamLogo variant="wordmark" />
         <div className="flex items-center gap-2 sm:gap-4">
           <button type="button" aria-label="Cerrar búsqueda" onClick={close}
             className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-panel hover:text-ink focus-visible:outline-rust">

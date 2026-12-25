@@ -1,0 +1,47 @@
+{
+  "brand": {
+    "name": "NOAM",
+    "domain": "https://noam.pe",
+    "variation": "v2-enso-11-a-3",
+    "sectors": [
+      "Software",
+      "Análisis de datos",
+      "Políticas públicas",
+      "Inversión privada"
+    ],
+    "concept": "La letra 'O' de NOAM es un Ensō (círculo zen abierto con trazo desvanecido en el arco superior derecho, entre las 11 y las 3 del reloj) que simboliza síntesis, claridad, rigor analítico y visión holística."
+  },
+  "rules": {
+    "primaryWordmark": "Usar siempre NOAM con el Ensō integrado como la letra 'O'. NUNCA duplicar el isotipo Ensō al costado del texto NOAM.",
+    "standaloneIsotipo": "Usar el Ensō solo (sin texto) para favicon, ícono de app, avatar, membrete de documentos, firmas y sellos.",
+    "minWidthWordmarkPx": 80,
+    "minSizeIsotipoPx": 16,
+    "clearSpace": "Margen libre mínimo equivalente al 50% de la altura de la letra N en los cuatro lados."
+  },
+  "colors": {
+    "ink": "#1B252E",
+    "white": "#FFFFFF",
+    "surfaceLight": "#F8FAFC",
+    "surfaceDark": "#0F172A",
+    "muted": "#64748B",
+    "borderLight": "#E2E8F0",
+    "borderDark": "#1E293B"
+  },
+  "typography": {
+    "primarySans": "'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+    "mono": "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace"
+  },
+  "assets": {
+    "wordmarkSvg": "assets/svg/noam-logo.svg",
+    "isotipoSvg": "assets/svg/noam-enso.svg",
+    "wordmarkPngLight": "assets/png/noam-logo-light.png",
+    "wordmarkPngDark": "assets/png/noam-logo-dark.png",
+    "isotipoPngLight": "assets/png/noam-enso-light.png",
+    "isotipoPngDark": "assets/png/noam-enso-dark.png",
+    "faviconSvg": "assets/favicons/favicon.svg",
+    "faviconIco": "assets/favicons/favicon.ico",
+    "favicon32": "assets/favicons/favicon-32x32.png",
+    "appleTouchIcon": "assets/favicons/apple-touch-icon.png",
+    "pwaIcon512": "assets/favicons/icon-512x512.png"
+  }
+}

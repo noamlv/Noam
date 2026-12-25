@@ -1,0 +1,63 @@
+/* NOAM — Design Tokens & Brand Utilities (noam.pe) · Variación Ensō 11 a 3 */
+
+:root {
+  --noam-ink: #1B252E;
+  --noam-white: #FFFFFF;
+  --noam-bg: #FFFFFF;
+  --noam-surface: #F8FAFC;
+  --noam-muted: #64748B;
+  --noam-border: #E2E8F0;
+
+  --noam-font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --noam-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root.auto-theme {
+    --noam-bg: #0F172A;
+    --noam-surface: #1B252E;
+    --noam-muted: #94A3B8;
+    --noam-border: #1E293B;
+  }
+}
+
+.noam-logo {
+  display: inline-block;
+  color: var(--noam-ink);
+  height: 28px;
+  width: auto;
+  vertical-align: middle;
+}
+
+.dark .noam-logo,
+.noam-logo--dark {
+  color: var(--noam-white);
+}
+
+.noam-enso {
+  display: inline-block;
+  color: var(--noam-ink);
+  width: 32px;
+  height: 32px;
+  vertical-align: middle;
+}
+
+.dark .noam-enso,
+.noam-enso--dark {
+  color: var(--noam-white);
+}
+
+.noam-letterhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--noam-border);
+}
+
+@media print {
+  .noam-logo,
+  .noam-enso {
+    color: #1B252E !important;
+  }
+}
