@@ -10,9 +10,9 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-ink/10 bg-white/95 backdrop-blur-xl print:hidden">
-      <Container as="nav" className="flex min-h-[4.75rem] items-center justify-between gap-6">
-        <NextLink href="/" className="group inline-flex min-h-11 shrink-0 items-center gap-3" aria-label="NOAM, inicio">
-          <NoamLogo variant="wordmark" aria-hidden="true" />
+      <Container as="nav" size="wide" className="flex min-h-16 items-center justify-between gap-6 sm:min-h-[4.5rem]">
+        <NextLink href="/" className="group inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-3" aria-label="NOAM, inicio">
+          <NoamLogo variant="navigation" aria-hidden="true" />
           <span className="hidden h-4 w-px bg-border-strong transition-colors group-hover:bg-rust sm:block lg:hidden xl:block" aria-hidden />
           <span className="hidden whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.16em] text-muted sm:inline lg:hidden xl:inline">Gobierno · Datos · IA</span>
         </NextLink>

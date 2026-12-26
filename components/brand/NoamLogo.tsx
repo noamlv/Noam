@@ -1,27 +1,31 @@
 import type { AriaAttributes } from "react";
 
 type NoamLogoProps = AriaAttributes & {
-  variant?: "wordmark" | "isotipo";
+  variant?: "wordmark" | "isotipo" | "navigation";
   className?: string;
 };
 
 export function NoamLogo({ variant = "wordmark", className = "", ...props }: NoamLogoProps) {
-  const enso = <use href="/noam-enso.svg#enso" />;
-  if (variant === "isotipo") {
+  if (variant === "navigation") {
     return (
-      <svg viewBox="0 0 600 600" role="img" aria-label="NOAM" className={`noam-enso ${className}`.trim()} {...props}>
-        {enso}
-      </svg>
+      <span className={`noam-brand-nav ${className}`.trim()} {...props}>
+        <NoamLogo variant="wordmark" />
+        <NoamLogo variant="isotipo" />
+      </span>
     );
   }
 
-  // Place the SVG before the hidden O to preserve the original O-A kerning.
+  const icon = variant === "isotipo";
   return (
-    <span role="img" aria-label="NOAM" className={`noam-logo ${className}`.trim()} {...props}>
-      N<span className="noam-logo__o">
-        <svg viewBox="26 26 548 548" aria-hidden="true">{enso}</svg>
-        <span>O</span>
-      </span>AM
-    </span>
+    <svg
+      role="img"
+      aria-label="NOAM"
+      focusable="false"
+      viewBox={icon ? "0 0 56 56" : "0 0 242 56"}
+      className={`${icon ? "noam-enso" : "noam-logo"} ${className}`.trim()}
+      {...props}
+    >
+      <use href={icon ? "/wordmark.svg#enso" : "/wordmark.svg#wordmark"} />
+    </svg>
   );
 }

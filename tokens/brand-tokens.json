@@ -2,7 +2,7 @@
   "brand": {
     "name": "NOAM",
     "domain": "https://noam.pe",
-    "variation": "v2.1-tipografia-web-enso",
+    "variation": "v3-vector-enso",
     "sectors": [
       "Software",
       "Análisis de datos",
@@ -12,7 +12,8 @@
     "concept": "La letra 'O' de NOAM es un Ensō (círculo zen abierto con trazo desvanecido en el arco superior derecho, entre las 11 y las 3 del reloj) que simboliza síntesis, claridad, rigor analítico y visión holística."
   },
   "rules": {
-    "primaryWordmark": "Conservar la N, la A y la M en la tipografía original del sitio. Reemplazar solo la O por el Ensō, sin añadir otro símbolo.",
+    "primaryWordmark": "Usar el logotipo vectorial completo. La N, la A y la M conservan la forma de la versión 2.1. El Ensō sustituye a la O, sin añadir otro símbolo.",
+    "navigation": "En la cabecera y la búsqueda, mostrar solo el Ensō por debajo de 640 px. Conservar el nombre completo en el pie.",
     "standaloneIsotipo": "Usar el Ensō solo (sin texto) para favicon, ícono de app, avatar, membrete de documentos, firmas y sellos.",
     "minSizeIsotipoPx": 16,
     "clearSpace": "Margen libre mínimo equivalente al 50% de la altura de la letra N en los cuatro lados."
@@ -28,14 +29,14 @@
   },
   "typography": {
     "primarySans": "ui-sans-serif, system-ui, sans-serif",
-    "wordmark": {
-      "fontFamily": "inherit",
-      "fontSize": "1.125rem",
-      "fontWeight": 600,
-      "lineHeight": "1.75rem",
-      "letterSpacing": "0.16em"
-    },
     "mono": "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace"
+  },
+  "logo": {
+    "wordmarkViewBox": "0 0 242 56",
+    "wordmarkHeightPx": 21,
+    "isotipoViewBox": "0 0 56 56",
+    "isotipoSizePx": 32,
+    "breakpointPx": 640
   },
   "assets": {
     "wordmarkSvg": "assets/svg/noam-logo.svg",

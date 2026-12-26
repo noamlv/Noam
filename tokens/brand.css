@@ -1,4 +1,4 @@
-/* NOAM — Design Tokens & Brand Utilities (noam.pe) · Variación Ensō 11 a 3 */
+/* NOAM 3.0: logotipo vectorial e isotipo */
 
 :root {
   --noam-ink: #1B252E;
@@ -21,49 +21,39 @@
   }
 }
 
-.noam-logo {
-  display: inline-block;
-  color: var(--noam-ink);
-  font-family: inherit;
-  font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.75rem;
-  letter-spacing: 0.16em;
-  white-space: nowrap;
-  vertical-align: middle;
-}
-
-.noam-logo__o {
-  position: relative;
-}
-
-.noam-logo__o > span {
-  visibility: hidden;
-}
-
-.noam-logo__o > svg {
-  position: absolute;
-  top: 50%;
-  left: calc(50% - 0.03em);
-  width: 0.78em;
-  width: 1.08cap;
-  height: auto;
-  transform: translate(-50%, -50%);
-}
-
-.dark .noam-logo,
-.noam-logo--dark {
-  color: var(--noam-white);
-}
-
+.noam-logo,
 .noam-enso {
   display: inline-block;
   color: var(--noam-ink);
-  width: 32px;
-  height: 32px;
   vertical-align: middle;
 }
 
+.noam-logo {
+  width: auto;
+  height: 21px;
+}
+
+.noam-enso {
+  width: 32px;
+  height: 32px;
+}
+
+.noam-brand-nav {
+  display: inline-flex;
+  align-items: center;
+}
+
+.noam-brand-nav .noam-logo {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .noam-brand-nav .noam-logo { display: block; }
+  .noam-brand-nav .noam-enso { display: none; }
+}
+
+.dark .noam-logo,
+.noam-logo--dark,
 .dark .noam-enso,
 .noam-enso--dark {
   color: var(--noam-white);
