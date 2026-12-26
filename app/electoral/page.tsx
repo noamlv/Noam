@@ -1,4 +1,4 @@
-import { ArrowRight, BarChart3, Building2, FileSearch, Map, Newspaper, Route, UsersRound } from "lucide-react";
+import { BarChart3, Building2, FileSearch, Map, Newspaper, Route, UsersRound } from "lucide-react";
 import NextLink from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Badge, Button, Container, Eyebrow, Heading, Section } from "@/components/ui";
@@ -84,7 +84,7 @@ export default function ElectoralPage() {
               <h2 className="mt-2 text-2xl font-medium tracking-[-0.035em] text-ink md:text-3xl">Preparación de la nueva gestión</h2>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-ink/62">Una ruta para transformar evidencia territorial y compromisos en prioridades, responsables y seguimiento.</p>
             </div>
-            <span className="inline-flex items-center gap-2 text-sm font-medium text-ink">Conocer la propuesta <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden /></span>
+            <span className="inline-flex items-center gap-2 text-sm font-medium text-ink">Conocer la propuesta</span>
           </NextLink>
         </Container>
       </section>
@@ -139,7 +139,7 @@ export default function ElectoralPage() {
                   <h2 className="mt-10 text-2xl font-medium tracking-[-0.03em] text-ink">{product.title}</h2>
                   <p className="mt-3 max-w-xl text-sm leading-6 text-ink/65">{product.description}</p>
                   <div className="mt-6 flex flex-wrap gap-2">{product.metrics.map((metric) => <span key={metric} className="rounded-full border border-border bg-canvas px-3 py-1.5 text-[10px] font-medium text-ink/65">{metric}</span>)}</div>
-                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ink">Explorar <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ink">Explorar</span>
                 </NextLink>
               );
             })}

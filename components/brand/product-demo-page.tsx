@@ -1,4 +1,4 @@
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { ProductProofVisual } from "@/components/brand/product-proof-visual";
 import { Button, Container, Eyebrow, Heading, Section } from "@/components/ui";
 import type { ProductProof } from "@/lib/product-proofs";
@@ -17,7 +17,7 @@ export function ProductDemoPage({ proof }: { proof: ProductProof }) {
               <p className="reveal reveal-delay-2 mt-7 max-w-xl text-base leading-8 text-white/68">{proof.description}</p>
               <div className="reveal reveal-delay-3 mt-8 flex flex-wrap gap-3">
                 <Button href={proof.externalUrl} target="_blank" rel="noreferrer" variant="secondary" className="gap-2 rounded-full border-white bg-white text-ink">Abrir producto <ExternalLink className="h-4 w-4" /></Button>
-                <Button href={proof.caseHref} variant="ghost" className="gap-2 !text-white/70 hover:!text-white">Ver caso y método <ArrowRight className="h-4 w-4" /></Button>
+                <Button href={proof.caseHref} variant="ghost" className="gap-2 !text-white/70 hover:!text-white">Ver caso y método</Button>
               </div>
             </div>
             <ProductProofVisual kind={proof.slug} className="reveal reveal-delay-2 min-h-[430px]" />

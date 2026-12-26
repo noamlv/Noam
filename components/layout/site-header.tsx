@@ -10,15 +10,13 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-ink/10 bg-white/95 backdrop-blur-xl print:hidden">
-      <Container as="nav" size="wide" className="flex min-h-16 items-center justify-between gap-6 sm:min-h-[4.5rem]">
-        <NextLink href="/" className="group inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-3" aria-label="NOAM, inicio">
+      <Container as="nav" size="wide" className="flex min-h-16 items-center justify-between gap-6 lg:gap-10">
+        <NextLink href="/" className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center" aria-label="NOAM, inicio">
           <NoamLogo variant="navigation" aria-hidden="true" />
-          <span className="hidden h-4 w-px bg-border-strong transition-colors group-hover:bg-rust sm:block lg:hidden xl:block" aria-hidden />
-          <span className="hidden whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.16em] text-muted sm:inline lg:hidden xl:inline">Gobierno · Datos · IA</span>
         </NextLink>
 
-        <div className="hidden items-center gap-5 lg:flex xl:gap-7">
-          <ul className="flex items-center gap-5 xl:gap-7">
+        <div className="hidden flex-1 items-center gap-5 lg:flex xl:gap-7">
+          <ul className="mr-auto flex items-center gap-5 xl:gap-7">
             {primaryNav.map((item) => (
               <li key={item.href}>
                 <NextLink
@@ -32,14 +30,6 @@ export function SiteHeader() {
           </ul>
           <SiteSearchTrigger />
           <NextLink href="/en" className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted transition-colors hover:text-ink" aria-label="English overview">EN</NextLink>
-          <NextLink
-            href="/contact"
-            data-analytics-event="cta_click"
-            data-analytics-target="header:contact"
-            className="inline-flex min-h-10 items-center justify-center rounded-full bg-accent px-5 text-[13px] font-medium text-accent-ink transition-all duration-220 hover:-translate-y-px hover:bg-rust"
-          >
-            Conversemos
-          </NextLink>
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
@@ -60,9 +50,6 @@ export function SiteHeader() {
               ))}
             </ul>
             <NextLink href="/en" className="mt-2 block border-b border-border px-3 py-3 text-sm font-medium text-ink">English overview</NextLink>
-            <NextLink href="/contact" className="mt-3 flex min-h-11 items-center justify-center rounded-sm bg-accent px-4 text-sm font-medium text-accent-ink">
-              Conversemos
-            </NextLink>
           </div>
         </details>
         </div>

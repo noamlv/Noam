@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Download, MapPinned } from "lucide-react";
+import { Download, MapPinned } from "lucide-react";
 import NextLink from "next/link";
 import { useMemo, useState } from "react";
 import type { DepartmentProfile, DepartmentSummary } from "@/lib/dataperu-departments";
@@ -105,7 +105,7 @@ export function DepartmentAtlas({ profiles, summary }: { profiles: DepartmentPro
           <div className="mt-6 divide-y divide-border border-y border-border">
             {detailMetrics.map((item) => <div key={item.label} className="grid grid-cols-[1fr_auto] gap-5 py-3"><p className="text-[10px] leading-4 text-ink/68">{item.label}</p><div className="text-right"><p className="text-xs font-medium text-ink">{item.formatter(item.value)}</p><p className="mt-0.5 text-[8px] text-muted">Perú: {item.formatter(item.national)}</p></div></div>)}
           </div>
-          <div className="mt-6 flex flex-wrap gap-3"><NextLink href={`/dataperu/departamentos/${selected.code}`} className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-ink px-5 text-xs font-medium text-white transition-transform hover:-translate-y-px">Ver perfil <ArrowRight className="h-3.5 w-3.5" aria-hidden /></NextLink><button type="button" onClick={downloadProfile} data-analytics-event="resource_download" data-analytics-target="dataperu:department-csv" className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-border bg-panel px-5 text-xs font-medium text-ink transition-colors hover:border-border-strong"><Download className="h-3.5 w-3.5" aria-hidden /> Descargar ficha</button><NextLink href={selectedContact} className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-rust/25 bg-rust/[0.055] px-5 text-xs font-medium text-rust transition-colors hover:bg-rust hover:text-white">Analizar el territorio</NextLink></div>
+          <div className="mt-6 flex flex-wrap gap-3"><NextLink href={`/dataperu/departamentos/${selected.code}`} className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-ink px-5 text-xs font-medium text-white transition-transform hover:-translate-y-px">Ver perfil</NextLink><button type="button" onClick={downloadProfile} data-analytics-event="resource_download" data-analytics-target="dataperu:department-csv" className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-border bg-panel px-5 text-xs font-medium text-ink transition-colors hover:border-border-strong"><Download className="h-3.5 w-3.5" aria-hidden /> Descargar ficha</button><NextLink href={selectedContact} className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-rust/25 bg-rust/[0.055] px-5 text-xs font-medium text-rust transition-colors hover:bg-rust hover:text-white">Analizar el territorio</NextLink></div>
           <p className="mt-5 text-[9px] leading-4 text-muted">Los porcentajes RENAMU describen respuestas declaradas por municipalidades. No sustituyen verificación, análisis causal ni evaluación de resultados.</p>
         </aside>
       </div>

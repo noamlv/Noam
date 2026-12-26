@@ -1,4 +1,4 @@
-import { ArrowRight, MapPinned } from "lucide-react";
+import { MapPinned } from "lucide-react";
 import { TerritoryMap } from "@/components/brand/territory-map";
 import { DepartmentMapExplorer } from "@/components/dataperu/department-map-explorer";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -29,7 +29,7 @@ export default function DataPeruMapPage() {
       <JsonLd data={datasetJsonLd({ name: "Mapa departamental de gestión e inversión municipal 2025", description: "Capas descriptivas de ejecución, presupuesto, transparencia y cartera visible sobre límites departamentales referenciales.", url: `${siteConfig.url}/dataperu/mapa`, datePublished: departmentMapSource.resourceUpdated })} />
 
       <section className="overflow-hidden bg-[#15211d] pb-16 pt-14 text-white md:pb-24 md:pt-20">
-        <Container><div className="grid gap-14 lg:grid-cols-[0.86fr_1fr] lg:items-center lg:gap-20"><div><Eyebrow className="text-[#d9a48f]">DataPerú · Visor territorial</Eyebrow><Heading as="h1" size="display" className="max-w-[11ch] text-white">Explora los datos en el mapa</Heading><p className="mt-7 max-w-xl text-base leading-8 text-white/66">Explora cómo cambian recursos, ejecución, transparencia e inversión entre departamentos. Una lectura espacial para formular mejores preguntas, no para fabricar rankings.</p><div className="mt-8 flex flex-wrap gap-3"><Button href="#mapa" variant="secondary" className="rounded-full border-white bg-white text-ink">Explorar el mapa</Button><Button href="/contact?interest=visor-territorial&from=/dataperu/mapa" variant="ghost" className="gap-2 !text-white/72 hover:!text-white">Construir un visor <ArrowRight className="h-4 w-4" aria-hidden /></Button></div></div><TerritoryMap className="min-h-[430px] border-white/12" /></div></Container>
+        <Container><div className="grid gap-14 lg:grid-cols-[0.86fr_1fr] lg:items-center lg:gap-20"><div><Eyebrow className="text-[#d9a48f]">DataPerú · Visor territorial</Eyebrow><Heading as="h1" size="display" className="max-w-[11ch] text-white">Explora los datos en el mapa</Heading><p className="mt-7 max-w-xl text-base leading-8 text-white/66">Explora cómo cambian recursos, ejecución, transparencia e inversión entre departamentos. Una lectura espacial para formular mejores preguntas, no para fabricar rankings.</p><div className="mt-8 flex flex-wrap gap-3"><Button href="#mapa" variant="secondary" className="rounded-full border-white bg-white text-ink">Explorar el mapa</Button><Button href="/contact?interest=visor-territorial&from=/dataperu/mapa" variant="ghost" className="gap-2 !text-white/72 hover:!text-white">Construir un visor</Button></div></div><TerritoryMap className="min-h-[430px] border-white/12" /></div></Container>
       </section>
 
       <section className="border-b border-border"><Container><div className="grid divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">{[

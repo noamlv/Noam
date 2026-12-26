@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import NextLink from "next/link";
 import { Badge, Container, Eyebrow, Heading, Section } from "@/components/ui";
 import { getManagedPlatformCatalog } from "@/lib/platform-products";
@@ -54,7 +53,7 @@ export default async function ProductsPage() {
                     <h2 className="mt-8 text-2xl font-medium tracking-[-0.03em] text-ink">{product.name}</h2>
                     <p className="mt-3 text-sm leading-6 text-ink/65">{product.description}</p>
                     {(resourceCounts.get(product.slug) ?? 0) > 0 ? <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.15em] text-rust">{resourceCounts.get(product.slug)} recursos abiertos</p> : null}
-                    <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ink">Explorar <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+                    <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ink">Explorar</span>
                   </NextLink>
                 ))}
               </div>

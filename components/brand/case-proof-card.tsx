@@ -1,4 +1,3 @@
-import { ArrowRight, MoveUpRight } from "lucide-react";
 import NextLink from "next/link";
 import { ProductProofVisual } from "@/components/brand/product-proof-visual";
 import type { ProductProof } from "@/lib/product-proofs";
@@ -42,10 +41,10 @@ export function CaseProofCard({ proof, layout = "compact", className }: CaseProo
 
           <div className="mt-auto flex flex-wrap gap-x-5 gap-y-3 pt-8 text-sm font-medium">
             <NextLink href={proof.caseHref} className="inline-flex items-center gap-2 text-ink transition-colors duration-200 hover:text-rust">
-              Ver caso y método <ArrowRight className="h-4 w-4" aria-hidden />
+              Ver caso y método
             </NextLink>
             <NextLink href={productRoutes[proof.slug]} className="inline-flex items-center gap-2 text-muted transition-colors duration-200 hover:text-ink">
-              Abrir producto <MoveUpRight className="h-3.5 w-3.5" aria-hidden />
+              Abrir producto
             </NextLink>
           </div>
         </div>

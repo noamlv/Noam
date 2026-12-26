@@ -1,4 +1,4 @@
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import Image from "next/image";
 import NextLink from "next/link";
 import { InstitutionalCaseCard } from "@/components/brand/institutional-case-card";
@@ -57,7 +57,7 @@ export default async function PublicSectorPage() {
               <p className="mt-7 max-w-2xl text-base leading-8 text-ink/68">Ayudamos a municipalidades distritales y provinciales, gobiernos regionales y entidades nacionales a comprender problemas, priorizar recursos, monitorear ejecución y evaluar resultados.</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button href="/contact?interest=sector-publico" className="rounded-full">Conversar sobre una necesidad</Button>
-                <Button href="/dataperu" variant="ghost" className="gap-2">Explorar DataPerú <ArrowRight className="h-4 w-4" /></Button>
+                <Button href="/dataperu" variant="ghost" className="gap-2">Explorar DataPerú</Button>
               </div>
             </div>
             <div className="relative min-h-[380px] overflow-hidden rounded-[1.25rem] border border-border shadow-visual">
@@ -81,14 +81,13 @@ export default async function PublicSectorPage() {
             </div>
             <div className="divide-y divide-border border-y border-border">
               {publicInstitutionTypes.map((client, index) => (
-                <NextLink key={client.slug} href={`/sectors/public-sector/${client.slug}`} className="group grid gap-4 py-7 md:grid-cols-[42px_0.55fr_1fr_auto]">
+                <NextLink key={client.slug} href={`/sectors/public-sector/${client.slug}`} className="group grid gap-4 py-7 md:grid-cols-[42px_0.55fr_1fr]">
                   <span className="font-mono text-[10px] text-rust">{String(index + 1).padStart(2, "0")}</span>
                   <h2 className="text-xl font-medium tracking-[-0.03em] text-ink">{client.label}</h2>
                   <div>
                     <p className="text-sm leading-6 text-ink/65">{client.description}</p>
                     <p className="mt-3 flex items-center gap-2 text-xs font-medium text-rust"><Check className="h-3.5 w-3.5" />{client.entry}</p>
                   </div>
-                  <ArrowRight className="hidden h-4 w-4 text-muted transition-transform group-hover:translate-x-1 group-hover:text-rust md:block" />
                 </NextLink>
               ))}
             </div>
@@ -110,7 +109,7 @@ export default async function PublicSectorPage() {
                   <span className="font-mono text-[10px] text-rust">{String(index + 1).padStart(2, "0")}</span>
                   <h2 className="mt-7 text-xl font-medium tracking-[-0.03em] text-ink">{area.title}</h2>
                   <p className="mt-3 text-sm leading-6 text-ink/62">{area.description}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-xs font-medium text-rust">Explorar <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden /></span>
+                  <span className="mt-5 inline-flex items-center gap-2 text-xs font-medium text-rust">Explorar</span>
                 </NextLink>
               ))}
             </div>
@@ -125,7 +124,7 @@ export default async function PublicSectorPage() {
               <Eyebrow>Soluciones prioritarias</Eyebrow>
               <Heading size="xl">Estudios y herramientas disponibles</Heading>
               <p className="mt-5 text-sm leading-7 text-ink/65">Cada solución parte de una decisión, define entregables configurables y deja capacidades que el equipo puede sostener.</p>
-              <Button href="/solutions" variant="ghost" className="mt-6 gap-2">Ver todas las soluciones <ArrowRight className="h-4 w-4" /></Button>
+              <Button href="/solutions" variant="ghost" className="mt-6 gap-2">Ver todas las soluciones</Button>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               {publicSolutions.map((solution) => <SolutionCard key={solution.slug} solution={solution} />)}
@@ -149,7 +148,7 @@ export default async function PublicSectorPage() {
       <Section className="bg-[#ded9cc]">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.44fr_1fr] lg:gap-20">
-            <div><Eyebrow>Demostración abierta</Eyebrow><Heading size="xl">Explora los datos disponibles</Heading><p className="mt-5 text-sm leading-7 text-ink/65">DataPerú permite evaluar nuestra forma de integrar, documentar y presentar evidencia territorial.</p><Button href="/dataperu/municipios" variant="ghost" className="mt-7 gap-2">Explorar perfiles <ArrowRight className="h-4 w-4" /></Button></div>
+            <div><Eyebrow>Demostración abierta</Eyebrow><Heading size="xl">Explora los datos disponibles</Heading><p className="mt-5 text-sm leading-7 text-ink/65">DataPerú permite evaluar nuestra forma de integrar, documentar y presentar evidencia territorial.</p><Button href="/dataperu/municipios" variant="ghost" className="mt-7 gap-2">Explorar perfiles</Button></div>
             <div className="grid gap-px overflow-hidden rounded-md border border-ink/15 bg-ink/15 sm:grid-cols-3">
               {[{ value: "1,891", label: "municipalidades" }, { value: "25", label: "departamentos" }, { value: "2", label: "capas sectoriales distritales" }].map((metric) => (
                 <div key={metric.label} className="bg-[#ded9cc] p-6 md:p-8"><p className="text-4xl font-medium tracking-[-0.05em] text-ink md:text-5xl">{metric.value}</p><p className="mt-4 text-xs leading-5 text-ink/60">{metric.label}</p></div>
@@ -168,7 +167,7 @@ export default async function PublicSectorPage() {
                 <span className="text-xs text-[#d9a48f]">{service.number}</span>
                 <h2 className="mt-5 text-xl font-medium tracking-[-0.03em] text-white">{service.title}</h2>
                 <p className="mt-3 text-sm leading-6 text-white/55">{service.promise}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-xs text-white/70">Ver servicio <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" /></span>
+                <span className="mt-6 inline-flex items-center gap-2 text-xs text-white/70">Ver servicio</span>
               </NextLink>
             ))}
           </div>

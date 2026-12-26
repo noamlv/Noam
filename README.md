@@ -66,6 +66,14 @@ npm run admin:create -- --email tu@email.com --name "Tu nombre" --role owner
 
 GitHub Actions repite esta validación en cada pull request y en los cambios enviados a `main` o ramas `codex/**`. La configuración está en `.github/workflows/quality.yml`.
 
+## Resúmenes de análisis y Orientador
+
+La sección `/en#topics` y el Orientador usan textos revisados en `content/analysis-copy.json`. Los gráficos siguen en español. No se requiere un modelo en producción ni se envían las consultas al generador.
+
+1. Al cambiar un análisis de `lib/analysis-library.ts`, inicia Ollama local con el modelo `qwen3:4b-instruct-2507-q4_K_M` y ejecuta `npm run copy:analyses`. Usa `NOAM_OLLAMA_PORT` si no escucha en el puerto 11434.
+2. Compara `tmp/analysis-copy.json` con el texto fuente. Revisa cifras, unidades, fechas y alcance antes de incorporar los cambios en `content/analysis-copy.json`. El comando reutiliza los textos que no cambiaron y nunca publica borradores.
+3. Para un tema nuevo, añade términos de búsqueda en `lib/assistant-routing.ts`. Ejecuta `npm run test:analysis-library` y `npm run test:assistant` antes de publicar.
+
 ## Plataforma dinamica
 
 La primera capa dinamica ya esta preparada:

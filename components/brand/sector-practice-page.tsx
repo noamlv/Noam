@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Check, MoveUpRight } from "lucide-react";
+import { ArrowLeft, Check } from "lucide-react";
 import Image from "next/image";
 import NextLink from "next/link";
 import { PracticeVisual } from "@/components/brand/practice-visual";
@@ -24,7 +24,7 @@ export function SectorPracticePage({ practice }: { practice: SectorPractice }) {
               <Heading as="h1" size="display" className="reveal reveal-delay-1 max-w-[13ch]">{practice.title}</Heading>
               <p className="reveal reveal-delay-2 mt-7 max-w-2xl text-xl font-medium leading-8 tracking-[-0.025em] text-ink/82">{practice.promise}</p>
               <p className="reveal reveal-delay-2 mt-5 max-w-2xl text-sm leading-7 text-ink/65">{practice.description}</p>
-              <div className="reveal reveal-delay-3 mt-8 flex flex-wrap gap-3"><Button href={`/contact?interest=${practice.slug}`} className="rounded-full">Consultar con NOAM</Button><Button href="/diagnostico" variant="secondary" className="rounded-full">Describir mi consulta</Button><Button href="/solutions" variant="ghost" className="gap-2">Ver soluciones <ArrowRight className="h-4 w-4" /></Button></div>
+              <div className="reveal reveal-delay-3 mt-8 flex flex-wrap gap-3"><Button href={`/contact?interest=${practice.slug}`} className="rounded-full">Consultar con NOAM</Button><Button href="/diagnostico" variant="secondary" className="rounded-full">Describir mi consulta</Button><Button href="/solutions" variant="ghost" className="gap-2">Ver soluciones</Button></div>
             </div>
             <div className="reveal reveal-delay-2 relative min-h-[420px] overflow-hidden rounded-[1.25rem] border border-border shadow-visual">
               <Image src={practice.image} alt={practice.imageAlt} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 44vw" priority />
@@ -81,7 +81,7 @@ export function SectorPracticePage({ practice }: { practice: SectorPractice }) {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.42fr_1fr] lg:gap-20">
             <div><Eyebrow>Evidencia relacionada</Eyebrow><Heading size="xl">Consulta nuestros análisis y guías</Heading><p className="mt-5 text-sm leading-7 text-ink/65">Explora los datos, análisis y guías disponibles.</p></div>
-            <div className="divide-y divide-ink/15 border-y border-ink/15">{practice.evidence.map((item, index) => <NextLink key={item.href} href={item.href} className="group grid grid-cols-[38px_1fr_auto] items-center gap-4 py-6"><span className="font-mono text-[10px] text-rust">0{index + 1}</span><span><span className="block text-[10px] font-semibold uppercase tracking-[0.13em] text-muted">{item.type}</span><span className="mt-2 block text-base font-medium text-ink">{item.label}</span></span><MoveUpRight className="h-4 w-4 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-rust" /></NextLink>)}</div>
+            <div className="divide-y divide-ink/15 border-y border-ink/15">{practice.evidence.map((item, index) => <NextLink key={item.href} href={item.href} className="group grid grid-cols-[38px_1fr] items-center gap-4 py-6"><span className="font-mono text-[10px] text-rust">0{index + 1}</span><span><span className="block text-[10px] font-semibold uppercase tracking-[0.13em] text-muted">{item.type}</span><span className="mt-2 block text-base font-medium text-ink">{item.label}</span></span></NextLink>)}</div>
           </div>
         </Container>
       </Section>

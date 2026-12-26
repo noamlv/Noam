@@ -1,4 +1,3 @@
-import { ArrowUpRight } from "lucide-react";
 import NextLink from "next/link";
 import { NoamLogo } from "@/components/brand/NoamLogo";
 import { WhatsAppLink } from "@/components/commercial/whatsapp-link";
@@ -38,12 +37,11 @@ export function SiteFooter() {
       <Container className="py-14 md:py-20">
         <div className="grid gap-12 border-b border-white/15 pb-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_0.8fr_0.7fr] md:pb-20">
           <div>
-            <NoamLogo variant="wordmark" className="noam-logo--dark" />
-            <p className="mt-6 max-w-lg text-2xl leading-tight tracking-[-0.035em] text-white/92 md:text-3xl">
-              Estudios y análisis de datos para gobiernos y empresas.
+            <p className="max-w-lg text-balance text-2xl leading-tight tracking-[-0.035em] text-white/92 md:text-3xl">
+              Soluciones para decidir mejor
             </p>
             <a href={`mailto:${siteConfig.email}`} className="mt-8 inline-flex items-center gap-2 text-sm text-white/65 transition-colors hover:text-white">
-              {siteConfig.email} <ArrowUpRight className="h-3.5 w-3.5" />
+              {siteConfig.email}
             </a>
             <WhatsAppLink context="un servicio de NOAM" analyticsTarget="footer:whatsapp" className="mt-3 flex w-fit items-center gap-2 text-sm text-white/65 transition-colors hover:text-white">
               {siteConfig.phone}
@@ -85,7 +83,12 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-col gap-5 pt-7 text-xs text-white/55 md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} {siteConfig.legalName}. Lima, Perú.</p>
+          <div className="flex items-center gap-4">
+            <NextLink href="/" aria-label="NOAM, inicio" className="inline-flex min-h-11 items-center">
+              <NoamLogo className="noam-logo--dark" aria-hidden="true" />
+            </NextLink>
+            <span>© {new Date().getFullYear()} · Lima, Perú</span>
+          </div>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             <a href={siteConfig.social.linkedin} target="_blank" rel="noreferrer" className="hover:text-white">LinkedIn</a>
             <a href={siteConfig.social.github} target="_blank" rel="noreferrer" className="hover:text-white">GitHub</a>

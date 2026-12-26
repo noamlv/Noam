@@ -1,4 +1,4 @@
-import { ArrowRight, Building2, Landmark } from "lucide-react";
+import { Building2, Landmark } from "lucide-react";
 import NextLink from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button, Container, Eyebrow, Heading, Section } from "@/components/ui";
@@ -48,7 +48,7 @@ export default function SectorsPage() {
             </div>
             <div className="reveal reveal-delay-2">
               <p className="text-base leading-8 text-ink/68">Trabajamos donde se cruzan territorio, instituciones y datos. Adaptamos el alcance a una municipalidad pequeña, una región o una operación nacional.</p>
-              <Button href="/diagnostico?from=/sectors" analyticsEvent="cta_click" analyticsTarget="sectors:scope" variant="ghost" className="mt-7 gap-2">Cuéntanos tu contexto <ArrowRight className="h-4 w-4" /></Button>
+              <Button href="/diagnostico?from=/sectors" analyticsEvent="cta_click" analyticsTarget="sectors:scope" variant="ghost" className="mt-7 gap-2">Cuéntanos tu contexto</Button>
             </div>
           </div>
         </Container>
@@ -74,7 +74,7 @@ export default function SectorsPage() {
                       <div className="mt-7 flex flex-wrap gap-2">
                         {entry.meta.map((item) => <span key={item} className="rounded-full border border-white/20 px-3 py-1.5 text-[10px] uppercase tracking-[0.12em] text-white/60">{item}</span>)}
                       </div>
-                      <span className="mt-8 inline-flex items-center gap-2 text-sm font-medium">{entry.action} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+                      <span className="mt-8 inline-flex items-center gap-2 text-sm font-medium">{entry.action}</span>
                     </div>
                   </div>
                 </NextLink>
@@ -91,15 +91,14 @@ export default function SectorsPage() {
               <Eyebrow>Escalas públicas</Eyebrow>
               <Heading size="xl">Entidades públicas con las que podemos trabajar</Heading>
               <p className="mt-5 text-sm leading-7 text-ink/65">No reducimos el alcance pequeño a una versión inferior. Diseñamos una intervención que el equipo pueda usar y sostener.</p>
-              <Button href="/sectors/public-sector" variant="ghost" className="mt-7 gap-2">Ver gobiernos <ArrowRight className="h-4 w-4" /></Button>
+              <Button href="/sectors/public-sector" variant="ghost" className="mt-7 gap-2">Ver gobiernos</Button>
             </div>
             <div className="divide-y divide-border border-y border-border">
               {publicInstitutionTypes.map((institution, index) => (
-                <NextLink key={institution.slug} href={`/sectors/public-sector/${institution.slug}`} className="group grid gap-4 py-6 md:grid-cols-[40px_0.58fr_1fr_auto]">
+                <NextLink key={institution.slug} href={`/sectors/public-sector/${institution.slug}`} className="group grid gap-4 py-6 md:grid-cols-[40px_0.58fr_1fr]">
                   <span className="font-mono text-[10px] text-rust">0{index + 1}</span>
                   <h2 className="text-lg font-medium leading-snug text-ink">{institution.label}</h2>
                   <div><p className="text-sm leading-6 text-ink/65">{institution.description}</p><p className="mt-3 text-xs font-medium text-rust">Entrada: {institution.entry}</p></div>
-                  <ArrowRight className="hidden h-4 w-4 text-muted transition-transform group-hover:translate-x-1 group-hover:text-rust md:block" />
                 </NextLink>
               ))}
             </div>
@@ -114,7 +113,7 @@ export default function SectorsPage() {
               <Eyebrow>Prácticas empresariales</Eyebrow>
               <Heading size="xl">Sectores empresariales</Heading>
               <p className="mt-5 text-sm leading-7 text-ink/65">El repertorio crecerá con evidencia sectorial, no con etiquetas vacías. Estas son las decisiones para las que ya existe una base metodológica común.</p>
-              <Button href="/sectors/companies" variant="ghost" className="mt-7 gap-2">Ver empresas <ArrowRight className="h-4 w-4" /></Button>
+              <Button href="/sectors/companies" variant="ghost" className="mt-7 gap-2">Ver empresas</Button>
             </div>
             <div className="grid gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-2">
               {privateIndustries.map((industry, index) => (
@@ -122,7 +121,7 @@ export default function SectorsPage() {
                   <span className="font-mono text-[10px] text-rust">0{index + 1}</span>
                   <h2 className="mt-7 text-xl font-medium tracking-[-0.03em] text-ink">{industry.title}</h2>
                   <p className="mt-3 text-sm leading-6 text-ink/62">{industry.description}</p>
-                  <span className="mt-6 inline-flex items-center gap-2 text-xs font-medium text-rust">Ver práctica <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" /></span>
+                  <span className="mt-6 inline-flex items-center gap-2 text-xs font-medium text-rust">Ver práctica</span>
                 </NextLink>
               ))}
             </div>
@@ -136,11 +135,10 @@ export default function SectorsPage() {
             <div><Eyebrow>Capacidades transversales</Eyebrow><Heading size="xl">Nuestros servicios</Heading></div>
             <div className="divide-y divide-border border-y border-border">
               {serviceLines.map((service) => (
-                <NextLink key={service.slug} href={`/services/${service.slug}`} className="group grid gap-4 py-6 sm:grid-cols-[44px_0.7fr_1fr_auto] sm:items-center">
+                <NextLink key={service.slug} href={`/services/${service.slug}`} className="group grid gap-4 py-6 sm:grid-cols-[44px_0.7fr_1fr] sm:items-center">
                   <span className="font-mono text-[10px] text-rust">{service.number}</span>
                   <h2 className="text-lg font-medium leading-snug text-ink">{service.title}</h2>
                   <p className="text-sm leading-6 text-ink/62">{service.promise}</p>
-                  <ArrowRight className="h-4 w-4 text-muted transition-transform group-hover:translate-x-1 group-hover:text-rust" />
                 </NextLink>
               ))}
             </div>

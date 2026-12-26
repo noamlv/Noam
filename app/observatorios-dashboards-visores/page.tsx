@@ -1,4 +1,4 @@
-import { Activity, ArrowRight, BellRing, Gauge, MapPinned, ShieldCheck, TableProperties } from "lucide-react";
+import { Activity, BellRing, Gauge, MapPinned, ShieldCheck, TableProperties } from "lucide-react";
 import NextLink from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Accordion, Button, Container, Eyebrow, Heading, Section } from "@/components/ui";
@@ -207,7 +207,7 @@ export default function ObservatoriesDashboardsViewersPage() {
                 <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#2f5c52]">{item.label}</span>
                 <h2 className="mt-10 text-2xl font-medium tracking-[-0.035em] text-ink">{item.title}</h2>
                 <p className="mt-3 text-sm leading-6 text-ink/62">{item.text}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-xs font-medium text-ink">Abrir <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden /></span>
+                <span className="mt-6 inline-flex items-center gap-2 text-xs font-medium text-ink">Abrir</span>
               </NextLink>
             ))}
           </div>

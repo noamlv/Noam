@@ -1,4 +1,4 @@
-import { ArrowRight, Building2, Droplets, GraduationCap, Leaf, Recycle, ShieldCheck, Siren, Store } from "lucide-react";
+import { Building2, Droplets, GraduationCap, Leaf, Recycle, ShieldCheck, Siren, Store } from "lucide-react";
 import NextLink from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button, Container, Eyebrow, Heading, Section } from "@/components/ui";
@@ -77,7 +77,7 @@ export default function SectorTopicsPage() {
                 <div className="mt-8 grid gap-5 border-t border-white/14 pt-5 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
                   <span><span className="block text-2xl font-medium tracking-[-0.04em]">{waterSanitationSummary.waterNetwork.percent}%</span><span className="mt-1 block text-[11px] text-white/48">agua por red pública</span></span>
                   <span><span className="block text-2xl font-medium tracking-[-0.04em]">{waterSanitationSummary.sanitationNetwork.percent}%</span><span className="mt-1 block text-[11px] text-white/48">saneamiento por red pública</span></span>
-                  <span className="inline-flex items-center gap-2 text-xs font-medium text-[#d9a48f]">Explorar distritos <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden /></span>
+                  <span className="inline-flex items-center gap-2 text-xs font-medium text-[#d9a48f]">Explorar distritos</span>
                 </div>
               </NextLink>
               <p className="mt-3 text-[11px] leading-5 text-muted">Fuente: {waterSanitationSource.publisher}. Las conexiones no acreditan continuidad, potabilidad ni tratamiento.</p>
@@ -95,7 +95,7 @@ export default function SectorTopicsPage() {
                 <div className="mt-8 grid gap-5 border-t border-border pt-5 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
                   <span><span className="block text-2xl font-medium tracking-[-0.04em] text-ink">{educationSummary.enrollment.total.toLocaleString("es-PE")}</span><span className="mt-1 block text-[11px] text-muted">estudiantes matriculados</span></span>
                   <span><span className="block text-2xl font-medium tracking-[-0.04em] text-ink">{educationSummary.rates.ruralEnrollmentPercent}%</span><span className="mt-1 block text-[11px] text-muted">matrícula rural</span></span>
-                  <span className="inline-flex items-center gap-2 text-xs font-medium text-rust">Explorar distritos <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden /></span>
+                  <span className="inline-flex items-center gap-2 text-xs font-medium text-rust">Explorar distritos</span>
                 </div>
               </NextLink>
               <p className="mt-3 text-[11px] leading-5 text-muted">Fuente: {educationSource.publisher}. Matrícula no equivale a asistencia, permanencia ni aprendizaje.</p>
@@ -118,7 +118,7 @@ export default function SectorTopicsPage() {
                     <p className="mt-4 max-w-2xl text-sm leading-7 text-ink/64">{topic.description}</p>
                     <div className="mt-8 flex items-end justify-between gap-6 border-t border-border pt-5">
                       <span><span className="block text-2xl font-medium tracking-[-0.04em] text-ink">{metrics[0].value}</span><span className="mt-1 block text-[11px] text-muted">{metrics[0].label.toLocaleLowerCase("es-PE")}</span></span>
-                      <span className="inline-flex items-center gap-2 text-xs font-medium text-rust">Abrir lectura <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden /></span>
+                      <span className="inline-flex items-center gap-2 text-xs font-medium text-rust">Abrir lectura</span>
                     </div>
                   </NextLink>
                 );

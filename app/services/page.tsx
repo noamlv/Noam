@@ -1,4 +1,4 @@
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import NextLink from "next/link";
 import { SolutionCard } from "@/components/content/solution-card";
 import { AnalysisServiceDirectory } from "@/components/content/analysis-service-directory";
@@ -44,7 +44,7 @@ export default function ServicesPage() {
               <Eyebrow className="text-rust">Servicios</Eyebrow>
               <Heading as="h1" size="display" className="max-w-[14ch]">Estudios y herramientas para gobiernos y empresas</Heading>
             </div>
-            <div><p className="text-sm leading-7 text-ink/68 md:text-base">Realizamos estudios, encuestas y evaluaciones. También desarrollamos tableros y herramientas de análisis. El trabajo se adapta al problema, los datos disponibles y las necesidades de tu equipo.</p><NextLink href="/contratar-analisis-datos" className="group mt-6 inline-flex items-center gap-2 text-sm font-medium text-rust">Guía para elegir y plantear un análisis <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden /></NextLink></div>
+            <div><p className="text-sm leading-7 text-ink/68 md:text-base">Realizamos estudios, encuestas y evaluaciones. También desarrollamos tableros y herramientas de análisis. El trabajo se adapta al problema, los datos disponibles y las necesidades de tu equipo.</p><NextLink href="/contratar-analisis-datos" className="group mt-6 inline-flex items-center gap-2 text-sm font-medium text-rust">Guía para elegir y plantear un análisis</NextLink></div>
           </div>
         </Container>
       </Section>
@@ -58,7 +58,7 @@ export default function ServicesPage() {
           <AnalysisServiceDirectory />
           <div className="mt-12 flex flex-col gap-5 border-t border-border pt-7 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-2xl text-sm leading-6 text-ink/62">¿No encuentras tu tema? Escríbenos para ver cómo podemos ayudarte.</p>
-            <Button href="/contact?interest=other&from=/services" analyticsEvent="cta_click" analyticsTarget="services:unlisted-need" variant="ghost" className="justify-start gap-2">Plantear otro tema <ArrowRight className="h-4 w-4" /></Button>
+            <Button href="/contact?interest=other&from=/services" analyticsEvent="cta_click" analyticsTarget="services:unlisted-need" variant="ghost" className="justify-start gap-2">Plantear otro tema</Button>
           </div>
         </Container>
       </Section>
@@ -96,7 +96,7 @@ export default function ServicesPage() {
                 </div>
 
                 <NextLink href={`/services/${service.slug}`} className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-ink">
-                  Explorar el servicio <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  Explorar el servicio
                 </NextLink>
               </div>
             </article>
@@ -107,7 +107,7 @@ export default function ServicesPage() {
       <Section>
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.42fr_1fr] lg:gap-20">
-            <div><Eyebrow>Cómo empezar</Eyebrow><Heading size="xl">Servicios que podemos adaptar a tu equipo</Heading><p className="mt-5 text-sm leading-7 text-ink/65">Las capacidades describen cómo trabajamos. Estas soluciones muestran dónde puede comenzar una institución.</p><Button href="/solutions" variant="ghost" className="mt-6 gap-2">Explorar las soluciones <ArrowRight className="h-4 w-4" /></Button></div>
+            <div><Eyebrow>Cómo empezar</Eyebrow><Heading size="xl">Servicios que podemos adaptar a tu equipo</Heading><p className="mt-5 text-sm leading-7 text-ink/65">Las capacidades describen cómo trabajamos. Estas soluciones muestran dónde puede comenzar una institución.</p><Button href="/solutions" variant="ghost" className="mt-6 gap-2">Explorar las soluciones</Button></div>
             <div className="grid gap-4 sm:grid-cols-2">{solutions.slice(0, 4).map((solution) => <SolutionCard key={solution.slug} solution={solution} />)}</div>
           </div>
         </Container>

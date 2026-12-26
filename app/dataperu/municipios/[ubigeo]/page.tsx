@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowRight, CalendarRange, Check, Database, Droplets, ExternalLink, FileDown, GraduationCap, Landmark, Minus, Monitor, ShieldCheck, TrendingUp, Users, X } from "lucide-react";
+import { ArrowLeft, CalendarRange, Check, Database, Droplets, ExternalLink, FileDown, GraduationCap, Landmark, Minus, Monitor, ShieldCheck, TrendingUp, Users, X } from "lucide-react";
 import NextLink from "next/link";
 import { notFound } from "next/navigation";
 import { ShareActions } from "@/components/content/share-actions";
@@ -332,7 +332,7 @@ export default async function MunicipalityPage({ params }: MunicipalityPageProps
                   ))}
                 </div>
                 <p className="mt-4 text-xs leading-5 text-muted">Viviendas sin conexión: {formatMetric(getCoverageGap(waterSanitation, "waterNetwork"))} viviendas sin agua por red y {formatMetric(getCoverageGap(waterSanitation, "sanitationNetwork"))} sin saneamiento por red dentro del universo censal.</p>
-                <NextLink href={`/dataperu/agua-saneamiento?q=${municipality.ubigeo}`} className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-rust hover:text-ink">Comparar con otros distritos <ArrowRight className="h-3.5 w-3.5" aria-hidden /></NextLink>
+                <NextLink href={`/dataperu/agua-saneamiento?q=${municipality.ubigeo}`} className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-rust hover:text-ink">Comparar con otros distritos</NextLink>
                 <p className="mt-3 text-[11px] leading-5 text-muted">Fuente: {waterSanitationSource.publisher}.</p>
               </div>
             </div>
@@ -370,7 +370,7 @@ export default async function MunicipalityPage({ params }: MunicipalityPageProps
                   <p><span className="text-muted">Primaria</span><strong className="mt-1 block font-medium text-ink">{formatMetric(education.enrollment.primary)}</strong></p>
                   <p><span className="text-muted">Secundaria</span><strong className="mt-1 block font-medium text-ink">{formatMetric(education.enrollment.secondary)}</strong></p>
                 </div>
-                <NextLink href={`/dataperu/educacion?q=${municipality.ubigeo}`} className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-rust hover:text-ink">Comparar con otros distritos <ArrowRight className="h-3.5 w-3.5" aria-hidden /></NextLink>
+                <NextLink href={`/dataperu/educacion?q=${municipality.ubigeo}`} className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-rust hover:text-ink">Comparar con otros distritos</NextLink>
                 <p className="mt-3 text-[11px] leading-5 text-muted">Fuente: {educationSource.publisher}. Los registros con imputación parcial o total se identifican en el explorador nacional.</p>
               </div>
             </div>
@@ -389,7 +389,7 @@ export default async function MunicipalityPage({ params }: MunicipalityPageProps
               </div>
               <div className="divide-y divide-border border-y border-border">
                 {sectorReadings.map((reading) => (
-                  <NextLink key={reading.slug} href={`/dataperu/temas/${reading.slug}`} className="group grid gap-5 py-5 sm:grid-cols-[1fr_1.2fr_auto] sm:items-center">
+                  <NextLink key={reading.slug} href={`/dataperu/temas/${reading.slug}`} className="group grid gap-5 py-5 sm:grid-cols-[1fr_1.2fr] sm:items-center">
                     <span>
                       <span className="block text-base font-medium text-ink group-hover:text-rust">{reading.shortTitle}</span>
                       <span className="mt-1 block text-xs text-muted">{reading.kicker}</span>
@@ -399,7 +399,6 @@ export default async function MunicipalityPage({ params }: MunicipalityPageProps
                         <span key={metric.label}><span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">{metric.label}</span><span className="mt-1 block text-sm text-ink/72">{metric.value}</span></span>
                       ))}
                     </span>
-                    <ArrowRight className="h-4 w-4 text-rust transition-transform group-hover:translate-x-1" aria-hidden />
                   </NextLink>
                 ))}
               </div>
@@ -423,8 +422,8 @@ export default async function MunicipalityPage({ params }: MunicipalityPageProps
                   <h2 className="mt-4 text-xl font-medium leading-tight tracking-[-0.025em] text-white">{signal.title}</h2>
                   <p className="mt-4 text-sm leading-6 text-white/60">{signal.observation}</p>
                   <p className="mt-4 border-l border-white/15 pl-4 text-sm leading-6 text-white/78">{signal.question}</p>
-                  <NextLink href={signal.serviceHref} className="group mt-auto inline-flex items-center gap-2 pt-6 text-xs font-medium text-white/72 hover:text-white">{signal.serviceLabel}<ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" /></NextLink>
-                  <NextLink href={`${contactHref}&ubigeo=${municipality.ubigeo}&signal=${signal.id}`} data-analytics-event="cta_click" data-analytics-target={`municipality:${municipality.ubigeo}:signal:${signal.id}`} className="mt-3 inline-flex items-center gap-2 text-xs font-medium text-[#d9a48f] hover:text-white">Consultar esta señal <ArrowRight className="h-3.5 w-3.5" aria-hidden /></NextLink>
+                  <NextLink href={signal.serviceHref} className="group mt-auto inline-flex items-center gap-2 pt-6 text-xs font-medium text-white/72 hover:text-white">{signal.serviceLabel}</NextLink>
+                  <NextLink href={`${contactHref}&ubigeo=${municipality.ubigeo}&signal=${signal.id}`} data-analytics-event="cta_click" data-analytics-target={`municipality:${municipality.ubigeo}:signal:${signal.id}`} className="mt-3 inline-flex items-center gap-2 text-xs font-medium text-[#d9a48f] hover:text-white">Consultar esta señal</NextLink>
                 </article>
               ))}
             </div>
@@ -455,7 +454,7 @@ export default async function MunicipalityPage({ params }: MunicipalityPageProps
           <div className="grid gap-10 lg:grid-cols-[0.38fr_1fr] lg:gap-20">
             <div><Eyebrow>Explorar el entorno</Eyebrow><Heading size="lg">Otros perfiles de {department}.</Heading><p className="mt-5 text-sm leading-7 text-ink/65">Continúa la lectura dentro de la provincia y el departamento. Cada ficha utiliza la misma arquitectura de fuentes y límites.</p></div>
             <div className="grid gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-2">
-              {relatedMunicipalities.map((item) => <NextLink key={item.ubigeo} href={`/dataperu/municipios/${item.ubigeo}`} className="group min-h-[180px] bg-canvas p-6 transition-colors hover:bg-panel"><span className="font-mono text-[10px] text-rust">{item.ubigeo}</span><h2 className="mt-8 text-xl font-medium tracking-[-0.03em] text-ink group-hover:text-rust">{titleCase(item.district)}</h2><p className="mt-2 text-xs text-muted">{titleCase(item.province)} · Municipalidad {item.municipalityType.toLocaleLowerCase("es-PE")}</p><span className="mt-5 inline-flex items-center gap-2 text-xs font-medium text-rust">Abrir perfil <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" /></span></NextLink>)}
+              {relatedMunicipalities.map((item) => <NextLink key={item.ubigeo} href={`/dataperu/municipios/${item.ubigeo}`} className="group min-h-[180px] bg-canvas p-6 transition-colors hover:bg-panel"><span className="font-mono text-[10px] text-rust">{item.ubigeo}</span><h2 className="mt-8 text-xl font-medium tracking-[-0.03em] text-ink group-hover:text-rust">{titleCase(item.district)}</h2><p className="mt-2 text-xs text-muted">{titleCase(item.province)} · Municipalidad {item.municipalityType.toLocaleLowerCase("es-PE")}</p><span className="mt-5 inline-flex items-center gap-2 text-xs font-medium text-rust">Abrir perfil</span></NextLink>)}
             </div>
           </div>
         </Container>

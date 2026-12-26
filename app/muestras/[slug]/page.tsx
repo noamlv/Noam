@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Check, Clock3, FileText, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Check, Clock3, FileText, ShieldCheck } from "lucide-react";
 import NextLink from "next/link";
 import { notFound } from "next/navigation";
 import { DeliverablePreview } from "@/components/commercial/deliverable-preview";
@@ -58,7 +58,7 @@ export default async function SamplePage({ params }: { params: Promise<{ slug: s
                 <p className="mt-7 max-w-xl text-base leading-8 text-white/65 print:text-neutral-700">{sample.promise}</p>
                 <div className="mt-8 flex flex-wrap gap-3 print:hidden">
                   <Button href="/diagnostico?from=/muestras" analyticsEvent="cta_click" analyticsTarget={`sample:${sample.slug}:scope`} variant="secondary" className="rounded-full border-white bg-white text-ink">Adaptar esta estructura</Button>
-                  <Button href={contactHref} analyticsEvent="cta_click" analyticsTarget={`sample:${sample.slug}:contact`} variant="ghost" className="text-white/70 hover:text-white">Conversar <ArrowRight className="ml-2 h-4 w-4" aria-hidden /></Button>
+                  <Button href={contactHref} analyticsEvent="cta_click" analyticsTarget={`sample:${sample.slug}:contact`} variant="ghost" className="text-white/70 hover:text-white">Conversar</Button>
                 </div>
               </div>
               <DeliverablePreview sample={sample} className="print:hidden" />
@@ -150,7 +150,7 @@ export default async function SamplePage({ params }: { params: Promise<{ slug: s
           <Container>
             <div className="grid gap-10 lg:grid-cols-[0.38fr_1fr] lg:gap-20">
               <div><Eyebrow>Seguir examinando</Eyebrow><Heading size="xl">Guías y herramientas relacionadas</Heading></div>
-              <div className="divide-y divide-ink/15 border-y border-ink/15">{sample.related.map((item) => <NextLink key={item.href} href={item.href} className="group grid gap-3 py-5 sm:grid-cols-[110px_1fr_auto] sm:items-center"><span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-rust">{item.type}</span><span className="text-base font-medium text-ink">{item.label}</span><ArrowRight className="h-4 w-4 text-ink/35 transition-transform group-hover:translate-x-1 group-hover:text-rust" aria-hidden /></NextLink>)}</div>
+              <div className="divide-y divide-ink/15 border-y border-ink/15">{sample.related.map((item) => <NextLink key={item.href} href={item.href} className="group grid gap-3 py-5 sm:grid-cols-[110px_1fr] sm:items-center"><span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-rust">{item.type}</span><span className="text-base font-medium text-ink">{item.label}</span></NextLink>)}</div>
             </div>
           </Container>
         </Section>

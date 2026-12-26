@@ -1,4 +1,4 @@
-import { ArrowRight, ChartNoAxesCombined, Search, Sparkles } from "lucide-react";
+import { ChartNoAxesCombined, Search, Sparkles } from "lucide-react";
 import NextLink from "next/link";
 import { SolutionCard } from "@/components/content/solution-card";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -51,7 +51,7 @@ export default function SolutionsPage() {
                   </div>
                   <h2 className="mt-14 text-xl font-medium leading-tight tracking-[-0.03em] text-white">{service.title}</h2>
                   <p className="mt-3 text-sm leading-6 text-white/55">{service.promise}</p>
-                  <span className="mt-7 inline-flex items-center gap-2 text-xs text-white/65 transition-colors group-hover:text-white">Explorar <ArrowRight className="h-3.5 w-3.5" /></span>
+                  <span className="mt-7 inline-flex items-center gap-2 text-xs text-white/65 transition-colors group-hover:text-white">Explorar</span>
                 </NextLink>
               );
             })}
@@ -75,7 +75,7 @@ export default function SolutionsPage() {
                   <p className="mt-5 text-base font-medium leading-7 text-ink/82">{service.promise}</p>
                   <p className="mt-4 text-sm leading-7 text-ink/65">{service.description}</p>
                   <NextLink href={`/services/${service.slug}`} className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-rust transition-colors hover:text-ink">
-                    Ver capacidad completa <ArrowRight className="h-4 w-4" />
+                    Ver capacidad completa
                   </NextLink>
                 </div>
 
@@ -131,7 +131,7 @@ export default function SolutionsPage() {
         <Container>
           <NextLink href="/muestras" className="group grid gap-8 rounded-md border border-border bg-panel p-6 transition-all hover:border-border-strong hover:shadow-subtle md:grid-cols-[0.48fr_1fr] md:p-10">
             <div><Eyebrow>Antes de elegir una intervención</Eyebrow><Heading size="xl">Ejemplos de lo que podemos preparar</Heading></div>
-            <div className="flex flex-col justify-between gap-8"><p className="max-w-2xl text-sm leading-7 text-ink/65">Mira la arquitectura, los insumos, los controles y el cronograma de cada solución sin confundir una demostración con un caso real.</p><span className="inline-flex items-center gap-2 text-sm font-medium text-rust">Abrir biblioteca de muestras <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden /></span></div>
+            <div className="flex flex-col justify-between gap-8"><p className="max-w-2xl text-sm leading-7 text-ink/65">Mira la arquitectura, los insumos, los controles y el cronograma de cada solución sin confundir una demostración con un caso real.</p><span className="inline-flex items-center gap-2 text-sm font-medium text-rust">Abrir biblioteca de muestras</span></div>
           </NextLink>
         </Container>
       </Section>

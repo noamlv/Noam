@@ -1,4 +1,4 @@
-import { ArrowRight, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import NextLink from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Badge, Button, Container, Eyebrow, Heading, ResourceList, Section } from "@/components/ui";
@@ -58,7 +58,7 @@ export default async function EvidencePage() {
               return (
                 <NextLink key={topic} href={`/topics/${topic}`} className="group flex min-h-[390px] flex-col bg-panel px-6 py-8 transition-colors hover:bg-canvas md:px-8">
                   <div className="flex items-center justify-between"><span className="h-2 w-2 rounded-full" style={{ backgroundColor: pillar.accent }} /><span className="font-mono text-[10px] text-muted">{String(count).padStart(2, "0")} recursos</span></div>
-                  <div className="mt-auto pt-20"><p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">{pillar.eyebrow}</p><h2 className="mt-4 text-3xl font-medium leading-tight tracking-[-0.04em] text-ink">{pillar.title}</h2><p className="mt-4 text-sm leading-6 text-ink/62">{pillar.description}</p><span className="mt-7 inline-flex items-center gap-2 text-xs font-medium text-rust">Explorar tema <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" /></span></div>
+                  <div className="mt-auto pt-20"><p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">{pillar.eyebrow}</p><h2 className="mt-4 text-3xl font-medium leading-tight tracking-[-0.04em] text-ink">{pillar.title}</h2><p className="mt-4 text-sm leading-6 text-ink/62">{pillar.description}</p><span className="mt-7 inline-flex items-center gap-2 text-xs font-medium text-rust">Explorar tema</span></div>
                 </NextLink>
               );
             })}
@@ -70,18 +70,18 @@ export default async function EvidencePage() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.42fr_1fr] lg:gap-20">
             <div><Eyebrow>Publicaciones recientes</Eyebrow><Heading size="xl">Datos y estudios sobre el Perú</Heading><p className="mt-5 text-sm leading-7 text-ink/65">Problemas, fuentes, métodos, hallazgos, implicancias y límites en una estructura común.</p></div>
-            <div><NextLink href="/dataperu/panorama-municipal-2025" className="group mb-8 block rounded-md border border-border bg-[#15211d] p-6 text-white transition-all hover:-translate-y-0.5 hover:shadow-subtle"><span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#d9a48f]">Estudio insignia · DataPerú</span><h2 className="mt-5 text-2xl font-medium tracking-[-0.035em]">Diferencias entre municipalidades del Perú</h2><p className="mt-3 max-w-2xl text-sm leading-6 text-white/55">1,891 municipalidades, 25 contextos departamentales y una lectura sin índice opaco.</p><span className="mt-6 inline-flex items-center gap-2 text-xs text-white/75">Abrir estudio <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden /></span></NextLink><ResourceList items={all.slice(0, 7)} variant="rows" /></div>
+            <div><NextLink href="/dataperu/panorama-municipal-2025" className="group mb-8 block rounded-md border border-border bg-[#15211d] p-6 text-white transition-all hover:-translate-y-0.5 hover:shadow-subtle"><span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#d9a48f]">Estudio insignia · DataPerú</span><h2 className="mt-5 text-2xl font-medium tracking-[-0.035em]">Diferencias entre municipalidades del Perú</h2><p className="mt-3 max-w-2xl text-sm leading-6 text-white/55">1,891 municipalidades, 25 contextos departamentales y una lectura sin índice opaco.</p><span className="mt-6 inline-flex items-center gap-2 text-xs text-white/75">Abrir estudio</span></NextLink><ResourceList items={all.slice(0, 7)} variant="rows" /></div>
           </div>
         </Container>
       </Section>
 
       <Section className="border-y border-border bg-[#ded9cc]">
         <Container>
-          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between"><div><Eyebrow>Formatos</Eyebrow><Heading size="xl">Busca por tipo de contenido</Heading></div><div className="flex flex-wrap gap-3"><Button href="/resources" variant="secondary">Recursos y datos abiertos</Button><Button href="/insights/rss.xml" variant="ghost" className="justify-start gap-2">RSS de estudios <ArrowRight className="h-4 w-4" /></Button></div></div>
+          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between"><div><Eyebrow>Formatos</Eyebrow><Heading size="xl">Busca por tipo de contenido</Heading></div><div className="flex flex-wrap gap-3"><Button href="/resources" variant="secondary">Recursos y datos abiertos</Button><Button href="/insights/rss.xml" variant="ghost" className="justify-start gap-2">RSS de estudios</Button></div></div>
           <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {editorialCollections.map((collection, index) => {
               const items = { insights, indicators, toolkits, cases }[collection.type];
-              return <NextLink key={collection.type} href={collection.href} className="group flex min-h-[250px] flex-col rounded-md border border-ink/15 bg-canvas/45 p-6 transition-all hover:-translate-y-0.5 hover:bg-canvas"><span className="font-mono text-[10px] text-rust">0{index + 1} · {String(items.length).padStart(2, "0")}</span><h2 className="mt-10 text-xl font-medium tracking-[-0.03em] text-ink">{collection.label}</h2><p className="mt-3 text-sm leading-6 text-ink/62">{collection.description}</p><span className="mt-auto inline-flex items-center gap-2 pt-6 text-xs font-medium text-rust">Ver colección <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" /></span></NextLink>;
+              return <NextLink key={collection.type} href={collection.href} className="group flex min-h-[250px] flex-col rounded-md border border-ink/15 bg-canvas/45 p-6 transition-all hover:-translate-y-0.5 hover:bg-canvas"><span className="font-mono text-[10px] text-rust">0{index + 1} · {String(items.length).padStart(2, "0")}</span><h2 className="mt-10 text-xl font-medium tracking-[-0.03em] text-ink">{collection.label}</h2><p className="mt-3 text-sm leading-6 text-ink/62">{collection.description}</p><span className="mt-auto inline-flex items-center gap-2 pt-6 text-xs font-medium text-rust">Ver colección</span></NextLink>;
             })}
           </div>
         </Container>
@@ -99,14 +99,14 @@ export default async function EvidencePage() {
       </Section>
 
       <Section>
-        <Container><div className="grid gap-10 lg:grid-cols-[0.42fr_1fr] lg:gap-20"><div><Eyebrow>Brief NOAM</Eyebrow><Heading size="xl">Recibe nuevas publicaciones</Heading><p className="mt-5 text-sm leading-7 text-ink/65">Datos, métodos y preguntas para gestión pública, elecciones y decisiones apoyadas por IA.</p><Button href="/brief" variant="ghost" className="mt-6 justify-start gap-2">Ver archivo editorial <ArrowRight className="h-4 w-4" /></Button></div><div><NextLink href={`/brief/${latestBrief.slug}`} className="group mb-5 block rounded-[1.25rem] border border-border bg-[#15211d] p-7 text-white transition-all hover:-translate-y-0.5 hover:shadow-subtle"><span className="font-mono text-[10px] text-[#d9a48f]">EDICIÓN {latestBrief.issue} · {latestBrief.readingTime}</span><h2 className="mt-7 max-w-2xl text-2xl font-medium tracking-[-0.035em] md:text-3xl">{latestBrief.title}</h2><p className="mt-4 max-w-2xl text-sm leading-6 text-white/55">{latestBrief.description}</p><span className="mt-7 inline-flex items-center gap-2 text-xs text-white/75">Leer edición <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden /></span></NextLink><NewsletterSignup sourcePath="/evidence" /></div></div></Container>
+        <Container><div className="grid gap-10 lg:grid-cols-[0.42fr_1fr] lg:gap-20"><div><Eyebrow>Brief NOAM</Eyebrow><Heading size="xl">Recibe nuevas publicaciones</Heading><p className="mt-5 text-sm leading-7 text-ink/65">Datos, métodos y preguntas para gestión pública, elecciones y decisiones apoyadas por IA.</p><Button href="/brief" variant="ghost" className="mt-6 justify-start gap-2">Ver archivo editorial</Button></div><div><NextLink href={`/brief/${latestBrief.slug}`} className="group mb-5 block rounded-[1.25rem] border border-border bg-[#15211d] p-7 text-white transition-all hover:-translate-y-0.5 hover:shadow-subtle"><span className="font-mono text-[10px] text-[#d9a48f]">EDICIÓN {latestBrief.issue} · {latestBrief.readingTime}</span><h2 className="mt-7 max-w-2xl text-2xl font-medium tracking-[-0.035em] md:text-3xl">{latestBrief.title}</h2><p className="mt-4 max-w-2xl text-sm leading-6 text-white/55">{latestBrief.description}</p><span className="mt-7 inline-flex items-center gap-2 text-xs text-white/75">Leer edición</span></NextLink><NewsletterSignup sourcePath="/evidence" /></div></div></Container>
       </Section>
 
       <Section className="pb-0">
         <Container>
           <NextLink href="/muestras" className="group flex flex-col gap-8 rounded-[1.5rem] bg-rust p-8 text-white md:flex-row md:items-end md:justify-between md:p-12">
             <div><Eyebrow className="text-white/55">Aplicación</Eyebrow><Heading size="lg" className="mt-4 max-w-3xl text-white">¿Necesitas un análisis para tu organización?</Heading></div>
-            <span className="inline-flex items-center gap-2 text-sm font-medium">Ver muestras <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden /></span>
+            <span className="inline-flex items-center gap-2 text-sm font-medium">Ver muestras</span>
           </NextLink>
         </Container>
       </Section>

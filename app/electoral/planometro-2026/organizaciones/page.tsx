@@ -1,4 +1,4 @@
-import { ArrowRight, FileText, ShieldCheck } from "lucide-react";
+import { FileText, ShieldCheck } from "lucide-react";
 import NextLink from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Badge, Button, Container, Eyebrow, Heading, Section } from "@/components/ui";
@@ -23,7 +23,7 @@ export default function PlanometroOrganizationsPage() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[1fr_0.42fr] lg:items-end">
             <div><Eyebrow className="text-rust">Planómetro 2026 · Directorio</Eyebrow><Heading as="h1" size="display" className="max-w-[14ch]">Consulta los planes de gobierno</Heading></div>
-            <div><p className="text-sm leading-7 text-ink/68 md:text-base">Cada perfil resume lo que el pipeline detectó en el documento procesado. No certifica candidaturas, no estima intención de voto y no convierte extensión textual en calidad política.</p><Button href="/electoral/planometro-2026#explorar" variant="ghost" className="mt-6 gap-2 px-0">Usar el explorador <ArrowRight className="h-4 w-4" aria-hidden /></Button></div>
+            <div><p className="text-sm leading-7 text-ink/68 md:text-base">Cada perfil resume lo que el pipeline detectó en el documento procesado. No certifica candidaturas, no estima intención de voto y no convierte extensión textual en calidad política.</p><Button href="/electoral/planometro-2026#explorar" variant="ghost" className="mt-6 gap-2 px-0">Usar el explorador</Button></div>
           </div>
         </Container>
       </section>
@@ -43,7 +43,7 @@ export default function PlanometroOrganizationsPage() {
                 <div className="flex items-center justify-between"><span className="font-mono text-[9px] text-rust">ORG · {String(index + 1).padStart(2, "0")}</span><Badge>{formatPlanometroNumber(party.operationalProposals)} propuestas</Badge></div>
                 <h2 className="mt-12 text-2xl font-medium tracking-[-0.035em] text-ink">{party.name}</h2>
                 <p className="mt-4 text-xs leading-5 text-ink/58">{party.topAxes.map((axis) => axis.label).join(" · ")}</p>
-                <div className="mt-auto flex items-end justify-between gap-4 border-t border-border pt-5"><div><p className="text-xl font-medium tracking-[-0.03em] text-ink">{formatPlanometroPercent(party.operationalSharePercent)}</p><p className="mt-1 text-[8px] text-muted">del universo detectado</p></div><ArrowRight className="h-4 w-4 text-muted transition-transform group-hover:translate-x-1 group-hover:text-rust" aria-hidden /></div>
+                <div className="mt-auto flex items-end justify-between gap-4 border-t border-border pt-5"><div><p className="text-xl font-medium tracking-[-0.03em] text-ink">{formatPlanometroPercent(party.operationalSharePercent)}</p><p className="mt-1 text-[8px] text-muted">del universo detectado</p></div></div>
               </NextLink>
             ))}
           </div>

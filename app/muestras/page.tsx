@@ -1,4 +1,4 @@
-import { ArrowRight, FileCheck2, Scale, SearchCheck } from "lucide-react";
+import { FileCheck2, Scale, SearchCheck } from "lucide-react";
 import Image from "next/image";
 import NextLink from "next/link";
 import { DeliverablePreview } from "@/components/commercial/deliverable-preview";
@@ -62,7 +62,7 @@ export default function SamplesPage() {
                   <div className="flex items-center justify-between gap-4"><span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-rust">{sample.market}</span><span className="font-mono text-[10px] text-muted">{sample.duration}</span></div>
                   <h2 className="mt-8 max-w-xl text-2xl font-medium leading-tight tracking-[-0.035em] text-ink md:text-3xl">{sample.title}</h2>
                   <p className="mt-4 text-sm leading-7 text-ink/62">{sample.promise}</p>
-                  <span className="mt-7 inline-flex items-center gap-2 text-xs font-medium text-rust">Examinar muestra <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden /></span>
+                  <span className="mt-7 inline-flex items-center gap-2 text-xs font-medium text-rust">Examinar muestra</span>
                 </div>
               </NextLink>
             ))}

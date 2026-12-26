@@ -89,7 +89,7 @@ export function MunicipalityExplorer({ items }: { items: MunicipalitySearchItem[
               <span className="text-sm text-ink/72"><span className="block text-[10px] uppercase tracking-[0.12em] text-muted">Población</span>{format(item.population2025)}</span>
               <span className="text-sm text-ink/72"><span className="block text-[10px] uppercase tracking-[0.12em] text-muted">PIM 2025</span>{formatMoney(item.pim)}</span>
               <span className="text-sm text-ink/72"><span className="block text-[10px] uppercase tracking-[0.12em] text-muted">Ejecución</span>{item.executionPercent === null ? "No informada" : `${item.executionPercent}%`}</span>
-              <span className="text-sm font-medium text-rust">Ver perfil →</span>
+              <span className="text-sm font-medium text-rust">Ver perfil</span>
             </NextLink>
           ))}
         </div>

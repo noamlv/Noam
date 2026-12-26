@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AlertTriangle, ArrowLeft, ArrowRight, BarChart3, FileSearch, Scale, Target } from "lucide-react";
+import { AlertTriangle, ArrowLeft, BarChart3, FileSearch, Scale, Target } from "lucide-react";
 import NextLink from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -108,7 +108,7 @@ export default async function PlanometroOrganizationPage({ params }: Organizatio
         </Container>
       </Section>
 
-      <section className="border-y border-border bg-[#ded9cc]"><Container><div className="flex flex-col gap-5 py-8 sm:flex-row sm:items-center sm:justify-between"><div><Eyebrow>Siguiente lectura</Eyebrow><p className="mt-2 text-xl font-medium tracking-[-0.025em] text-ink">Explora la agenda por tema, no solo por organización.</p></div><Button href="/electoral/planometro-2026/ejes" variant="ghost" className="gap-2">Ver los 11 ejes <ArrowRight className="h-4 w-4" aria-hidden /></Button></div></Container></section>
+      <section className="border-y border-border bg-[#ded9cc]"><Container><div className="flex flex-col gap-5 py-8 sm:flex-row sm:items-center sm:justify-between"><div><Eyebrow>Siguiente lectura</Eyebrow><p className="mt-2 text-xl font-medium tracking-[-0.025em] text-ink">Explora la agenda por tema, no solo por organización.</p></div><Button href="/electoral/planometro-2026/ejes" variant="ghost" className="gap-2">Ver los 11 ejes</Button></div></Container></section>
     </>
   );
 }

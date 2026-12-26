@@ -1,4 +1,4 @@
-import { ArrowRight, ExternalLink, FileCheck2, Gauge, Scale, ShieldCheck } from "lucide-react";
+import { ExternalLink, FileCheck2, Gauge, Scale, ShieldCheck } from "lucide-react";
 import NextLink from "next/link";
 import { AiUseCaseLab } from "@/components/ai/ai-use-case-lab";
 import { AiLabVisual } from "@/components/brand/ai-lab-visual";
@@ -49,7 +49,7 @@ export default function AiGovernanceLabPage() {
               <p className="mt-7 max-w-xl text-base leading-8 text-white/66">Explora un caso de uso, separa oportunidad de exposición y documenta los controles mínimos que una institución debería discutir antes de un piloto.</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button href="#laboratorio" variant="secondary" className="rounded-full border-white bg-white text-ink">Evaluar un caso</Button>
-                <Button href="/solutions/ia-procesos-publicos" variant="ghost" className="gap-2 !text-white/68 hover:!text-white">Conocer la solución <ArrowRight className="h-4 w-4" aria-hidden /></Button>
+                <Button href="/solutions/ia-procesos-publicos" variant="ghost" className="gap-2 !text-white/68 hover:!text-white">Conocer la solución</Button>
               </div>
             </div>
             <AiLabVisual />
@@ -133,7 +133,7 @@ export default function AiGovernanceLabPage() {
                 ["Estudio", "Cómo medir un piloto de IA antes de escalar", "/insights/como-medir-piloto-ia-publica"],
                 ["Arquitectura", "IA documental en entidades públicas", "/insights/ia-documental-entidades-publicas"],
                 ["Solución", "IA para procesos públicos", "/solutions/ia-procesos-publicos"]
-              ].map(([label, title, href]) => <NextLink key={href} href={href} className="group grid grid-cols-[90px_1fr_auto] items-center gap-4 py-5"><span className="text-[9px] font-semibold uppercase tracking-[0.13em] text-rust">{label}</span><span className="text-sm font-medium text-ink">{title}</span><ArrowRight className="h-4 w-4 text-muted transition-transform group-hover:translate-x-1 group-hover:text-rust" aria-hidden /></NextLink>)}
+              ].map(([label, title, href]) => <NextLink key={href} href={href} className="group grid grid-cols-[90px_1fr] items-center gap-4 py-5"><span className="text-[9px] font-semibold uppercase tracking-[0.13em] text-rust">{label}</span><span className="text-sm font-medium text-ink">{title}</span></NextLink>)}
             </div>
           </div>
         </Container>

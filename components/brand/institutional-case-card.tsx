@@ -1,4 +1,4 @@
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import NextLink from "next/link";
 import { ResourceThumb } from "@/components/content/resource-thumb";
 import { cn } from "@/lib/utils";
@@ -32,11 +32,11 @@ export function InstitutionalCaseCard({ item, index, className, compact = false 
             <span>{item.resources?.length ? "Informes públicos y fuentes del estudio." : "Versión pública sin entregables ni información reservada."}</span>
           </div> : null}
           <NextLink href={item.url} className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors duration-200 hover:text-rust">
-            Conocer el trabajo <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+            Conocer el trabajo
           </NextLink>
           {item.resources?.[0] && (
             <a className="mt-3 flex w-fit items-center gap-2 text-sm font-medium text-rust hover:underline" href={item.resources[0].href}>
-              {item.resources[0].label} <ArrowRight className="h-4 w-4" aria-hidden />
+              {item.resources[0].label}
             </a>
           )}
         </div>

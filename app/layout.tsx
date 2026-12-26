@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   category: "consulting",
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "NOAM | Inteligencia pública y territorial",
+    default: "Soluciones para decidir mejor | NOAM",
     template: "%s | NOAM"
   },
   description: siteConfig.description,
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     locale: "es_PE",
     url: siteConfig.url,
-    title: "NOAM | Inteligencia pública y territorial",
+    title: "Soluciones para decidir mejor | NOAM",
     description: siteConfig.description,
     images: [
       {
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "NOAM | Inteligencia pública y territorial",
+    title: "Soluciones para decidir mejor | NOAM",
     description: siteConfig.description,
     images: ["/og-default.png"]
   },

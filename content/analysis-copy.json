@@ -1,0 +1,32 @@
+{
+  "residuos-municipales": {
+    "revision": "ed11d885489a41576cfef625b6c2dac7909ed4a390b4b573928e4f27ccc7f369",
+    "title": "Municipal waste",
+    "summary": "Compare how much waste each department generated from 2014 to 2024. The estimates covered 1,851 districts in 2014 and 1,891 in 2024.",
+    "answer": "Puedes comparar cuántas toneladas de residuos se estima que generó cada departamento entre 2014 y 2024. En 2014 se incluyeron 1.851 distritos y en 2024, 1.891."
+  },
+  "planes-territoriales": {
+    "revision": "20a7086a263acea24aface393c5739d6811cdebb8787a7dbc3b0f8b9e8539ac9",
+    "title": "Provincial land use plans",
+    "summary": "Check the status of land use plans across 196 provinces. A missing entry in the registry does not mean the province has no plan.",
+    "answer": "El análisis muestra el estado de los planes de acondicionamiento territorial de 196 provincias. Si una figura «Sin Registro», revisa sus documentos para saber si tiene un plan."
+  },
+  "registro-discapacidad": {
+    "revision": "805a6da0694fe71ffeec78d931e739d222eda38dd5d930a20730dc56a34eb93b",
+    "title": "Disability registrations",
+    "summary": "Compare registrations with Peru’s National Council for the Integration of Persons with Disabilities (CONADIS) by year and department. The figures count registrations, not everyone living with a disability.",
+    "answer": "Puedes consultar las inscripciones en el CONADIS por año y departamento, desde 2012 hasta septiembre de 2025. Las cifras corresponden a las inscripciones, no al total de personas con discapacidad."
+  },
+  "apoyo-deportista": {
+    "revision": "a1a821f52076ea6bdde4ad2528d5e40855e735f4ca7cdeea5b77f240134844e4",
+    "title": "Financial support for athletes",
+    "summary": "Compare payments by program, sports federation and place of birth. The 68,938 entries are records of support, not individual athletes. One person can receive support more than once.",
+    "answer": "El IPD reportó 68.938 registros de apoyo entre 2013 y septiembre de 2025. Un deportista puede recibir apoyo más de una vez. Puedes comparar los montos por modalidad, federación y lugar de nacimiento."
+  },
+  "conteo-presidencial-2026": {
+    "revision": "ca24f88001609512ddfe8891c384fd90a46ee55aba2a4191777f66ccf6b900ab",
+    "title": "Peru’s 2026 presidential vote count",
+    "summary": "This partial count from April 15, 2026, covers 84,720 polling stations. Compare each party’s share of valid votes in Peru and abroad. These are not the final results.",
+    "answer": "El conteo parcial del 15 de abril de 2026 incluía 84.720 mesas. Puedes comparar el porcentaje de votos válidos de cada organización en el Perú y en el extranjero. No es el resultado final."
+  }
+}

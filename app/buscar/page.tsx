@@ -1,4 +1,4 @@
-import { ArrowRight, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import NextLink from "next/link";
 import { Badge, Button, Container, Eyebrow, Heading, Section } from "@/components/ui";
 import { buildMetadata } from "@/lib/seo";
@@ -77,10 +77,9 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
             <div><Eyebrow>Resultados</Eyebrow><Heading size="lg">{hasFilters ? `${results.length} coincidencias` : "Explora el índice"}</Heading>{hasFilters ? <Button href="/buscar" variant="ghost" className="mt-6 justify-start">Limpiar filtros</Button> : null}</div>
             <div className="divide-y divide-border border-y border-border">
               {results.length ? results.map((result) => (
-                <NextLink key={result.id} href={result.href} className="group grid gap-4 py-7 transition-colors hover:bg-panel/45 sm:grid-cols-[140px_1fr_auto] sm:px-4">
+                <NextLink key={result.id} href={result.href} className="group grid gap-4 py-7 transition-colors hover:bg-panel/45 sm:grid-cols-[140px_1fr] sm:px-4">
                   <div className="flex flex-wrap content-start gap-2"><Badge>{result.label}</Badge>{result.topic ? <Badge>{result.topic === "inversion" ? "Inversión" : result.topic === "ia" ? "IA" : "Gobierno"}</Badge> : null}</div>
                   <div><h2 className="text-xl font-medium tracking-[-0.025em] text-ink">{result.title}</h2><p className="mt-3 max-w-2xl text-sm leading-6 text-ink/62">{result.description}</p></div>
-                  <ArrowRight className="hidden h-4 w-4 text-muted transition-transform group-hover:translate-x-1 sm:block" aria-hidden />
                 </NextLink>
               )) : (
                 <div className="py-14 text-center"><p className="text-lg font-medium text-ink">No encontramos una coincidencia precisa.</p><p className="mt-3 text-sm text-muted">Prueba con un territorio, problema, producto o tipo de decisión.</p><Button href="/contact" variant="secondary" className="mt-7">Cuéntanos qué necesitas</Button></div>

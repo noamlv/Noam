@@ -1,4 +1,4 @@
-import { ArrowRight, Download } from "lucide-react";
+import { Download } from "lucide-react";
 import NextLink from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button, Container, Eyebrow, Heading, Section } from "@/components/ui";
@@ -108,7 +108,7 @@ export default function CvPage() {
         <Container>
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div><Eyebrow>Contacto</Eyebrow><p className="max-w-xl text-xl font-medium tracking-[-0.025em] text-ink md:text-2xl">¿Hay un problema público u organizacional que necesita evidencia y ejecución?</p></div>
-            <NextLink href="/contact" className="inline-flex items-center gap-2 text-sm font-semibold text-rust transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rust focus-visible:ring-offset-4">Conversemos <ArrowRight className="h-4 w-4" /></NextLink>
+            <NextLink href="/contact" className="inline-flex items-center gap-2 text-sm font-semibold text-rust transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rust focus-visible:ring-offset-4">Conversemos</NextLink>
           </div>
         </Container>
       </section>

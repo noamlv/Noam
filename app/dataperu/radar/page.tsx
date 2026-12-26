@@ -1,4 +1,4 @@
-import { ArrowRight, Database, ExternalLink, Info, SlidersHorizontal } from "lucide-react";
+import { Database, ExternalLink, Info, SlidersHorizontal } from "lucide-react";
 import { RadarVisual } from "@/components/brand/radar-visual";
 import { RadarExplorer } from "@/components/dataperu/radar-explorer";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -63,7 +63,7 @@ export default function DataPeruRadarPage() {
               <p className="mt-7 max-w-xl text-base leading-8 text-white/66">Compara el presupuesto, el gasto y los recursos que declaran las municipalidades del país.</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button href="#explorar" variant="secondary" className="rounded-full border-white bg-white text-ink">Explorar el radar</Button>
-                <Button href="/contact?interest=dataperu&from=/dataperu/radar" variant="ghost" className="gap-2 !text-white/68 hover:!text-white">Diseñar un observatorio <ArrowRight className="h-4 w-4" aria-hidden /></Button>
+                <Button href="/contact?interest=dataperu&from=/dataperu/radar" variant="ghost" className="gap-2 !text-white/68 hover:!text-white">Diseñar un observatorio</Button>
               </div>
             </div>
             <RadarVisual />

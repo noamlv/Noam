@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ChevronDown, Search } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import NextLink from "next/link";
 import { useMemo, useState } from "react";
 import type { DepartmentResearch } from "@/lib/department-research";
@@ -179,7 +179,7 @@ export function TerritorialAgendaExplorer({ research }: { research: DepartmentRe
 
                 <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
                   <NextLink href={`/dataperu/departamentos/${entry.code}`} className="inline-flex items-center gap-2 text-xs font-medium text-ink transition-colors hover:text-rust">
-                    Abrir agenda de {entry.department} <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                    Abrir agenda de {entry.department}
                   </NextLink>
                   <NextLink
                     href={`/contact?interest=dataperu&territory=${encodeURIComponent(entry.department)}&from=/dataperu/agendas-territoriales`}

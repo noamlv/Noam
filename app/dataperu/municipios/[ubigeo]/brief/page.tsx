@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
 import NextLink from "next/link";
 import { notFound } from "next/navigation";
+import { NoamLogo } from "@/components/brand/NoamLogo";
 import { PrintButton } from "@/components/dataperu/print-button";
 import { Container } from "@/components/ui";
 import {
@@ -142,7 +143,7 @@ export default async function MunicipalityBriefPage({ params }: MunicipalityBrie
 
           <footer className="mt-9 border-t border-neutral-200 pt-5 text-[8px] leading-4 text-neutral-500">
             <p><strong>Fuentes:</strong> {dataperuSources.population.publisher}; {dataperuSources.budget.publisher}; {renamuSource.publisher}. Población proyectada al 30/06/2025. Presupuesto del año fiscal 2025. Ejecución = devengado / PIM; no mide calidad, avance físico ni impacto.</p>
-            <p className="mt-2">noam.pe · Gobierno · Datos · IA</p>
+            <NoamLogo className="mt-2" />
           </footer>
         </article>
       </Container>

@@ -1,4 +1,4 @@
-import { ArrowRight, BellRing, FileText, Files, MessagesSquare, Search, ShieldCheck, Workflow } from "lucide-react";
+import { BellRing, FileText, Files, MessagesSquare, Search, ShieldCheck, Workflow } from "lucide-react";
 import NextLink from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Accordion, Button, Container, Eyebrow, Heading, Section } from "@/components/ui";
@@ -181,10 +181,9 @@ export default function AiAutomationPage() {
                 { label: "Perú", title: "Reglamento de la Ley N.° 31814", text: "Clasificación, obligaciones y principios para sistemas basados en IA.", href: "https://www.gob.pe/institucion/pcm/normas-legales/7133522-115-2025-pcm" },
                 { label: "NIST", title: "AI Risk Management Framework", text: "Marco voluntario para gobernar, mapear, medir y gestionar riesgos.", href: "https://www.nist.gov/itl/ai-risk-management-framework" }
               ].map((source) => (
-                <a key={source.title} href={source.href} target="_blank" rel="noreferrer" className="group grid gap-3 py-5 sm:grid-cols-[80px_1fr_auto] sm:items-center">
+                <a key={source.title} href={source.href} target="_blank" rel="noreferrer" className="group grid gap-3 py-5 sm:grid-cols-[80px_1fr] sm:items-center">
                   <span className="text-[9px] font-semibold uppercase tracking-[0.14em] text-[#b8c8ce]">{source.label}</span>
                   <span><span className="block text-sm font-medium text-white/82">{source.title}</span><span className="mt-1 block text-xs leading-5 text-white/55">{source.text}</span></span>
-                  <ArrowRight className="h-4 w-4 text-white/30 transition-transform group-hover:translate-x-1 group-hover:text-[#b8c8ce]" aria-hidden />
                 </a>
               ))}
             </div>
@@ -204,7 +203,7 @@ export default function AiAutomationPage() {
                 <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#475c63]">{item.label}</span>
                 <h2 className="mt-10 text-2xl font-medium tracking-[-0.035em] text-ink">{item.title}</h2>
                 <p className="mt-3 text-sm leading-6 text-ink/62">{item.text}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-xs font-medium text-ink">Abrir <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden /></span>
+                <span className="mt-6 inline-flex items-center gap-2 text-xs font-medium text-ink">Abrir</span>
               </NextLink>
             ))}
           </div>

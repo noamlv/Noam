@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import NextLink from "next/link";
 import { Button } from "@/components/ui";
 import { subscribeNewsletterAction } from "@/app/newsletter/actions";
@@ -56,7 +55,7 @@ export function NewsletterSignup({ sourcePath = "/newsletter" }: { sourcePath?: 
       </label>
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-lg text-[11px] leading-5 text-muted">Enviaremos un enlace para confirmar la dirección. Sin confirmación no se activa la suscripción.</p>
-        <Button type="submit" className="min-h-12 shrink-0 gap-2 rounded-full">Solicitar suscripción <ArrowRight className="h-4 w-4" /></Button>
+        <Button type="submit" className="min-h-12 shrink-0 gap-2 rounded-full">Solicitar suscripción</Button>
       </div>
     </form>
   );

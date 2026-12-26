@@ -1,4 +1,4 @@
-import { ArrowRight, BarChart3, Check, ExternalLink, FileStack, Landmark, MapPinned, Route, ShieldCheck } from "lucide-react";
+import { BarChart3, Check, ExternalLink, FileStack, Landmark, MapPinned, Route, ShieldCheck } from "lucide-react";
 import NextLink from "next/link";
 import { ErmVisual } from "@/components/brand/erm-visual";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -88,7 +88,7 @@ export default function Erm2026Page() {
               <p className="reveal reveal-delay-2 mt-7 max-w-xl text-base leading-8 text-white/68">Consulta datos locales y preguntas para preparar la nueva gestión. Esta guía ayuda a funcionarios y ciudadanos a revisar prioridades, servicios y compromisos de los primeros 100 días.</p>
               <div className="reveal reveal-delay-3 mt-8 flex flex-wrap gap-3">
                 <Button href={contactHref} analyticsEvent="cta_click" analyticsTarget="erm:hero-contact" variant="secondary" className="rounded-full border-white bg-white text-ink">Consultar con NOAM</Button>
-                <Button href="/dataperu/municipios" variant="ghost" className="gap-2 !text-white/70 hover:!text-white">Ver datos de mi municipio <ArrowRight className="h-4 w-4" aria-hidden /></Button>
+                <Button href="/dataperu/municipios" variant="ghost" className="gap-2 !text-white/70 hover:!text-white">Ver datos de mi municipio</Button>
               </div>
             </div>
             <ErmVisual className="reveal reveal-delay-2" />
@@ -133,7 +133,7 @@ export default function Erm2026Page() {
                   <ul className="mt-6 space-y-2 text-xs leading-5 text-ink/62">
                     {module.deliverables.map((item) => <li key={item} className="flex items-start gap-2"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rust" aria-hidden />{item}</li>)}
                   </ul>
-                  <NextLink href={module.href} className="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-medium text-ink transition-colors hover:text-rust">Ver enfoque <ArrowRight className="h-4 w-4" aria-hidden /></NextLink>
+                  <NextLink href={module.href} className="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-medium text-ink transition-colors hover:text-rust">Ver enfoque</NextLink>
                 </article>
               );
             })}
@@ -147,10 +147,9 @@ export default function Erm2026Page() {
             <div><Eyebrow>Disponible ahora</Eyebrow><Heading size="xl">Información que puedes consultar</Heading><p className="mt-5 text-sm leading-7 text-ink/65">La capa abierta permite conocer el enfoque, probar herramientas y formular mejor una necesidad institucional.</p></div>
             <div className="divide-y divide-ink/15 border-y border-ink/15">
               {openResources.map((resource, index) => (
-                <NextLink key={resource.href} href={resource.href} className="group grid grid-cols-[38px_1fr_auto] items-center gap-4 py-6">
+                <NextLink key={resource.href} href={resource.href} className="group grid grid-cols-[38px_1fr] items-center gap-4 py-6">
                   <span className="font-mono text-[10px] text-rust">{String(index + 1).padStart(2, "0")}</span>
                   <span><span className="block text-[9px] font-semibold uppercase tracking-[0.14em] text-muted">{resource.type}</span><span className="mt-2 block text-base font-medium text-ink">{resource.title}</span><span className="mt-2 hidden max-w-2xl text-xs leading-5 text-ink/58 sm:block">{resource.description}</span></span>
-                  <ArrowRight className="h-4 w-4 text-muted transition-transform group-hover:translate-x-1 group-hover:text-rust" aria-hidden />
                 </NextLink>
               ))}
             </div>

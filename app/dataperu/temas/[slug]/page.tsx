@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowRight, Database, ExternalLink } from "lucide-react";
+import { ArrowLeft, Database, ExternalLink } from "lucide-react";
 import NextLink from "next/link";
 import { notFound } from "next/navigation";
 import { SectorExplorer } from "@/components/dataperu/sector-explorer";
@@ -160,7 +160,7 @@ export default async function SectorPage({ params }: SectorPageProps) {
         <Container>
           <div className="grid gap-8 rounded-lg bg-accent px-7 py-10 text-accent-ink md:grid-cols-[1fr_auto] md:items-end md:px-12 md:py-14">
             <div><Eyebrow className="text-[#d9a48f]">Aplicación institucional</Eyebrow><Heading size="xl" className="max-w-[19ch] text-white">¿Necesitas profundizar en este tema?</Heading><p className="mt-4 max-w-xl text-sm leading-7 text-white/58">NOAM puede ampliar esta lectura con datos locales, trabajo de campo, análisis territorial y un sistema de seguimiento.</p></div>
-            <div className="flex flex-wrap items-center gap-5"><Button href={`${topic.serviceHref}?from=${topic.slug}`} variant="secondary" className="rounded-full border-white bg-white text-ink">{topic.serviceLabel}</Button><NextLink href="/contact" className="inline-flex items-center gap-2 text-sm font-medium text-white/65 hover:text-white">Conversar <ArrowRight className="h-3.5 w-3.5" /></NextLink></div>
+            <div className="flex flex-wrap items-center gap-5"><Button href={`${topic.serviceHref}?from=${topic.slug}`} variant="secondary" className="rounded-full border-white bg-white text-ink">{topic.serviceLabel}</Button><NextLink href="/contact" className="inline-flex items-center gap-2 text-sm font-medium text-white/65 hover:text-white">Conversar</NextLink></div>
           </div>
         </Container>
       </Section>

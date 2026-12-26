@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, FileText, Search } from "lucide-react";
+import { FileText, Search } from "lucide-react";
 import NextLink from "next/link";
 import { useMemo, useState } from "react";
 import type { RadarMunicipality } from "@/lib/dataperu-radar";
@@ -103,7 +103,7 @@ export function RadarExplorer({ items }: { items: RadarMunicipality[] }) {
                   <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-border" role="img" aria-label={`Ejecución de inversión de ${titleCase(item.district)}: ${formatPercent(item.investmentExecutionPercent)}`}><div className="h-full rounded-full bg-rust" style={{ width: `${Math.min(item.investmentExecutionPercent ?? 0, 100)}%` }} /></div>
                 </div>
                 <div className="flex flex-wrap gap-x-4 gap-y-2 lg:block">
-                  <NextLink href={`/dataperu/municipios/${item.ubigeo}`} className="inline-flex items-center gap-1.5 text-xs font-medium text-ink transition-colors hover:text-rust">Perfil <ArrowRight className="h-3 w-3" aria-hidden /></NextLink>
+                  <NextLink href={`/dataperu/municipios/${item.ubigeo}`} className="inline-flex items-center gap-1.5 text-xs font-medium text-ink transition-colors hover:text-rust">Perfil</NextLink>
                   <NextLink href={`/electoral/erm-2026/territorios/${item.ubigeo}`} className="inline-flex items-center gap-1.5 text-xs text-muted transition-colors hover:text-rust lg:mt-2"><FileText className="h-3 w-3" aria-hidden /> Brief ERM</NextLink>
                 </div>
               </article>

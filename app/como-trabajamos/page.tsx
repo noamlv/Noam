@@ -1,4 +1,4 @@
-import { ArrowRight, Check, FileSearch, Landmark, LockKeyhole, Route, Scale, Waypoints } from "lucide-react";
+import { Check, FileSearch, Landmark, LockKeyhole, Route, Scale, Waypoints } from "lucide-react";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Accordion, Button, Container, Eyebrow, Heading, Section } from "@/components/ui";
 import { deliverySteps } from "@/lib/brand-content";
@@ -101,7 +101,7 @@ export default function HowWeWorkPage() {
         <Container>
           <div className="relative overflow-hidden rounded-[1.5rem] bg-rust px-7 py-12 text-white md:px-12 md:py-16">
             <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full border-[56px] border-white/10" />
-            <div className="relative grid gap-8 md:grid-cols-[1fr_auto] md:items-end"><div><Eyebrow className="text-white/55">Primer paso</Eyebrow><h2 className="mt-4 max-w-3xl text-3xl font-medium leading-tight tracking-[-0.045em] md:text-5xl">Cuéntanos el problema y el plazo que tienes</h2></div><Button href="/contact" analyticsEvent="cta_click" analyticsTarget="how-we-work:final-contact" variant="secondary" className="rounded-full border-white bg-white px-6 text-ink">Iniciar conversación <ArrowRight className="ml-2 h-4 w-4" /></Button></div>
+            <div className="relative grid gap-8 md:grid-cols-[1fr_auto] md:items-end"><div><Eyebrow className="text-white/55">Primer paso</Eyebrow><h2 className="mt-4 max-w-3xl text-3xl font-medium leading-tight tracking-[-0.045em] md:text-5xl">Cuéntanos el problema y el plazo que tienes</h2></div><Button href="/contact" analyticsEvent="cta_click" analyticsTarget="how-we-work:final-contact" variant="secondary" className="rounded-full border-white bg-white px-6 text-ink">Iniciar conversación</Button></div>
           </div>
         </Container>
       </Section>

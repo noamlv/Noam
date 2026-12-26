@@ -1,4 +1,4 @@
-import { ArrowRight, CircleAlert, Database, MapPinned, Search } from "lucide-react";
+import { CircleAlert, Database, MapPinned, Search } from "lucide-react";
 import { TerritorialAgendaExplorer } from "@/components/dataperu/territorial-agenda-explorer";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button, Container, Eyebrow, Heading, Section } from "@/components/ui";
@@ -43,7 +43,7 @@ export default function TerritorialAgendasPage() {
               <p className="text-base leading-8 text-white/66">Busca un tema, una población o una actividad y descubre cómo cambia entre departamentos. Cada señal conecta contexto, decisión y una respuesta analítica posible.</p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Button href="#explorador" variant="secondary" className="rounded-full border-white bg-white text-ink">Explorar agendas</Button>
-                <Button href="/dataperu/departamentos" variant="ghost" className="gap-2 !text-white/68 hover:!text-white">Ver atlas <ArrowRight className="h-4 w-4" aria-hidden /></Button>
+                <Button href="/dataperu/departamentos" variant="ghost" className="gap-2 !text-white/68 hover:!text-white">Ver atlas</Button>
               </div>
             </div>
           </div>

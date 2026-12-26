@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpenCheck, FileDown, GraduationCap } from "lucide-react";
+import { BookOpenCheck, FileDown, GraduationCap } from "lucide-react";
 import NextLink from "next/link";
 import { OnDemandEducationExplorer } from "@/components/dataperu/on-demand-explorers";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -106,8 +106,8 @@ export default function EducationPage() {
               <Eyebrow className="mt-6 text-[#d9a48f]">De matrícula a decisión</Eyebrow>
               <Heading size="xl" className="max-w-[18ch] text-white">¿Necesitas estudiar la educación en tu localidad?</Heading>
               <div className="mt-6 flex flex-wrap gap-5 text-xs text-white/62">
-                <NextLink href="/analisis-datos-educacion-territorial" className="inline-flex items-center gap-2 hover:text-white">Ver capacidad NOAM <ArrowRight className="h-3.5 w-3.5" /></NextLink>
-                <NextLink href="/toolkits/tdr-analisis-educacion-territorial" className="inline-flex items-center gap-2 hover:text-white">Plantear una solución <ArrowRight className="h-3.5 w-3.5" /></NextLink>
+                <NextLink href="/analisis-datos-educacion-territorial" className="inline-flex items-center gap-2 hover:text-white">Ver capacidad NOAM</NextLink>
+                <NextLink href="/toolkits/tdr-analisis-educacion-territorial" className="inline-flex items-center gap-2 hover:text-white">Plantear una solución</NextLink>
               </div>
             </div>
             <Button href="/contact?interest=educacion-territorial&from=/dataperu/educacion" variant="secondary" className="rounded-full border-white bg-white text-ink">Conversar sobre una necesidad</Button>

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import NextLink from "next/link";
 import { useMemo, useState } from "react";
 
@@ -194,7 +194,7 @@ export function EducationExplorer({ items, initialQuery = "" }: { items: Educati
                   <div className="flex flex-wrap gap-x-4 gap-y-2 md:flex-col md:items-end">
                     {item.hasMunicipalProfile ? (
                       <NextLink prefetch={false} href={`/dataperu/municipios/${item.ubigeo}`} className="inline-flex items-center gap-2 text-sm font-medium text-rust hover:text-ink">
-                        Perfil municipal <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                        Perfil municipal
                       </NextLink>
                     ) : <span className="text-xs text-muted">Perfil municipal pendiente</span>}
                   </div>

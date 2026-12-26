@@ -20,6 +20,7 @@
     "data:planometro": "python3 scripts/build-planometro-snapshot.py",
     "data:dataperu": "npm run data:renamu && npm run data:sectors && npm run data:context && npm run data:projects && npm run data:boundaries && npm run data:water-sanitation && npm run data:education && npm run data:waste",
     "cv:build": "node scripts/build-public-cv.mjs",
+    "copy:analyses": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/prepare-analysis-copy.mts",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "test:smoke": "node scripts/smoke-test.mjs",

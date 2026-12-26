@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import NextLink from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button, Container, Eyebrow, Heading, Section } from "@/components/ui";
@@ -26,7 +25,7 @@ export default function CitizenBarometerPage() {
           <p className="text-sm text-muted">Enero de 2026 · Encuesta de IMASEN</p>
           <h2 className="mt-4 text-3xl font-medium tracking-tight">Opinión ciudadana y contexto electoral</h2>
           <p className="mt-5 text-base leading-7 text-muted">Análisis de una encuesta online por cuotas con 1.300 entrevistas. Puedes consultar los resultados, las diferencias entre grupos y la ficha metodológica.</p>
-          <Button href="/electoral/barometro-enero-2026" className="mt-7 gap-2">Leer el análisis <ArrowRight className="h-4 w-4" aria-hidden /></Button>
+          <Button href="/electoral/barometro-enero-2026" className="mt-7 gap-2">Leer el análisis</Button>
         </div>
         <div className="border-l border-border pl-6 text-sm leading-7 text-muted">
           <h3 className="font-medium text-ink">Antes de interpretar los resultados</h3>

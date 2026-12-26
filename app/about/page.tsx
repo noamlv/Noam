@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { ArrowRight, Code2, ExternalLink, Mail, MessageCircle } from "lucide-react";
+import { Code2, ExternalLink, Mail, MessageCircle } from "lucide-react";
 import Image from "next/image";
 import NextLink from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -100,7 +100,7 @@ export default function AboutPage() {
               </div>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button href="/cv" variant="secondary" className="rounded-full">Ver trayectoria</Button>
-                <Button href={noamProfile.cvPdf} target="_blank" rel="noreferrer" variant="ghost" className="gap-2">Descargar CV público <ArrowRight className="h-4 w-4" /></Button>
+                <Button href={noamProfile.cvPdf} target="_blank" rel="noreferrer" variant="ghost" className="gap-2">Descargar CV público</Button>
               </div>
               <div className="mt-8 flex flex-wrap gap-3">
                 {noamProfile.socials.map((social) => {
@@ -137,7 +137,7 @@ export default function AboutPage() {
       </Section>
 
       <Section className="pb-0">
-        <Container><NextLink href="/contact" className="group flex flex-col gap-8 rounded-[1.5rem] bg-rust p-8 text-white transition-colors hover:bg-rust/92 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rust focus-visible:ring-offset-4 md:flex-row md:items-end md:justify-between md:p-12"><Heading size="lg" className="max-w-3xl text-white">¿En qué podemos ayudarte?</Heading><span className="inline-flex items-center gap-2 text-sm font-medium">Conversemos <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span></NextLink></Container>
+        <Container><NextLink href="/contact" className="group flex flex-col gap-8 rounded-[1.5rem] bg-rust p-8 text-white transition-colors hover:bg-rust/92 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rust focus-visible:ring-offset-4 md:flex-row md:items-end md:justify-between md:p-12"><Heading size="lg" className="max-w-3xl text-white">¿En qué podemos ayudarte?</Heading><span className="inline-flex items-center gap-2 text-sm font-medium">Conversemos</span></NextLink></Container>
       </Section>
     </>
   );

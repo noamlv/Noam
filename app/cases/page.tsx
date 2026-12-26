@@ -1,4 +1,4 @@
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import NextLink from "next/link";
 import { CaseProofCard } from "@/components/brand/case-proof-card";
 import { CooperationProjects } from "@/components/brand/cooperation-projects";
@@ -87,7 +87,7 @@ export default async function CasesPage() {
         <Container>
           <NextLink href="/muestras" className="group grid gap-10 rounded-md border border-border bg-panel p-6 transition-all hover:border-border-strong hover:shadow-subtle md:grid-cols-[0.42fr_1fr] md:p-10">
             <div><Eyebrow>Muestras demostrativas</Eyebrow><Heading size="xl">Ejemplos de informes y herramientas</Heading></div>
-            <div className="flex flex-col justify-between gap-10"><p className="max-w-2xl text-sm leading-7 text-ink/65">Consulta nueve ejemplos de informes y herramientas, con preguntas, tareas y plazos de referencia. Son demostraciones, no encargos de clientes.</p><span className="inline-flex items-center gap-2 text-sm font-medium text-rust">Ver muestras <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden /></span></div>
+            <div className="flex flex-col justify-between gap-10"><p className="max-w-2xl text-sm leading-7 text-ink/65">Consulta nueve ejemplos de informes y herramientas, con preguntas, tareas y plazos de referencia. Son demostraciones, no encargos de clientes.</p><span className="inline-flex items-center gap-2 text-sm font-medium text-rust">Ver muestras</span></div>
           </NextLink>
         </Container>
       </Section>
@@ -116,7 +116,7 @@ export default async function CasesPage() {
         <Container>
           <NextLink href="/contact?origin=/cases" className="group flex flex-col gap-8 rounded-[1.5rem] bg-rust p-8 text-white md:flex-row md:items-end md:justify-between md:p-12">
             <div><Eyebrow className="text-white/55">Siguiente caso</Eyebrow><Heading size="lg" className="mt-4 max-w-3xl text-white">¿Necesitas un estudio o una herramienta para tu equipo?</Heading></div>
-            <span className="inline-flex items-center gap-2 text-sm font-medium">Conversemos <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden /></span>
+            <span className="inline-flex items-center gap-2 text-sm font-medium">Conversemos</span>
           </NextLink>
         </Container>
       </Section>

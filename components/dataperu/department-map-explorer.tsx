@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Download, MapPin } from "lucide-react";
+import { Download, MapPin } from "lucide-react";
 import NextLink from "next/link";
 import { useMemo, useState } from "react";
 import type { DepartmentMapDatum } from "@/lib/dataperu-map";
@@ -80,7 +80,7 @@ export function DepartmentMapExplorer({
             [formatDepartmentMapValue("investmentExecutionPercent", active.investmentExecutionPercent), "ejecución inversión"]
           ].map(([value, label]) => <div key={label} className="bg-panel p-4"><p className="text-xl font-medium tracking-[-0.035em] text-ink">{value}</p><p className="mt-1 text-[8px] leading-4 text-muted">{label}</p></div>)}</div>
           <p className="mt-6 text-xs leading-5 text-ink/58">{metric.description} La intensidad del color facilita lectura espacial; no constituye un ranking ni explica causas.</p>
-          <div className="mt-auto grid gap-3 pt-8"><NextLink href={`/dataperu/departamentos/${active.code}`} className="inline-flex items-center justify-between rounded-full border border-ink bg-ink px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-ink/90">Abrir perfil departamental <ArrowRight className="h-4 w-4" aria-hidden /></NextLink><NextLink href={`/dataperu/inversiones?departamento=${active.code}`} className="inline-flex items-center justify-between rounded-full border border-border bg-panel px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-border-strong">Explorar proyectos <ArrowRight className="h-4 w-4" aria-hidden /></NextLink></div>
+          <div className="mt-auto grid gap-3 pt-8"><NextLink href={`/dataperu/departamentos/${active.code}`} className="inline-flex items-center justify-between rounded-full border border-ink bg-ink px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-ink/90">Abrir perfil departamental</NextLink><NextLink href={`/dataperu/inversiones?departamento=${active.code}`} className="inline-flex items-center justify-between rounded-full border border-border bg-panel px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-border-strong">Explorar proyectos</NextLink></div>
         </aside>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border bg-panel px-5 py-4 md:px-8"><p className="text-[9px] leading-4 text-muted">{metric.source} · límites referenciales INEI · recurso publicado en 2025</p><NextLink href="/downloads/peru-departments-reference-2025.geojson" className="inline-flex items-center gap-2 text-xs font-medium text-rust" data-analytics-event="resource_download" data-analytics-target="departamentos-geojson"><Download className="h-3.5 w-3.5" aria-hidden /> Descargar GeoJSON</NextLink></div>

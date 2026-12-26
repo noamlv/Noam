@@ -63,7 +63,7 @@ const publicPages = [
   ["/analisis/apoyo-deportista", "Apoyo económico al deporte"],
   ["/analisis/conteo-presidencial-2026", "Conteo presidencial: corte parcial del 15 de abril de 2026"],
   ...["residuos-municipales", "planes-territoriales", "registro-discapacidad", "apoyo-deportista", "conteo-presidencial-2026"].map((slug) => [`/analisis/${slug}/dashboard`, "Detalle del agregado"]),
-  ["/", "Análisis de datos para decisiones públicas y territoriales"],
+  ["/", "Soluciones para decidir mejor"],
   ["/solutions", "Servicios para estudiar problemas y mejorar la gestión"],
   ["/solutions/diagnostico-agenda-territorial", "Conoce los problemas de tu territorio"],
   ["/solutions/observatorio-gestion-inversiones", "Reúne indicadores y proyectos"],
@@ -155,7 +155,7 @@ const publicPages = [
   ["/privacy", "Cómo tratamos tus datos personales"],
   ["/terms", "Condiciones de uso del sitio"],
   ["/transparency", "Fuentes, métodos y límites de NOAM"],
-  ["/en", "Evidence for decisions that shape territories"],
+  ["/en", "Solutions for better decisions"],
   ["/buscar", "Busca datos, análisis y servicios"],
   ["/admin/login", "Acceso interno"]
 ];
@@ -257,6 +257,8 @@ assert.ok(publicSectorDirectory.body.includes("Salud territorial"), "Sector púb
 assert.ok(publicSectorDirectory.body.includes("Inversión pública y proyectos"), "Sector público debe incluir inversión pública y proyectos");
 
 const englishPage = await expectHtml("/en", "English overview");
+assert.ok(englishPage.body.includes('href="#topics"') && englishPage.body.includes('id="topics"'));
+assert.ok(englishPage.body.includes("Peru in data") && englishPage.body.includes("/analisis/apoyo-deportista#datos"));
 assert.ok(englishPage.body.includes('lang="en"'), "La portada internacional debe declarar su idioma");
 assert.ok(englishPage.body.includes('hrefLang="en"'), "La portada internacional debe publicar su alternante EN");
 assert.ok(englishPage.body.includes("https://noam.pe/en"), "La portada internacional debe usar canonical absoluto");
@@ -300,7 +302,10 @@ assert.ok(!mirafloresSearch.body.includes("Aguas Verdes, Zarumilla: perfil munic
 const companiesPage = await expectHtml("/sectors/companies", "Consultoría para empresas");
 assert.ok(companiesPage.body.includes('"@type":"Service"'), "Empresas debe declarar su oferta como Service");
 
-const visualHome = await expectHtml("/", "Análisis de datos para decisiones públicas y territoriales");
+const visualHome = await expectHtml("/", "Soluciones para decidir mejor");
+assert.match(visualHome.body, /Datos, información y conocimiento para resolver problemas/);
+assert.match(visualHome.body, /href="\/dataperu\/analisis"[^>]*>Explora nuestros temas<\/a>/);
+assert.doesNotMatch(visualHome.body, /Gobierno · Datos · IA|header:contact|home:hero-contact|Conversar sobre un problema|Ver análisis por tema/);
 assert.match(visualHome.body, /aria-haspopup="dialog"[^>]*aria-label="Buscar en NOAM"/, "La cabecera debe ofrecer la búsqueda flotante");
 assert.ok(!visualHome.body.includes("territory:municipality:"), "El índice no se debe serializar con la portada");
 const publicIndex = await get("/buscar/indice.json");

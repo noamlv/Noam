@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import NextLink from "next/link";
 import { notFound } from "next/navigation";
 import { BriefSignalGrid } from "@/components/brief/brief-signal-grid";
@@ -81,7 +81,7 @@ export default async function BriefDetailPage({ params }: BriefPageProps) {
 
       <Section>
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[0.35fr_1fr] lg:gap-20"><div><Eyebrow>Seguir explorando</Eyebrow><Heading size="xl">Qué información hace falta para profundizar</Heading></div><div className="grid gap-4 md:grid-cols-3">{edition.related.map((item) => <NextLink key={item.href} href={item.href} className="group flex min-h-[250px] flex-col rounded-md border border-border bg-panel p-6 transition-all hover:-translate-y-0.5 hover:border-border-strong"><h2 className="text-lg font-medium leading-6 tracking-[-0.025em] text-ink">{item.label}</h2><p className="mt-4 text-sm leading-6 text-ink/60">{item.description}</p><span className="mt-auto inline-flex items-center gap-2 pt-8 text-xs font-medium text-rust">Abrir <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden /></span></NextLink>)}</div></div>
+          <div className="grid gap-12 lg:grid-cols-[0.35fr_1fr] lg:gap-20"><div><Eyebrow>Seguir explorando</Eyebrow><Heading size="xl">Qué información hace falta para profundizar</Heading></div><div className="grid gap-4 md:grid-cols-3">{edition.related.map((item) => <NextLink key={item.href} href={item.href} className="group flex min-h-[250px] flex-col rounded-md border border-border bg-panel p-6 transition-all hover:-translate-y-0.5 hover:border-border-strong"><h2 className="text-lg font-medium leading-6 tracking-[-0.025em] text-ink">{item.label}</h2><p className="mt-4 text-sm leading-6 text-ink/60">{item.description}</p><span className="mt-auto inline-flex items-center gap-2 pt-8 text-xs font-medium text-rust">Abrir</span></NextLink>)}</div></div>
         </Container>
       </Section>
 

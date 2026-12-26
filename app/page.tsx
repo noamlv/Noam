@@ -1,42 +1,37 @@
-import { ArrowRight, Building2, Landmark, MoveUpRight, Users } from "lucide-react";
+import styles from "./home.module.css";
 import NextLink from "next/link";
 import { RotatingHomeHero } from "@/components/brand/rotating-home-hero";
 import { ResourceThumb } from "@/components/content/resource-thumb";
 import { TerritoryEntry } from "@/components/dataperu/territory-entry";
 import { JsonLd } from "@/components/seo/json-ld";
-import { Button, Container, Eyebrow, Heading, Section } from "@/components/ui";
+import { Button, Container, Heading, Section } from "@/components/ui";
 import { serviceLines } from "@/lib/brand-content";
 import { getFeaturedContent } from "@/lib/content";
 import { getInstitutionalCases } from "@/lib/institutional-cases";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Análisis de datos para decisiones públicas y territoriales",
+  title: "Soluciones para decidir mejor",
   description:
-    "Explora datos municipales, inversión pública y análisis del Perú. Conoce también los estudios y sistemas de datos de NOAM para gobiernos y empresas.",
-  path: "/"
+    "Datos, información y conocimiento para resolver problemas. Explora estudios, indicadores municipales y análisis de inversión pública en el Perú.",
+  path: "/",
+  languages: { es: "/", en: "/en" }
 });
 
 const entryPoints = [
   {
-    icon: Landmark,
-    label: "Gobiernos",
     title: "Servicios para gobiernos",
-    description: "Para municipalidades, gobiernos regionales, sectores, programas y entidades nacionales.",
+    description: "Diagnósticos y evaluaciones para entidades nacionales, regionales y municipales.",
     href: "/sectors/public-sector"
   },
   {
-    icon: Building2,
-    label: "Empresas",
     title: "Servicios para empresas",
     description: "Estudios para conocer mercados, instituciones y las zonas donde opera una empresa.",
     href: "/sectors/companies"
   },
   {
-    icon: Users,
-    label: "Información abierta",
     title: "Explorar datos y análisis del Perú",
-    description: "Perfiles, mapas, indicadores y recursos para ciudadanía, prensa, academia y equipos técnicos.",
+    description: "Perfiles municipales, mapas e indicadores de acceso público.",
     href: "/dataperu"
   }
 ];
@@ -49,9 +44,9 @@ const exploreLinks = [
 ];
 
 const publications = [
-  { title: "DataPerú", label: "Datos del país", description: "Consulta información de municipios, departamentos, presupuesto y servicios públicos.", href: "/dataperu", action: "Explorar DataPerú" },
-  { title: "Barómetro ciudadano", label: "Encuestas y opinión", description: "Conoce qué dicen las encuestas y cómo interpretar sus resultados. Consulta el análisis de enero de 2026.", href: "/barometro-ciudadano", action: "Ver encuestas analizadas" },
-  { title: "Análisis por tema", label: "Gráficos interactivos", description: "Revisa nuestros análisis de residuos, planeamiento territorial, discapacidad y deporte.", href: "/dataperu/analisis", action: "Elegir un análisis" }
+  { title: "DataPerú", description: "Consulta información de municipios, departamentos, presupuesto y servicios públicos.", href: "/dataperu" },
+  { title: "Barómetro ciudadano", description: "Conoce qué dicen las encuestas y cómo interpretar sus resultados. Consulta el análisis de enero de 2026.", href: "/barometro-ciudadano" },
+  { title: "Análisis por tema", description: "Revisa nuestros análisis de residuos, planeamiento territorial, discapacidad y deporte.", href: "/dataperu/analisis" }
 ];
 
 export default async function HomePage() {
@@ -70,20 +65,17 @@ export default async function HomePage() {
 
       <section className="overflow-hidden pb-16 pt-14 md:pb-24 md:pt-20">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[1fr_0.4fr] lg:items-end">
-            <div>
-              <Heading as="h1" size="display" className="reveal max-w-[15ch]">
-                Análisis de datos para decisiones públicas y territoriales
-              </Heading>
-            </div>
+          <div className="grid gap-7 lg:grid-cols-[1fr_0.46fr] lg:items-end lg:gap-12">
+            <Heading as="h1" size="display" className="reveal max-w-[15ch]">
+              Soluciones para decidir mejor
+            </Heading>
             <div className="reveal reveal-delay-2 lg:pb-2">
-              <p className="max-w-xl text-base leading-[1.72] text-ink/72">
-                Estudios, encuestas y herramientas de datos para comprender problemas, evaluar resultados y mejorar la gestión.
+              <p className="max-w-[32ch] text-balance text-lg leading-relaxed text-ink/80">
+                Datos, información y conocimiento para resolver problemas
               </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Button href="/contact" analyticsEvent="cta_click" analyticsTarget="home:hero-contact" className="rounded-full px-6">Conversar sobre un problema</Button>
-                <Button href="/dataperu/analisis" variant="ghost" className="gap-2">Ver análisis por tema <ArrowRight className="h-4 w-4" /></Button>
-              </div>
+              <Button href="/dataperu/analisis" analyticsEvent="cta_click" analyticsTarget="home:topics" className="mt-6 rounded-full px-6">
+                Explora nuestros temas
+              </Button>
             </div>
           </div>
 
@@ -94,7 +86,7 @@ export default async function HomePage() {
           <div className="grid divide-y divide-border border-b border-border sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
             {exploreLinks.map((link) => (
               <NextLink key={link.href} href={link.href} className="group py-6 sm:px-6 sm:first:pl-0 lg:py-8">
-                <h2 className="flex items-start gap-2 text-lg font-medium leading-6 tracking-tight text-ink group-hover:text-rust">{link.title}<ArrowRight className="mt-1 h-4 w-4 shrink-0" aria-hidden /></h2>
+                <h2 className={`${styles.link} text-lg font-medium leading-6 tracking-tight`}>{link.title}</h2>
                 <p className="mt-3 text-sm leading-6 text-muted">{link.description}</p>
               </NextLink>
             ))}
@@ -106,10 +98,9 @@ export default async function HomePage() {
         <Container>
           <div className="grid gap-6 lg:grid-cols-[0.9fr_1fr] lg:gap-8">
             <div className="relative overflow-hidden rounded-[1.25rem] bg-[#15211d] p-7 text-white md:p-10">
-              <div className="relative flex h-full min-h-[420px] flex-col">
-                <Eyebrow className="text-[#d9a48f]">Agenda de gestión 2026</Eyebrow>
-                <h2 className="mt-10 max-w-[13ch] text-4xl font-medium leading-[1.02] tracking-[-0.05em] md:text-5xl">¿Qué necesita tu región o municipio?</h2>
-                <p className="mt-6 max-w-xl text-sm leading-7 text-white/62">Información para conocer los problemas locales, preparar la nueva gestión y seguir los compromisos de las autoridades.</p>
+              <div className="relative flex h-full flex-col">
+                <h2 className="max-w-[14ch] text-4xl font-medium leading-[1.02] tracking-[-0.05em] md:text-5xl">Agenda de gestión 2026</h2>
+                <p className="mt-6 max-w-xl text-sm leading-7 text-white/62">Prioridades locales para la nueva gestión regional y municipal.</p>
                 <div className="mt-auto flex flex-wrap gap-3 pt-10">
                   <Button href="/electoral/erm-2026" analyticsEvent="cta_click" analyticsTarget="home:erm-2026" variant="secondary" className="rounded-full border-white bg-white text-ink">Consultar la agenda</Button>
                 </div>
@@ -124,15 +115,15 @@ export default async function HomePage() {
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <Heading size="xl">Nuestra experiencia</Heading>
-            <Button href="/cases" variant="ghost" className="gap-2">Ver experiencias <ArrowRight className="h-4 w-4" aria-hidden /></Button>
+            <Button href="/cases" variant="ghost" className="gap-2">Ver experiencias</Button>
           </div>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {institutionalCases.map((item) => (
               <NextLink key={item.slug} href={item.url} className="group flex flex-col overflow-hidden rounded-lg border border-border bg-white transition-colors hover:border-rust">
                 <ResourceThumb item={item} className="h-32" />
                 <div className="flex flex-1 items-center justify-between gap-3 border-t border-border px-5 py-4">
-                  <h3 className="text-lg font-medium leading-tight tracking-tight">{item.title}</h3>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-rust" aria-hidden />
+                  <h3 className={`${styles.link} text-lg font-medium leading-tight tracking-tight`}>{item.title}</h3>
+
                 </div>
               </NextLink>
             ))}
@@ -143,24 +134,22 @@ export default async function HomePage() {
       <Section className="border-y border-border bg-[#ded9cc]">
         <Container>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div><Eyebrow>Datos y publicaciones</Eyebrow><Heading size="xl" className="max-w-2xl">Consulta nuestros datos y análisis</Heading></div>
-            <Button href="/evidence" variant="ghost" className="justify-start gap-2 !text-ink">Ver más publicaciones <ArrowRight className="h-4 w-4" /></Button>
+            <Heading size="xl">Datos y publicaciones</Heading>
+            <Button href="/evidence" variant="ghost" className="justify-start gap-2 !text-ink">Ver más publicaciones</Button>
           </div>
           <div className="mt-12 grid gap-4 lg:grid-cols-3">
             {publications.map((publication) => (
               <article key={publication.href} className="flex flex-col rounded-[1.25rem] border border-border bg-white p-7 md:p-8">
-                <Eyebrow>{publication.label}</Eyebrow>
-                <h3 className="mt-8 text-3xl font-medium tracking-tight text-ink">{publication.title}</h3>
-                <p className="mt-4 text-sm leading-7 text-muted">{publication.description}</p>
-                <NextLink href={publication.href} className="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-medium text-ink hover:text-rust">{publication.action}<ArrowRight className="h-4 w-4" aria-hidden /></NextLink>
+                <h3 className="text-3xl font-medium tracking-tight text-ink"><NextLink className={styles.link} href={publication.href}>{publication.title}</NextLink></h3>
+                <p className="mt-3 text-sm leading-7 text-muted">{publication.description}</p>
               </article>
             ))}
           </div>
           <ul className="mt-9 divide-y divide-ink/20 border-y border-ink/20">
             {resources.map((item) => (
               <li key={item.url}>
-                <NextLink href={item.url} className="flex items-center justify-between gap-4 py-5 text-lg font-medium leading-snug tracking-tight hover:text-rust">
-                  {item.title}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+                <NextLink href={item.url} className={`${styles.link} block py-5 text-lg font-medium leading-snug tracking-tight`}>
+                  {item.title}
                 </NextLink>
               </li>
             ))}
@@ -172,25 +161,15 @@ export default async function HomePage() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.48fr_1fr] lg:gap-20">
             <div>
-              <Eyebrow>Si necesitas un estudio o sistema</Eyebrow>
-              <Heading size="xl">Servicios para tu organización</Heading>
-              <p className="mt-6 max-w-md text-sm leading-7 text-ink/68">Consulta los servicios para gobiernos y empresas, o sigue explorando la información abierta de DataPerú.</p>
+              <Heading size="xl">¿Qué buscas?</Heading>
             </div>
             <div className="divide-y divide-border border-y border-border">
-              {entryPoints.map((entry) => {
-                const Icon = entry.icon;
-                return (
-                  <NextLink key={entry.label} href={entry.href} className="group grid gap-4 py-6 transition-colors hover:text-rust sm:grid-cols-[40px_1fr_auto] sm:items-center md:py-8">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-panel text-ink"><Icon className="h-4 w-4" aria-hidden /></span>
-                    <span>
-                      <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">{entry.label}</span>
-                      <span className="mt-1 block text-xl font-medium tracking-[-0.025em] text-ink md:text-2xl">{entry.title}</span>
-                      <span className="mt-2 block max-w-2xl text-sm leading-6 text-ink/65">{entry.description}</span>
-                    </span>
-                    <MoveUpRight className="hidden h-5 w-5 text-muted transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 sm:block" />
-                  </NextLink>
-                );
-              })}
+              {entryPoints.map((entry) => (
+                <NextLink key={entry.href} href={entry.href} className="group block py-5">
+                  <span className={`${styles.link} text-xl font-medium tracking-tight md:text-2xl`}>{entry.title}</span>
+                  <span className="mt-2 block max-w-2xl text-sm leading-6 text-muted">{entry.description}</span>
+                </NextLink>
+              ))}
             </div>
           </div>
         </Container>
@@ -203,10 +182,7 @@ export default async function HomePage() {
             {serviceLines.map((service) => (
               <li key={service.slug} className="border-t border-rust">
                 <NextLink href={`/services/${service.slug}`} className="group block py-5">
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-xl font-medium leading-tight tracking-tight group-hover:text-rust md:text-2xl">{service.title}</h3>
-                    <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-rust" aria-hidden />
-                  </div>
+                  <h3 className={`${styles.link} text-xl font-medium leading-tight tracking-tight md:text-2xl`}>{service.title}</h3>
                   <p className="mt-3 text-sm leading-6 text-muted">{service.promise}</p>
                 </NextLink>
               </li>
@@ -220,7 +196,7 @@ export default async function HomePage() {
           <div className="relative overflow-hidden rounded-[1.5rem] bg-rust px-6 py-12 text-white md:px-12 md:py-16">
             <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full border-[56px] border-white/10" />
             <div className="relative grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
-              <div><p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/90">Si necesitas apoyo de NOAM</p><h2 className="mt-4 max-w-3xl text-3xl font-medium leading-tight tracking-[-0.045em] md:text-5xl">Cuéntanos qué necesitas estudiar o mejorar</h2></div>
+              <div><h2 className="max-w-3xl text-3xl font-medium leading-tight tracking-[-0.045em] md:text-5xl">Cuéntanos qué necesitas estudiar o mejorar</h2></div>
               <div className="flex flex-wrap gap-3"><Button href="/solutions" variant="ghost" className="!text-white/90 hover:!text-white">Ver opciones de trabajo</Button><Button href="/diagnostico" variant="ghost" className="!text-white/90 hover:!text-white">Describir mi consulta</Button><Button href="/contact" analyticsEvent="cta_click" analyticsTarget="home:final-contact" variant="secondary" className="rounded-full border-white bg-white px-6 text-ink">Contactar a NOAM</Button></div>
             </div>
           </div>

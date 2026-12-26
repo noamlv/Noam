@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowRight, Check, Clock3, FileText, MoveUpRight } from "lucide-react";
+import { ArrowLeft, Check, Clock3, FileText } from "lucide-react";
 import Image from "next/image";
 import NextLink from "next/link";
 import { notFound } from "next/navigation";
@@ -58,7 +58,7 @@ export default async function SolutionPage({ params }: SolutionPageProps) {
               <Heading as="h1" size="display" className="mt-6 max-w-[13ch] text-white">{solution.title}</Heading>
               <p className="mt-6 max-w-2xl text-xl font-medium leading-8 tracking-[-0.025em] text-white/86">{solution.promise}</p>
               <p className="mt-5 max-w-2xl text-sm leading-7 text-white/58">{solution.description}</p>
-              <div className="mt-8 flex flex-wrap items-center gap-4"><Button href={`/contact?interest=${solution.slug}`} analyticsEvent="cta_click" analyticsTarget={`solution:${solution.slug}`} variant="secondary" className="rounded-full border-white bg-white text-ink">Conversar sobre un problema</Button><span className="inline-flex items-center gap-2 text-xs text-white/48"><Clock3 className="h-3.5 w-3.5" /> {solution.duration}</span></div>
+              <div className="mt-8 flex flex-wrap items-center gap-4"><Button href={`/contact?interest=${solution.slug}`} analyticsEvent="cta_click" analyticsTarget={`solution:${solution.slug}`} variant="secondary" className="rounded-full border-white bg-white text-ink">Contactar a NOAM</Button><span className="inline-flex items-center gap-2 text-xs text-white/48"><Clock3 className="h-3.5 w-3.5" /> {solution.duration}</span></div>
             </div>
             <SolutionSystem labels={solution.phases.map((phase) => phase.title)} accent={solution.accent} />
           </div>
@@ -110,7 +110,7 @@ export default async function SolutionPage({ params }: SolutionPageProps) {
                 <Eyebrow>Muestra demostrativa</Eyebrow>
                 <Heading size="xl">Mira un ejemplo del trabajo</Heading>
                 <p className="mt-5 text-sm leading-7 text-ink/65">Consulta un ejemplo con tareas, plazos y documentos. Es una demostración, no un trabajo realizado para un cliente ni una promesa de resultados.</p>
-                <Button href={`/muestras/${sample.slug}`} analyticsEvent="cta_click" analyticsTarget={`solution:${solution.slug}:sample`} variant="secondary" className="mt-7 gap-2">Abrir muestra completa <ArrowRight className="h-4 w-4" aria-hidden /></Button>
+                <Button href={`/muestras/${sample.slug}`} analyticsEvent="cta_click" analyticsTarget={`solution:${solution.slug}:sample`} variant="secondary" className="mt-7 gap-2">Abrir muestra completa</Button>
               </div>
               <DeliverablePreview sample={sample} compact />
             </div>
@@ -134,7 +134,7 @@ export default async function SolutionPage({ params }: SolutionPageProps) {
           <div className="grid gap-10 lg:grid-cols-[0.42fr_1fr] lg:gap-20">
             <div><Eyebrow className="text-[#d9a48f]">Evidencia relacionada</Eyebrow><Heading size="xl" className="text-white">Consulta análisis y guías relacionados</Heading></div>
             <div className="divide-y divide-white/12 border-y border-white/12">
-              {solution.evidence.map((item, index) => <NextLink key={item.href} href={item.href} className="group grid grid-cols-[38px_1fr_auto] items-center gap-4 py-6"><span className="font-mono text-[10px] text-[#d9a48f]">0{index + 1}</span><span className="text-base font-medium text-white/82">{item.label}</span><MoveUpRight className="h-4 w-4 text-white/55 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></NextLink>)}
+              {solution.evidence.map((item, index) => <NextLink key={item.href} href={item.href} className="group grid grid-cols-[38px_1fr] items-center gap-4 py-6"><span className="font-mono text-[10px] text-[#d9a48f]">0{index + 1}</span><span className="text-base font-medium text-white/82">{item.label}</span></NextLink>)}
             </div>
           </div>
         </Container>
@@ -152,7 +152,7 @@ export default async function SolutionPage({ params }: SolutionPageProps) {
             <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full border-[56px] border-white/10" />
             <div className="relative grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
               <div><Eyebrow className="text-white/55">Siguiente paso</Eyebrow><Heading size="xl" className="max-w-[18ch] text-white">Cuéntanos el problema y el plazo que tienes</Heading><p className="mt-4 max-w-xl text-sm leading-7 text-white/68">Te contactaremos para conocer mejor el problema y ver cómo podemos ayudarte.</p></div>
-              <div className="flex flex-wrap gap-4"><Button href={`/contact?interest=${solution.slug}`} variant="secondary" className="rounded-full border-white bg-white text-ink">Consultar con NOAM</Button><NextLink href={`/services/${solution.serviceSlug}`} className="inline-flex items-center gap-2 text-sm font-medium text-white/72 hover:text-white">Ver el servicio relacionado <ArrowRight className="h-4 w-4" /></NextLink></div>
+              <div className="flex flex-wrap gap-4"><Button href={`/contact?interest=${solution.slug}`} variant="secondary" className="rounded-full border-white bg-white text-ink">Consultar con NOAM</Button><NextLink href={`/services/${solution.serviceSlug}`} className="inline-flex items-center gap-2 text-sm font-medium text-white/72 hover:text-white">Ver el servicio relacionado</NextLink></div>
             </div>
           </div>
         </Container>

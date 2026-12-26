@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import NextLink from "next/link";
 import { useMemo, useState } from "react";
 import type { SectorMetric } from "@/lib/dataperu-sectors";
@@ -81,7 +81,7 @@ export function SectorExplorer({ items }: { items: SectorSearchItem[] }) {
                 ))}
               </dl>
               <NextLink href={`/dataperu/municipios/${item.ubigeo}`} className="inline-flex items-center gap-2 text-sm font-medium text-rust hover:text-ink">
-                Perfil completo <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                Perfil completo
               </NextLink>
             </article>
           ))}

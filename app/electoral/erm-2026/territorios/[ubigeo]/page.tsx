@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowRight, Database, FileCheck2, MapPinned } from "lucide-react";
+import { ArrowLeft, Database, FileCheck2, MapPinned } from "lucide-react";
 import NextLink from "next/link";
 import { notFound } from "next/navigation";
+import { NoamLogo } from "@/components/brand/NoamLogo";
 import { PrintButton } from "@/components/dataperu/print-button";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button, Container } from "@/components/ui";
@@ -197,7 +198,7 @@ export default async function ErmTerritoryBriefPage({ params }: ErmTerritoryBrie
               <section className="mt-10 border-t border-neutral-950 pt-6">
                 <div className="grid gap-7 md:grid-cols-[1fr_auto] md:items-start">
                   <div><div className="flex items-center gap-2"><Database className="h-3.5 w-3.5 text-[#a44631]" aria-hidden /><p className="text-[9px] font-semibold uppercase tracking-[0.14em]">Fuentes y límites</p></div><p className="mt-3 max-w-3xl text-[8px] leading-4 text-neutral-500">INEI: población proyectada al 30/06/2025. MEF: presupuesto y ejecución del año fiscal 2025. RENAMU 2025: capacidades declaradas por municipalidades. Ejecución = devengado / PIM; no mide calidad, avance físico ni impacto. La ausencia o presencia declarada de un instrumento no acredita su vigencia o uso.</p></div>
-                  <p className="font-mono text-[8px] leading-4 text-neutral-400">NOAM.PE<br />GOBIERNO · DATOS · IA</p>
+                  <NoamLogo />
                 </div>
               </section>
             </div>
@@ -205,7 +206,7 @@ export default async function ErmTerritoryBriefPage({ params }: ErmTerritoryBrie
 
           <div className="mt-6 flex flex-col items-start justify-between gap-5 rounded-md border border-neutral-300 bg-white p-6 print:hidden sm:flex-row sm:items-center">
             <div><p className="text-sm font-medium text-neutral-950">¿Necesitas validar la agenda con datos internos y trabajo territorial?</p><p className="mt-1 text-xs leading-5 text-neutral-500">Podemos convertir este punto de partida en diagnóstico, transferencia o sistema de seguimiento.</p></div>
-            <NextLink href={contactHref} className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-[#a44631]">Plantear el contexto <ArrowRight className="h-4 w-4" aria-hidden /></NextLink>
+            <NextLink href={contactHref} className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-[#a44631]">Plantear el contexto</NextLink>
           </div>
         </Container>
       </div>

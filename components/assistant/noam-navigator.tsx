@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, MessageCircle, RotateCcw, X } from "lucide-react";
+import { MessageCircle, RotateCcw, X } from "lucide-react";
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
@@ -160,7 +160,7 @@ export function NoamNavigator() {
             <label htmlFor="noam-navigator-question" className="block text-xs font-medium text-white/72">Escribe el tema o la información que necesitas.</label>
             <textarea id="noam-navigator-question" value={question} onChange={(event) => setQuestion(event.target.value)} minLength={5} maxLength={320} rows={2} placeholder="Ej.: Busco datos de residuos en Cajamarca" className="mt-3 w-full resize-y rounded-sm border border-white/14 bg-[#1b2d27] px-4 py-3 text-sm leading-6 text-white outline-none placeholder:text-white/35 focus:border-[#d9a48f]" />
             <div className="mt-3 flex justify-end">
-              <button type="submit" data-analytics-event="cta_click" data-analytics-target="navigator:question:submit" disabled={question.trim().length < 5} className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full bg-white px-4 text-xs font-medium text-ink transition-colors hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-45">Buscar contenido <ArrowRight className="h-3.5 w-3.5" aria-hidden /></button>
+              <button type="submit" data-analytics-event="cta_click" data-analytics-target="navigator:question:submit" disabled={question.trim().length < 5} className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full bg-white px-4 text-xs font-medium text-ink transition-colors hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-45">Buscar contenido</button>
             </div>
           </form>
 
@@ -172,7 +172,7 @@ export function NoamNavigator() {
                   <h3 className="mt-4 text-lg font-medium tracking-[-0.025em]">No encontré una coincidencia</h3>
                   <p className="mt-2 text-xs leading-6 text-ink/65">Prueba con un tema como agua, educación o presupuesto. También puedes consultar DataPerú o ver nuestros trabajos.</p>
                   <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium"><NextLink href="/dataperu" onClick={() => setOpen(false)} className="text-rust">Ver DataPerú</NextLink><NextLink href="/cases" onClick={() => setOpen(false)} className="text-ink/65">Ver trabajos</NextLink></div>
-                  <a href={buildAssistantEmailUrl(askedQuestion, null, pathname, submittedFollowUp)} data-analytics-event="cta_click" data-analytics-target="navigator:answer:email" className="mt-5 inline-flex text-xs font-medium text-rust hover:text-ink">Enviar mi pregunta por correo <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden /></a>
+                  <a href={buildAssistantEmailUrl(askedQuestion, null, pathname, submittedFollowUp)} data-analytics-event="cta_click" data-analytics-target="navigator:answer:email" className="mt-5 inline-flex text-xs font-medium text-rust hover:text-ink">Enviar mi pregunta por correo</a>
                 </>
               ) : (
                 <>
@@ -180,12 +180,12 @@ export function NoamNavigator() {
                   <h3 className="mt-2 text-lg font-medium tracking-[-0.025em]">Puedes empezar aquí</h3>
                   <p className="mt-2 text-xs leading-6 text-ink/68">{answer.response}</p>
                   <div className="mt-5 grid gap-2">
-                    <NextLink href={answer.primary.href} onClick={() => setOpen(false)} data-analytics-event="cta_click" data-analytics-target="navigator:answer:approach" className="flex min-h-10 items-center justify-between gap-3 rounded-sm border border-border px-3 text-xs font-medium text-ink hover:border-rust/45">{answer.primary.label}<ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden /></NextLink>
-                    <NextLink href={answer.proof.href} onClick={() => setOpen(false)} data-analytics-event="cta_click" data-analytics-target="navigator:answer:proof" className="flex min-h-10 items-center justify-between gap-3 rounded-sm border border-border px-3 text-xs text-ink/72 hover:border-rust/45"><span><span className="block text-[9px] uppercase tracking-[0.12em] text-rust">{answer.proof.kind}</span>{answer.proof.label}</span><ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden /></NextLink>
-                    {answerTerritory ? <NextLink href={`/dataperu/departamentos/${answerTerritory.code}`} onClick={() => setOpen(false)} data-analytics-event="cta_click" data-analytics-target={`navigator:answer:territory:${answerTerritory.code}`} className="flex min-h-10 items-center justify-between gap-3 rounded-sm border border-border px-3 text-xs text-ink/72 hover:border-rust/45">Ver datos de {answerTerritory.name}<ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden /></NextLink> : null}
+                    <NextLink href={answer.primary.href} onClick={() => setOpen(false)} data-analytics-event="cta_click" data-analytics-target="navigator:answer:approach" className="flex min-h-10 items-center justify-between gap-3 rounded-sm border border-border px-3 text-xs font-medium text-ink hover:border-rust/45">{answer.primary.label}</NextLink>
+                    <NextLink href={answer.proof.href} onClick={() => setOpen(false)} data-analytics-event="cta_click" data-analytics-target="navigator:answer:proof" className="flex min-h-10 items-center justify-between gap-3 rounded-sm border border-border px-3 text-xs text-ink/72 hover:border-rust/45"><span><span className="block text-[9px] uppercase tracking-[0.12em] text-rust">{answer.proof.kind}</span>{answer.proof.label}</span></NextLink>
+                    {answerTerritory ? <NextLink href={`/dataperu/departamentos/${answerTerritory.code}`} onClick={() => setOpen(false)} data-analytics-event="cta_click" data-analytics-target={`navigator:answer:territory:${answerTerritory.code}`} className="flex min-h-10 items-center justify-between gap-3 rounded-sm border border-border px-3 text-xs text-ink/72 hover:border-rust/45">Ver datos de {answerTerritory.name}</NextLink> : null}
                   </div>
-                  <NextLink href={answerContactHref} onClick={() => setOpen(false)} data-analytics-event="cta_click" data-analytics-target="navigator:answer:contact" className="mt-5 inline-flex text-xs font-medium text-rust hover:text-ink">Consultar con NOAM <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden /></NextLink>
-                  <a href={buildAssistantEmailUrl(askedQuestion, answer, pathname, submittedFollowUp)} data-analytics-event="cta_click" data-analytics-target="navigator:answer:email" className="mt-3 inline-flex text-xs font-medium text-ink/68 hover:text-rust">Enviar esta consulta por correo <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden /></a>
+                  <NextLink href={answerContactHref} onClick={() => setOpen(false)} data-analytics-event="cta_click" data-analytics-target="navigator:answer:contact" className="mt-5 inline-flex text-xs font-medium text-rust hover:text-ink">Consultar con NOAM</NextLink>
+                  <a href={buildAssistantEmailUrl(askedQuestion, answer, pathname, submittedFollowUp)} data-analytics-event="cta_click" data-analytics-target="navigator:answer:email" className="mt-3 inline-flex text-xs font-medium text-ink/68 hover:text-rust">Enviar esta consulta por correo</a>
                 </>
               )}
             </div>
@@ -195,7 +195,7 @@ export function NoamNavigator() {
             <form onSubmit={clarify} className="mt-4 border-t border-white/12 pt-4">
               <label htmlFor="noam-navigator-follow-up" className="block text-xs font-medium text-white/72">¿De qué lugar o tema quieres saber más?</label>
               <textarea id="noam-navigator-follow-up" value={followUp} onChange={(event) => setFollowUp(event.target.value)} minLength={5} maxLength={160} rows={2} placeholder="Ej.: En Cajamarca; tenemos registros de 2025" className="mt-3 w-full resize-y rounded-sm border border-white/14 bg-[#1b2d27] px-4 py-3 text-sm leading-6 text-white outline-none placeholder:text-white/35 focus:border-[#d9a48f]" />
-              <div className="mt-3 flex justify-end"><button type="submit" disabled={followUp.trim().length < 5} data-analytics-event="cta_click" data-analytics-target="navigator:follow-up:submit" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/20 px-4 text-xs font-medium text-white transition-colors hover:border-white/50 disabled:cursor-not-allowed disabled:opacity-45">Actualizar búsqueda <ArrowRight className="h-3.5 w-3.5" aria-hidden /></button></div>
+              <div className="mt-3 flex justify-end"><button type="submit" disabled={followUp.trim().length < 5} data-analytics-event="cta_click" data-analytics-target="navigator:follow-up:submit" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/20 px-4 text-xs font-medium text-white transition-colors hover:border-white/50 disabled:cursor-not-allowed disabled:opacity-45">Actualizar búsqueda</button></div>
             </form>
           ) : null}
           {answer && submittedFollowUp ? <div className="mt-4 flex items-start justify-between gap-4 border-t border-white/12 pt-4"><p className="text-xs leading-5 text-white/62">Contexto añadido: {submittedFollowUp}</p><button type="button" onClick={() => { setFollowUp(submittedFollowUp); setSubmittedFollowUp(""); }} className="shrink-0 text-[10px] text-white/62 underline underline-offset-4 hover:text-white">Editar</button></div> : null}
@@ -256,11 +256,10 @@ export function NoamNavigator() {
               <h3 className="mt-3 text-xl font-medium tracking-[-0.03em]">{result.title}</h3>
               <p className="mt-3 text-xs leading-5 text-ink/64">{result.description}</p>
               <NextLink href={result.href} onClick={() => setOpen(false)} data-analytics-event="cta_click" data-analytics-target={`navigator:recommendation:${need}`} className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-full bg-ink px-4 text-xs font-medium text-white">
-                Ver contenido <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                Ver contenido
               </NextLink>
               <NextLink href={needProof[need as Need].href} onClick={() => setOpen(false)} data-analytics-event="cta_click" data-analytics-target={`navigator:proof:${need}`} className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4 text-xs text-ink/72 hover:text-rust">
                 <span><span className="block text-[9px] uppercase tracking-[0.12em] text-rust">{needProof[need as Need].kind}</span>{needProof[need as Need].label}</span>
-                <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
               </NextLink>
               <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 border-t border-border pt-4 text-xs">
                 <NextLink href={contactHref} onClick={() => setOpen(false)} data-analytics-event="cta_click" data-analytics-target={`navigator:contact:${need}`} className="font-medium text-ink hover:text-rust">Conversar con NOAM</NextLink>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
 import NextLink from "next/link";
 import { notFound } from "next/navigation";
 import { PracticeVisual } from "@/components/brand/practice-visual";
@@ -50,7 +49,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
               <Heading as="h1" size="display" className="reveal reveal-delay-1 max-w-[13ch] text-white">{pillar.title}</Heading>
               <p className="reveal reveal-delay-2 mt-7 max-w-2xl text-base leading-8 text-white/68">{pillar.description}</p>
               <p className="reveal reveal-delay-3 mt-7 max-w-2xl border-l border-[#d9a48f] pl-4 text-sm font-medium leading-6 text-white/78">{pillar.thesis}</p>
-              <Button href={pillar.primaryHref} variant="ghost" className="reveal reveal-delay-3 mt-8 gap-2 !text-white/70 hover:!text-white">{pillar.primaryLabel} <ArrowRight className="h-4 w-4" /></Button>
+              <Button href={pillar.primaryHref} variant="ghost" className="reveal reveal-delay-3 mt-8 gap-2 !text-white/70 hover:!text-white">{pillar.primaryLabel}</Button>
             </div>
             <PracticeVisual labels={pillar.questions} accent={pillar.accent} className="reveal reveal-delay-2" />
           </div>
@@ -79,11 +78,11 @@ export default async function TopicPage({ params }: TopicPageProps) {
 
       <Section className="border-y border-border bg-panel/45">
         <Container>
-          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between"><div><Eyebrow>Por formato</Eyebrow><Heading size="xl">Análisis, datos y guías relacionados</Heading></div><Button href="/evidence" variant="ghost" className="justify-start gap-2">Toda la biblioteca <ArrowRight className="h-4 w-4" /></Button></div>
+          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between"><div><Eyebrow>Por formato</Eyebrow><Heading size="xl">Análisis, datos y guías relacionados</Heading></div><Button href="/evidence" variant="ghost" className="justify-start gap-2">Toda la biblioteca</Button></div>
           <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {editorialCollections.map((collection) => {
               const collectionItems = editorialItems.filter((item) => item.type === collection.type);
-              return <NextLink key={collection.type} href={collection.href} className="group flex min-h-[260px] flex-col rounded-md border border-border bg-canvas p-6 transition-all hover:-translate-y-0.5 hover:border-border-strong"><span className="font-mono text-[10px] text-rust">{String(collectionItems.length).padStart(2, "0")}</span><h2 className="mt-10 text-xl font-medium tracking-[-0.03em] text-ink">{collection.label}</h2><p className="mt-3 text-sm leading-6 text-ink/62">{collection.description}</p><span className="mt-auto inline-flex items-center gap-2 pt-7 text-xs font-medium text-rust">Explorar <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" /></span></NextLink>;
+              return <NextLink key={collection.type} href={collection.href} className="group flex min-h-[260px] flex-col rounded-md border border-border bg-canvas p-6 transition-all hover:-translate-y-0.5 hover:border-border-strong"><span className="font-mono text-[10px] text-rust">{String(collectionItems.length).padStart(2, "0")}</span><h2 className="mt-10 text-xl font-medium tracking-[-0.03em] text-ink">{collection.label}</h2><p className="mt-3 text-sm leading-6 text-ink/62">{collection.description}</p><span className="mt-auto inline-flex items-center gap-2 pt-7 text-xs font-medium text-rust">Explorar</span></NextLink>;
             })}
           </div>
         </Container>

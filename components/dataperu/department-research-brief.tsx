@@ -1,4 +1,4 @@
-import { ArrowRight, BriefcaseBusiness, Building2, CircleHelp, Database, Landmark, UsersRound } from "lucide-react";
+import { BriefcaseBusiness, Building2, CircleHelp, Database, Landmark, UsersRound } from "lucide-react";
 import { Badge, Button, Container, Eyebrow, Heading, Section } from "@/components/ui";
 import type { DepartmentResearch } from "@/lib/department-research";
 
@@ -66,7 +66,7 @@ export function DepartmentResearchBrief({ research, contactHref }: DepartmentRes
                     <div className="bg-[#e8e4da] p-5">
                       <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-ink/48">Si necesitas apoyo de NOAM</p>
                       <p className="mt-3 text-xs leading-5 text-ink/72">{problem.noamResponse}</p>
-                      <Button href={inquiryHref("problem", index)} analyticsEvent="cta_click" analyticsTarget={`department:${research.code}:problem:${index}`} variant="ghost" className="mt-5 gap-2 px-0 text-xs">Consultar sobre este problema <ArrowRight className="h-3.5 w-3.5" aria-hidden /></Button>
+                      <Button href={inquiryHref("problem", index)} analyticsEvent="cta_click" analyticsTarget={`department:${research.code}:problem:${index}`} variant="ghost" className="mt-5 gap-2 px-0 text-xs">Consultar sobre este problema</Button>
                     </div>
                   </div>
                 </article>
@@ -94,7 +94,7 @@ export function DepartmentResearchBrief({ research, contactHref }: DepartmentRes
                   <div className="mt-auto space-y-4 border-t border-border pt-5">
                     <div><p className="text-[9px] font-semibold uppercase tracking-[0.13em] text-muted">Quién puede actuar</p><p className="mt-2 text-xs leading-5 text-ink/65">{opportunity.actors}</p></div>
                     <div><p className="text-[9px] font-semibold uppercase tracking-[0.13em] text-muted">Qué falta comprobar</p><p className="mt-2 text-xs leading-5 text-ink/65">{opportunity.validation}</p></div>
-                    <Button href={inquiryHref("opportunity", index)} analyticsEvent="cta_click" analyticsTarget={`department:${research.code}:opportunity:${index}`} variant="ghost" className="gap-2 px-0 text-xs">Validar esta oportunidad <ArrowRight className="h-3.5 w-3.5" aria-hidden /></Button>
+                    <Button href={inquiryHref("opportunity", index)} analyticsEvent="cta_click" analyticsTarget={`department:${research.code}:opportunity:${index}`} variant="ghost" className="gap-2 px-0 text-xs">Validar esta oportunidad</Button>
                   </div>
                 </article>
               ))}
@@ -111,7 +111,7 @@ export function DepartmentResearchBrief({ research, contactHref }: DepartmentRes
               <Eyebrow className="mt-6 text-[#d9a48f]">Apoyo de NOAM</Eyebrow>
               <Heading size="xl" className="text-white">Cómo podemos apoyar el análisis</Heading>
               <p className="mt-5 text-sm leading-7 text-white/62">Podemos empezar con un estudio y, si hace falta, preparar una herramienta que tu equipo pueda mantener.</p>
-              <Button href={contactHref} variant="secondary" className="mt-7 gap-2 rounded-full border-white bg-white text-ink">Trabajar en {research.department} <ArrowRight className="h-4 w-4" aria-hidden /></Button>
+              <Button href={contactHref} variant="secondary" className="mt-7 gap-2 rounded-full border-white bg-white text-ink">Trabajar en {research.department}</Button>
             </div>
             <div className="grid gap-px overflow-hidden rounded-md bg-white/12 md:grid-cols-3">
               {research.interventions.map((intervention, index) => (

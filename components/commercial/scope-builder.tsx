@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Check, Download, FileText, LockKeyhole, Route } from "lucide-react";
+import { Check, Download, FileText, LockKeyhole, Route } from "lucide-react";
 import NextLink from "next/link";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui";
@@ -107,12 +107,11 @@ export function ScopeBuilder() {
 
           <NextLink href={sampleHref} data-analytics-event="cta_click" data-analytics-target={`scope-sample:${input.challenge}`} className="group mt-5 flex items-center justify-between gap-4 rounded-sm border border-[#d9a48f]/35 bg-[#d9a48f]/[0.055] p-4 transition-colors hover:border-[#d9a48f]/65">
             <span><span className="block text-[9px] font-semibold uppercase tracking-[0.14em] text-[#d9a48f]">Ver antes de conversar</span><span className="mt-2 block text-xs leading-5 text-white/62">Examinar una muestra del entregable recomendado.</span></span>
-            <ArrowRight className="h-4 w-4 shrink-0 text-[#d9a48f] transition-transform group-hover:translate-x-1" aria-hidden />
           </NextLink>
 
           <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             <button type="button" onClick={downloadBrief} data-analytics-event="resource_download" data-analytics-target={`scope-brief:${input.challenge}`} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/20 px-5 text-sm font-medium text-white/75 transition-colors hover:border-white/45 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><Download className="h-4 w-4" aria-hidden /> Descargar brief</button>
-            <Button href={contactHref} analyticsEvent="cta_click" analyticsTarget={`scope-builder:${input.challenge}`} variant="secondary" className="min-h-12 gap-2 rounded-full border-white bg-white text-ink">Conversar sobre esto <ArrowRight className="h-4 w-4" aria-hidden /></Button>
+            <Button href={contactHref} analyticsEvent="cta_click" analyticsTarget={`scope-builder:${input.challenge}`} variant="secondary" className="min-h-12 gap-2 rounded-full border-white bg-white text-ink">Conversar sobre esto</Button>
           </div>
           <p className="mt-5 flex items-start gap-2 text-[9px] leading-4 text-white/35"><LockKeyhole className="mt-0.5 h-3 w-3 shrink-0" aria-hidden />Tus selecciones no se almacenan. Solo se envían al abrir y completar el formulario de contacto.</p>
         </div>

@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Database, Droplets, FileChartColumn, GraduationCap, Layers3, MapPinned, Radar, Search, ShieldAlert } from "lucide-react";
+import { Check, Database, Droplets, FileChartColumn, GraduationCap, Layers3, MapPinned, Radar, Search, ShieldAlert } from "lucide-react";
 import NextLink from "next/link";
 import { DataVisual } from "@/components/brand/data-visual";
 import { TerritoryMap } from "@/components/brand/territory-map";
@@ -92,7 +92,7 @@ export default function DataPeruPage() {
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button href="/dataperu/municipios" variant="secondary" className="rounded-full border-white bg-white text-ink">Explorar municipalidades</Button>
-                <Button href="/analisis" variant="ghost" className="text-white/70 hover:text-white">Ver análisis por tema</Button>
+                <Button href="/analisis" variant="ghost" className="text-white/70 hover:text-white">Explora nuestros temas</Button>
               </div>
             </div>
             <DataVisual className="min-h-[450px] border-white/10 bg-[#1b2d27]" />
@@ -133,7 +133,7 @@ export default function DataPeruPage() {
                   <Icon className="h-5 w-5 text-rust" aria-hidden />
                   <h2 className="mt-12 text-xl font-medium leading-tight tracking-[-0.03em] text-ink">{path.title}</h2>
                   <p className="mt-4 text-sm leading-6 text-ink/62">{path.description}</p>
-                  <span className="mt-auto inline-flex items-center gap-2 pt-8 text-xs font-medium text-rust">{path.action} <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden /></span>
+                  <span className="mt-auto inline-flex items-center gap-2 pt-8 text-xs font-medium text-rust">{path.action}</span>
                 </NextLink>
               );
             })}
@@ -158,7 +158,7 @@ export default function DataPeruPage() {
                     <Badge className="mt-6">{module.status}</Badge>
                     <h2 className="mt-8 text-xl font-medium tracking-[-0.025em] text-ink">{module.title}</h2>
                     <p className="mt-3 text-sm leading-6 text-ink/65">{module.description}</p>
-                    <span className="mt-6 inline-flex items-center gap-2 text-xs font-medium text-rust">Ver {module.title.toLowerCase()} <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden /></span>
+                    <span className="mt-6 inline-flex items-center gap-2 text-xs font-medium text-rust">Ver {module.title.toLowerCase()}</span>
                   </NextLink>
                 );
               })}
@@ -191,7 +191,7 @@ export default function DataPeruPage() {
               <Eyebrow className="mt-6 text-[#d9a48f]">Disponibilidad de los datos</Eyebrow>
               <Heading size="xl" className="text-white">Qué puedes consultar y qué seguimos revisando</Heading>
               <p className="mt-5 text-sm leading-7 text-white/58">Los temas marcados como “Evaluación de fuentes” aún no tienen un producto publicado. Revisamos si los datos permiten comparaciones antes de incorporarlos.</p>
-              <Button href="/insights/dataperu-infraestructura-decision-territorial" variant="ghost" className="mt-7 gap-2 !text-white/70 hover:!text-white">Leer cómo se construye DataPerú <ArrowRight className="h-4 w-4" aria-hidden /></Button>
+              <Button href="/insights/dataperu-infraestructura-decision-territorial" variant="ghost" className="mt-7 gap-2 !text-white/70 hover:!text-white">Leer cómo se construye DataPerú</Button>
             </div>
             <div className="divide-y divide-white/14 border-y border-white/14">
               {coverageRoadmap.map((item, index) => (
@@ -224,10 +224,9 @@ export default function DataPeruPage() {
                 { title: "Radar de gestión municipal", label: "Disponible", href: "/dataperu/radar", text: "Consulta cómo se distribuyen los recursos, la ejecución y las capacidades, y compara municipios similares." },
                 { title: "Perfiles municipales DataPerú 2025", label: "Disponible", href: "/dataperu/municipios", text: "Busca proyectos e indicadores de gestión para 1,891 municipalidades." }
               ].map((item) => (
-                <NextLink key={item.title} href={item.href} className="group grid gap-4 py-6 sm:grid-cols-[90px_1fr_auto] sm:items-center">
+                <NextLink key={item.title} href={item.href} className="group grid gap-4 py-6 sm:grid-cols-[90px_1fr] sm:items-center">
                   <Badge>{item.label}</Badge>
                   <span><span className="block text-lg font-medium text-ink">{item.title}</span><span className="mt-1 block text-sm leading-6 text-ink/60">{item.text}</span></span>
-                  <ArrowRight className="h-4 w-4 text-muted transition-transform group-hover:translate-x-1" />
                 </NextLink>
               ))}
             </div>

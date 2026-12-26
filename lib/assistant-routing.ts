@@ -1,6 +1,7 @@
 import { peruTerritories } from "./peru-territories.ts";
 import { normalizeSearchText } from "./search-core.ts";
 import { siteConfig } from "./site-config.ts";
+import analysisCopy from "../content/analysis-copy.json" with { type: "json" };
 
 type AssistantLink = { label: string; href: string };
 
@@ -127,11 +128,32 @@ function hasTerm(text: string, term: string) {
   return ` ${text} `.includes(` ${normalizeSearchText(term)} `);
 }
 
+// Keep the large dashboard datasets out of the visitor's chat bundle.
+const researchTopics: Array<{ slug: keyof typeof analysisCopy; topic: string; terms: string[] }> = [
+  { slug: "apoyo-deportista", topic: "Apoyo al deportista", terms: ["ipd", "deportista", "deportistas", "apoyo deportivo"] },
+  { slug: "residuos-municipales", topic: "Residuos municipales", terms: ["residuos municipales", "generacion de residuos", "toneladas de basura"] },
+  { slug: "planes-territoriales", topic: "Planes territoriales", terms: ["planes territoriales", "acondicionamiento territorial", "pat"] },
+  { slug: "registro-discapacidad", topic: "Registro de discapacidad", terms: ["conadis", "registro de discapacidad", "personas con discapacidad"] },
+  { slug: "conteo-presidencial-2026", topic: "Conteo presidencial de 2026", terms: ["conteo presidencial", "votos presidenciales", "mesas contabilizadas"] }
+];
+
 export function answerNavigatorQuestion(question: string): AssistantAnswer | null {
   const normalized = normalizeSearchText(question.slice(0, 320));
   if (normalized.length < 5) return null;
 
   const territory = peruTerritories.find((item) => hasTerm(normalized, item.name));
+  const research = researchTopics.find(({ terms }) => terms.some((term) => hasTerm(normalized, term)));
+  if (research) {
+    const electoral = research.slug === "conteo-presidencial-2026";
+    return {
+      topic: research.topic,
+      response: analysisCopy[research.slug].answer,
+      primary: { label: "Ver datos y gráficos", href: `/analisis/${research.slug}#datos` },
+      proof: { kind: "Producto propio", label: electoral ? "Electoral" : "DataPerú", href: electoral ? "/electoral" : "/dataperu" },
+      interest: electoral ? "electoral" : "dataperu",
+      ...(territory ? { territory: territory.name } : {})
+    };
+  }
   const matched = answers.slice(0, 7).find(({ terms }) => terms.some((term) => hasTerm(normalized, term)))?.answer;
   const sector = sectorTopics.find(({ terms }) => terms.some((term) => hasTerm(normalized, term)));
   const sectorAnswer: AnswerTemplate | undefined = sector ? {
@@ -163,7 +185,8 @@ export function refineNavigatorAnswer(question: string, followUp: string): Assis
   if (!initial) return added;
 
   // A place name alone supplies context; it does not replace the original service need.
-  if (added.interest === "dataperu" && initial.interest !== "dataperu" && added.territory) {
+  if (added.territory && added.primary.href.startsWith("/dataperu/departamentos/") &&
+    (initial.interest !== "dataperu" || initial.primary.href.startsWith("/analisis/"))) {
     return { ...initial, territory: added.territory };
   }
 

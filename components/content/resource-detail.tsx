@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import NextLink from "next/link";
 import { Breadcrumbs } from "@/components/content/breadcrumbs";
 import { ResourceThumb } from "@/components/content/resource-thumb";
@@ -57,7 +57,7 @@ export async function ResourceDetail({ item, body, parentLabel, parentHref }: Re
                   {item.resources.map((link, index) => (
                     <a key={link.href} href={link.href}
                       className={`inline-flex items-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-offset-4 ${index === 0 ? "bg-white text-ink border-white hover:bg-[#ffe5d9]" : "border-white/40 text-white hover:border-white"}`}>
-                      {link.label}<ArrowRight className="h-4 w-4" aria-hidden />
+                      {link.label}
                     </a>
                   ))}
                 </nav>
@@ -89,7 +89,7 @@ export async function ResourceDetail({ item, body, parentLabel, parentHref }: Re
           <div className="grid gap-12 lg:grid-cols-[0.25fr_minmax(0,0.75fr)] lg:gap-20">
             <aside className="lg:sticky lg:top-28 lg:self-start">
               <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Tema</p>
-              <NextLink href={`/topics/${item.topic}`} className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-rust">{topicLabels[item.topic]} <ArrowRight className="h-3.5 w-3.5" /></NextLink>
+              <NextLink href={`/topics/${item.topic}`} className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-rust">{topicLabels[item.topic]}</NextLink>
               <div className="mt-8 border-t border-border pt-6">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Etiquetas</p>
                 <div className="mt-3 flex flex-wrap gap-2">{item.tags.map((tag) => <Tag key={tag}>{tag}</Tag>)}</div>

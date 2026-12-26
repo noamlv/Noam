@@ -1,4 +1,4 @@
-/* NOAM 3.0: logotipo vectorial e isotipo */
+/* NOAM: Ensō Brisa */
 
 :root {
   --noam-ink: #1B252E;
@@ -45,6 +45,7 @@
 
 .noam-brand-nav .noam-logo {
   display: none;
+  height: 15px;
 }
 
 @media (min-width: 640px) {

@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import copy from "../content/analysis-copy.json" with { type: "json" };
 import padBreakdowns from "../data/processed/pad-breakdowns.json" with { type: "json" };
 import { analysisLibrary, getAnalysisSnapshot } from "../lib/analysis-library.ts";
 import { platformCatalog } from "../lib/platform-catalog.ts";
@@ -6,7 +8,12 @@ import { annualObservations, athleteRelationshipRows, completeSegments, matchedC
 
 assert.equal(analysisLibrary.length, 5);
 assert.equal(new Set(analysisLibrary.map((entry) => entry.slug)).size, 5);
+assert.deepEqual(Object.keys(copy).sort(), analysisLibrary.map(({ slug }) => slug).sort());
+assert.match(copy["conteo-presidencial-2026"].summary, /84,720 polling stations/);
 for (const entry of analysisLibrary) {
+  const { title, description, period, findings } = entry;
+  const revision = createHash("sha256").update(JSON.stringify({ title, description, period, findings })).digest("hex");
+  assert.equal(copy[entry.slug as keyof typeof copy].revision, revision, `Revisar ${entry.slug} con npm run copy:analyses`);
   const snapshot = getAnalysisSnapshot(entry.slug);
   assert.ok(snapshot);
   assert.match(snapshot.sha256, /^[a-f0-9]{64}$/);

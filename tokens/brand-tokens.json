@@ -2,7 +2,7 @@
   "brand": {
     "name": "NOAM",
     "domain": "https://noam.pe",
-    "variation": "v3-vector-enso",
+    "variation": "brisa",
     "sectors": [
       "Software",
       "Análisis de datos",
@@ -34,6 +34,7 @@
   "logo": {
     "wordmarkViewBox": "0 0 242 56",
     "wordmarkHeightPx": 21,
+    "navigationHeightPx": 15,
     "isotipoViewBox": "0 0 56 56",
     "isotipoSizePx": 32,
     "breakpointPx": 640

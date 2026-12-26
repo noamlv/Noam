@@ -1,4 +1,4 @@
-import { ArrowRight, Database, Layers3, Scale } from "lucide-react";
+import { Database, Layers3, Scale } from "lucide-react";
 import { DepartmentAtlasVisual } from "@/components/brand/department-atlas-visual";
 import { DepartmentAtlas } from "@/components/dataperu/department-atlas";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -24,7 +24,7 @@ export default function DepartmentAtlasPage() {
       <section className="overflow-hidden bg-[#15211d] pb-16 pt-14 text-white md:pb-24 md:pt-20">
         <Container>
           <div className="grid gap-14 lg:grid-cols-[0.88fr_1fr] lg:items-center lg:gap-20">
-            <div><Eyebrow className="text-[#d9a48f]">DataPerú · Escala regional</Eyebrow><Heading as="h1" size="display" className="max-w-[11ch] text-white">Datos y problemas por departamento</Heading><p className="mt-7 max-w-xl text-base leading-8 text-white/66">Explora cómo se distribuyen recursos, ejecución y capacidades municipales entre los 25 departamentos. Una entrada para formular preguntas regionales con evidencia comparable.</p><div className="mt-8 flex flex-wrap gap-3"><Button href="#atlas" variant="secondary" className="rounded-full border-white bg-white text-ink">Abrir el atlas</Button><Button href="/contact?interest=dataperu&from=/dataperu/departamentos" variant="ghost" className="gap-2 !text-white/68 hover:!text-white">Diseñar un observatorio regional <ArrowRight className="h-4 w-4" aria-hidden /></Button></div></div>
+            <div><Eyebrow className="text-[#d9a48f]">DataPerú · Escala regional</Eyebrow><Heading as="h1" size="display" className="max-w-[11ch] text-white">Datos y problemas por departamento</Heading><p className="mt-7 max-w-xl text-base leading-8 text-white/66">Explora cómo se distribuyen recursos, ejecución y capacidades municipales entre los 25 departamentos. Una entrada para formular preguntas regionales con evidencia comparable.</p><div className="mt-8 flex flex-wrap gap-3"><Button href="#atlas" variant="secondary" className="rounded-full border-white bg-white text-ink">Abrir el atlas</Button><Button href="/contact?interest=dataperu&from=/dataperu/departamentos" variant="ghost" className="gap-2 !text-white/68 hover:!text-white">Diseñar un observatorio regional</Button></div></div>
             <DepartmentAtlasVisual />
           </div>
         </Container>
@@ -48,7 +48,7 @@ export default function DepartmentAtlasPage() {
       <Section><Container><div className="grid gap-12 lg:grid-cols-[0.42fr_1fr] lg:gap-20"><div><Eyebrow>De la consulta al encargo</Eyebrow><Heading size="xl">¿Necesitas un estudio de tu departamento?</Heading></div><div className="grid gap-4 sm:grid-cols-2">{[
         ["Gobiernos regionales", "Observatorios de inversión, servicios, brechas y compromisos con indicadores propios, responsables y alertas."],
         ["Empresas y organizaciones", "Inteligencia territorial para localizar, priorizar, comprender entorno público y diseñar estrategias de intervención."]
-      ].map(([title, text]) => <article key={title} className="rounded-md border border-border bg-panel p-6"><h2 className="text-xl font-medium tracking-[-0.025em] text-ink">{title}</h2><p className="mt-3 text-sm leading-6 text-ink/62">{text}</p><Button href={`/contact?interest=dataperu&from=/dataperu/departamentos`} variant="ghost" className="mt-6 gap-2 px-0">Conversar sobre una necesidad <ArrowRight className="h-4 w-4" aria-hidden /></Button></article>)}</div></div><div className="mt-12 border-t border-border pt-6 text-[10px] leading-5 text-muted">Fuentes: {dataperuSources.population.publisher}, proyecciones de población; {dataperuSources.budget.publisher}, consulta amigable de presupuesto; {renamuSource.publisher}, {renamuSource.name}. Referencia 2025 y límites metodológicos disponibles en cada módulo.</div></Container></Section>
+      ].map(([title, text]) => <article key={title} className="rounded-md border border-border bg-panel p-6"><h2 className="text-xl font-medium tracking-[-0.025em] text-ink">{title}</h2><p className="mt-3 text-sm leading-6 text-ink/62">{text}</p><Button href={`/contact?interest=dataperu&from=/dataperu/departamentos`} variant="ghost" className="mt-6 gap-2 px-0">Conversar sobre una necesidad</Button></article>)}</div></div><div className="mt-12 border-t border-border pt-6 text-[10px] leading-5 text-muted">Fuentes: {dataperuSources.population.publisher}, proyecciones de población; {dataperuSources.budget.publisher}, consulta amigable de presupuesto; {renamuSource.publisher}, {renamuSource.name}. Referencia 2025 y límites metodológicos disponibles en cada módulo.</div></Container></Section>
     </>
   );
 }

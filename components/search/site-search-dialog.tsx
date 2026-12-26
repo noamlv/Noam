@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUp, ArrowUpRight, X } from "lucide-react";
+import { ArrowUp, X } from "lucide-react";
 import NextLink from "next/link";
 import { NoamLogo } from "@/components/brand/NoamLogo";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
@@ -104,16 +104,10 @@ export function SiteSearchDialog({ id, onClose }: { id: string; onClose: () => v
       className="fixed inset-0 m-0 h-[100dvh] max-h-none w-full max-w-none overflow-y-auto overscroll-contain border-0 bg-white p-0 text-ink backdrop:bg-white">
       <header className="sticky top-0 z-10 mx-auto flex min-h-16 max-w-[var(--max-width-lg)] items-center justify-between gap-4 bg-white px-5 pt-[env(safe-area-inset-top)] sm:px-10">
         <NoamLogo variant="navigation" />
-        <div className="flex items-center gap-2 sm:gap-4">
-          <button type="button" aria-label="Cerrar búsqueda" onClick={close}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-panel hover:text-ink focus-visible:outline-rust">
-            <X className="h-5 w-5" aria-hidden />
-          </button>
-          <NextLink href="/contact" prefetch={false} onClick={close}
-            className="hidden min-h-10 items-center rounded-full bg-accent px-5 text-sm font-medium text-white hover:bg-ink sm:inline-flex">
-            Conversemos
-          </NextLink>
-        </div>
+        <button type="button" aria-label="Cerrar búsqueda" onClick={close}
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-panel hover:text-ink focus-visible:outline-rust">
+          <X className="h-5 w-5" aria-hidden />
+        </button>
       </header>
 
       <div className="mx-auto max-w-[48rem] px-6 pb-14 pt-[clamp(3rem,8vh,6rem)] sm:px-8 sm:pt-[clamp(4rem,10vh,7rem)]">
@@ -160,7 +154,7 @@ export function SiteSearchDialog({ id, onClose }: { id: string; onClose: () => v
                   {results.slice(0, visible).map((entry) => (
                     <li key={entry.id}>
                       <NextLink href={entry.href} prefetch={false} onClick={(event) => { if (!(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) close(); }}
-                        className="group grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 py-5 transition-colors focus-visible:outline-rust sm:py-6">
+                        className="group block py-5 transition-colors focus-visible:outline-rust sm:py-6">
                         <span className="min-w-0">
                           <span className="flex flex-wrap items-baseline gap-x-3 text-xs font-medium text-muted">{entry.label}
                             {entry.date && Number.isFinite(Date.parse(entry.date)) ? <time dateTime={entry.date}>{dateFormat.format(new Date(entry.date))}</time> : null}
@@ -168,7 +162,6 @@ export function SiteSearchDialog({ id, onClose }: { id: string; onClose: () => v
                           <span className="mt-2 block break-words text-base font-medium leading-snug text-ink group-hover:underline group-hover:underline-offset-4 sm:text-lg">{entry.title}</span>
                           <span className="mt-2 block text-sm leading-6 text-muted">{entry.description}</span>
                         </span>
-                        <ArrowUpRight className="mt-1 h-4 w-4 text-muted group-hover:text-rust" aria-hidden />
                       </NextLink>
                     </li>
                   ))}

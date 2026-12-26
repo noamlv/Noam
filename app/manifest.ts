@@ -3,7 +3,7 @@ import brand from "@/tokens/brand-tokens.json";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "NOAM · Inteligencia pública y territorial",
+    name: "NOAM · Soluciones para decidir mejor",
     short_name: "NOAM",
     description: "Estudios, sistemas de decisión e inteligencia artificial para gobiernos, empresas y organizaciones.",
     start_url: "/",

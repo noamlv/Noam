@@ -1,4 +1,4 @@
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import Image from "next/image";
 import NextLink from "next/link";
 import { SolutionCard } from "@/components/content/solution-card";
@@ -56,7 +56,7 @@ export default function CompaniesPage() {
               <Eyebrow>Soluciones prioritarias</Eyebrow>
               <Heading size="xl">Datos para conocer dónde opera tu empresa</Heading>
               <p className="mt-5 text-sm leading-7 text-ink/65">Puntos de partida para comparar territorios, escuchar mercados y anticipar cambios relevantes.</p>
-              <Button href="/solutions" variant="ghost" className="mt-6 gap-2">Ver todas las soluciones <ArrowRight className="h-4 w-4" /></Button>
+              <Button href="/solutions" variant="ghost" className="mt-6 gap-2">Ver todas las soluciones</Button>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               {privateSolutions.map((solution) => <SolutionCard key={solution.slug} solution={solution} />)}
@@ -69,7 +69,7 @@ export default function CompaniesPage() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.46fr_1fr] lg:items-end lg:gap-20">
             <div><Eyebrow>Mercado público</Eyebrow><Heading size="xl">Conoce a tus clientes y el mercado</Heading></div>
-            <div><p className="max-w-2xl text-sm leading-7 text-ink/68">Analizamos entidades compradoras, categorías, estacionalidad, participación y condiciones observables para que una empresa evalúe oportunidades compatibles con sus capacidades. No prometemos adjudicaciones ni sustituimos los canales oficiales.</p><Button href="/analisis-contrataciones-publicas-proveedores" analyticsEvent="cta_click" analyticsTarget="companies:public-procurement" variant="ghost" className="mt-6 gap-2">Explorar contrataciones y proveedores <ArrowRight className="h-4 w-4" /></Button></div>
+            <div><p className="max-w-2xl text-sm leading-7 text-ink/68">Analizamos entidades compradoras, categorías, estacionalidad, participación y condiciones observables para que una empresa evalúe oportunidades compatibles con sus capacidades. No prometemos adjudicaciones ni sustituimos los canales oficiales.</p><Button href="/analisis-contrataciones-publicas-proveedores" analyticsEvent="cta_click" analyticsTarget="companies:public-procurement" variant="ghost" className="mt-6 gap-2">Explorar contrataciones y proveedores</Button></div>
           </div>
         </Container>
       </Section>
@@ -91,7 +91,7 @@ export default function CompaniesPage() {
                   <ul className="mt-auto space-y-2 border-t border-border pt-5">
                     {industry.decisions.map((decision) => <li key={decision} className="flex items-center gap-2 text-xs text-ink/68"><Check className="h-3.5 w-3.5 text-rust" />{decision}</li>)}
                   </ul>
-                  <span className="mt-5 inline-flex items-center gap-2 text-xs font-medium text-rust">Explorar práctica <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" /></span>
+                  <span className="mt-5 inline-flex items-center gap-2 text-xs font-medium text-rust">Explorar práctica</span>
                 </NextLink>
               ))}
             </div>
@@ -120,7 +120,7 @@ export default function CompaniesPage() {
               <NextLink key={service.slug} href={`/services/${service.slug}`} className="group border-t border-white/20 pt-5">
                 <h2 className="text-xl font-medium tracking-[-0.03em] text-white">{service.title}</h2>
                 <p className="mt-3 text-sm leading-6 text-white/55">{service.promise}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-xs text-white/70">Ver servicio <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" /></span>
+                <span className="mt-6 inline-flex items-center gap-2 text-xs text-white/70">Ver servicio</span>
               </NextLink>
             ))}
           </div>

@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { getContentBySlug } from "@/lib/content";
 import { editorialPillars } from "@/lib/editorial";
@@ -218,6 +220,8 @@ export async function GET(_request: Request, context: { params: Promise<{ catego
   const card = await resolveCard(category, slug);
   if (!card) return new Response("Not found", { status: 404 });
   const titleSize = card.title.length > 80 ? 52 : card.title.length > 55 ? 58 : 68;
+  const svg = await readFile(join(process.cwd(), "public", "wordmark.svg"), "utf8");
+  const logo = Buffer.from(svg.replaceAll("currentColor", "#fff")).toString("base64");
 
   const response = new ImageResponse(
     <div style={{ position: "relative", display: "flex", width: "100%", height: "100%", overflow: "hidden", background: "#15211d", color: "#f7f4ec", fontFamily: "sans-serif" }}>
@@ -226,7 +230,9 @@ export async function GET(_request: Request, context: { params: Promise<{ catego
       <div style={{ position: "absolute", width: 210, height: 210, borderRadius: 999, border: `2px solid ${card.accent}`, opacity: 0.42, right: 125, bottom: 90 }} />
       <div style={{ position: "relative", display: "flex", flexDirection: "column", width: "100%", padding: "64px 72px" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 18, letterSpacing: "0.18em", textTransform: "uppercase" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 18 }}><span style={{ fontWeight: 700 }}>NOAM</span><span style={{ width: 1, height: 22, background: "rgba(255,255,255,.28)" }} /><span style={{ color: "rgba(255,255,255,.58)", fontSize: 14 }}>Gobierno · Datos · IA</span></div>
+          {/* ImageResponse renders the SVG directly, outside the browser. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`data:image/svg+xml;base64,${logo}`} width={121} height={28} alt="NOAM" />
           <span style={{ color: card.accent, fontFamily: "monospace", fontSize: 15 }}>{card.code}</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", marginTop: "auto", maxWidth: 940 }}>

@@ -1,13 +1,4 @@
-import {
-  ArrowRight,
-  BarChart3,
-  Check,
-  ClipboardCheck,
-  MapPinned,
-  MessageSquareText,
-  Sparkles,
-  Store
-} from "lucide-react";
+import { BarChart3, Check, ClipboardCheck, MapPinned, MessageSquareText, Sparkles, Store } from "lucide-react";
 import NextLink from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Accordion, Button, Container, Eyebrow, Heading, Section } from "@/components/ui";
@@ -183,7 +174,7 @@ export default function ContractDataAnalysisPage() {
                   <div className="mt-7 flex flex-wrap gap-x-5 gap-y-3 text-xs font-medium">
                     <NextLink href={guide.href} className="text-rust transition-colors hover:text-ink">{guide.label}</NextLink>
                     <NextLink href={sample.href} className="text-rust transition-colors hover:text-ink">{sample.label}</NextLink>
-                    <NextLink href={solution.href} className="inline-flex items-center gap-1.5 text-ink">{solution.label}<ArrowRight className="h-3.5 w-3.5" aria-hidden /></NextLink>
+                    <NextLink href={solution.href} className="inline-flex items-center gap-1.5 text-ink">{solution.label}</NextLink>
                   </div>
                 </div>
               </article>
@@ -221,7 +212,7 @@ export default function ContractDataAnalysisPage() {
                 <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-rust">{proof.label}</span>
                 <h2 className="mt-12 text-2xl font-medium tracking-[-0.035em] text-ink">{proof.title}</h2>
                 <p className="mt-3 text-sm leading-6 text-ink/62">{proof.text}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-xs font-medium text-ink">Examinar evidencia <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden /></span>
+                <span className="mt-6 inline-flex items-center gap-2 text-xs font-medium text-ink">Examinar evidencia</span>
               </NextLink>
             ))}
           </div>

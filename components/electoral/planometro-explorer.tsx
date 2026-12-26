@@ -52,7 +52,7 @@ export function PlanometroExplorer({ parties }: { parties: PlanometroParty[] }) 
             [formatPlanometroPercent(selected.quantTargetPercent), "con meta cuantitativa"]
           ].map(([value, label]) => <div key={label} className="min-h-[112px] bg-[#15211d] p-4"><p className="text-2xl font-medium tracking-[-0.04em]">{value}</p><p className="mt-2 text-[8px] leading-4 text-white/55">{label}</p></div>)}</div>
           <p className="mt-6 text-xs leading-5 text-white/48">Los conteos dependen de extracción automatizada. El score resume rasgos textuales y no determina calidad, viabilidad o conveniencia política.</p>
-          <NextLink href={`/electoral/planometro-2026/organizaciones/${selected.slug}`} className="mt-6 inline-flex items-center gap-2 text-xs font-medium text-white/78 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d9a48f]">Abrir perfil indexable <ArrowRight className="h-3.5 w-3.5" aria-hidden /></NextLink>
+          <NextLink href={`/electoral/planometro-2026/organizaciones/${selected.slug}`} className="mt-6 inline-flex items-center gap-2 text-xs font-medium text-white/78 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d9a48f]">Abrir perfil indexable</NextLink>
         </section>
 
         <section className="p-6 md:p-8">

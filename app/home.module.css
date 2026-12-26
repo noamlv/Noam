@@ -1,0 +1,13 @@
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+.link:hover,
+a:hover .link,
+a:focus-visible .link,
+.link:focus-visible {
+  color: var(--color-rust);
+  text-decoration-color: currentColor;
+}

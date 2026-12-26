@@ -1,4 +1,4 @@
-import { ArrowRight, Compass } from "lucide-react";
+import { Compass } from "lucide-react";
 import { Button, Container, Eyebrow, Heading, Section } from "@/components/ui";
 
 export default function NotFound() {
@@ -20,7 +20,7 @@ export default function NotFound() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href="/" className="rounded-full">Volver al inicio</Button>
               <Button href="/evidence" variant="ghost" className="gap-2">
-                Explorar evidencia <ArrowRight className="h-4 w-4" aria-hidden />
+                Explorar evidencia
               </Button>
             </div>
           </div>

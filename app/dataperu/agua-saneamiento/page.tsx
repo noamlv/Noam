@@ -1,4 +1,4 @@
-import { ArrowRight, Droplets, FileDown } from "lucide-react";
+import { Droplets, FileDown } from "lucide-react";
 import NextLink from "next/link";
 import { OnDemandWaterSanitationExplorer } from "@/components/dataperu/on-demand-explorers";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -104,8 +104,8 @@ export default function WaterSanitationPage() {
               <Eyebrow className="text-[#d9a48f]">De cobertura a gestión</Eyebrow>
               <Heading size="xl" className="max-w-[18ch] text-white">¿Necesitas estudiar el servicio de agua?</Heading>
               <div className="mt-6 flex flex-wrap gap-5 text-xs text-white/62">
-                <NextLink href="/analisis-datos-agua-saneamiento" className="inline-flex items-center gap-2 hover:text-white">Ver capacidad NOAM <ArrowRight className="h-3.5 w-3.5" /></NextLink>
-                <NextLink href="/toolkits/tdr-analisis-agua-saneamiento" className="inline-flex items-center gap-2 hover:text-white">Plantear una solución <ArrowRight className="h-3.5 w-3.5" /></NextLink>
+                <NextLink href="/analisis-datos-agua-saneamiento" className="inline-flex items-center gap-2 hover:text-white">Ver capacidad NOAM</NextLink>
+                <NextLink href="/toolkits/tdr-analisis-agua-saneamiento" className="inline-flex items-center gap-2 hover:text-white">Plantear una solución</NextLink>
               </div>
             </div>
             <Button href="/contact?interest=agua-saneamiento&from=/dataperu/agua-saneamiento" variant="secondary" className="rounded-full border-white bg-white text-ink">Conversar sobre una necesidad</Button>
