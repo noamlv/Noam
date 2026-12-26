@@ -57,15 +57,11 @@ export default function EnglishLandingPage() {
 
       <section className="overflow-hidden pb-16 pt-12 md:pb-24 md:pt-16">
         <Container>
-          <div className="mb-12 flex items-center justify-between border-b border-border pb-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
-            <span>English overview</span>
-            <NextLink href="/" className="transition-colors hover:text-ink">Versión en español</NextLink>
-          </div>
           <div className="grid gap-7 lg:grid-cols-[1fr_0.46fr] lg:items-end lg:gap-12">
             <Heading as="h1" size="display" className="max-w-[15ch]">Solutions for better decisions</Heading>
             <div className="lg:pb-2">
               <p className="max-w-[32ch] text-balance text-lg leading-relaxed text-ink/80">Data, information and knowledge to solve problems</p>
-              <Button href="#topics" className="mt-6 rounded-full px-6">Explore our topics</Button>
+              <Button href="#topics" className="mt-6 rounded-full px-6">View our analyses</Button>
             </div>
           </div>
           <figure className="group relative mt-14 overflow-hidden rounded-[1.5rem] border border-ink/10 shadow-visual md:mt-20">

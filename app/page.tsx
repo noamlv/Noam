@@ -74,7 +74,7 @@ export default async function HomePage() {
                 Datos, información y conocimiento para resolver problemas
               </p>
               <Button href="/dataperu/analisis" analyticsEvent="cta_click" analyticsTarget="home:topics" className="mt-6 rounded-full px-6">
-                Explora nuestros temas
+                Consulta nuestros análisis
               </Button>
             </div>
           </div>

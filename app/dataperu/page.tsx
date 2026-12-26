@@ -92,7 +92,7 @@ export default function DataPeruPage() {
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button href="/dataperu/municipios" variant="secondary" className="rounded-full border-white bg-white text-ink">Explorar municipalidades</Button>
-                <Button href="/analisis" variant="ghost" className="text-white/70 hover:text-white">Explora nuestros temas</Button>
+                <Button href="/analisis" variant="ghost" className="text-white/70 hover:text-white">Consulta nuestros análisis</Button>
               </div>
             </div>
             <DataVisual className="min-h-[450px] border-white/10 bg-[#1b2d27]" />

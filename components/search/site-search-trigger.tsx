@@ -6,7 +6,7 @@ import { Search } from "lucide-react";
 
 const SiteSearchDialog = dynamic(() => import("./site-search-dialog").then((module) => module.SiteSearchDialog));
 
-export function SiteSearchTrigger() {
+export function SiteSearchTrigger({ english = false }: { english?: boolean }) {
   const id = useId();
   const trigger = useRef<HTMLAnchorElement>(null);
   const [open, setOpen] = useState(false);
@@ -20,11 +20,11 @@ export function SiteSearchTrigger() {
   return (
     <>
       <a ref={trigger} href="/buscar" onClick={show} aria-haspopup="dialog" aria-controls={open ? id : undefined}
-        aria-label="Buscar en NOAM"
+        aria-label={english ? "Search NOAM" : "Buscar en NOAM"}
         className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-panel hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust lg:h-10 lg:w-10">
         <Search className="h-[18px] w-[18px]" aria-hidden />
       </a>
-      {open ? <SiteSearchDialog id={id} onClose={() => {
+      {open ? <SiteSearchDialog id={id} english={english} onClose={() => {
         setOpen(false);
         trigger.current?.focus({ preventScroll: true });
       }} /> : null}

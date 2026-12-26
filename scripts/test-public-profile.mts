@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { noamProfile } from "../lib/profile.ts";
+import { individualCourses } from "../lib/courses.ts";
 import { pucpTeaching } from "../lib/pucp-teaching.ts";
 
 const root = process.cwd();
@@ -44,4 +45,9 @@ for (const [title, role, terms] of pucpTeaching) {
 assert.ok(pucpTeaching.some(([title, role, terms]) =>
   title === "Estadística para el análisis político 2" && role === "Prácticas" && terms.includes("2012-2")));
 assert.doesNotMatch(publicCvPage, /Experiencia seleccionada/);
+const topics = individualCourses.map(({ title }) => title.toLowerCase().replace(/ (?:\d+|i+)$/, ""));
+assert.equal(new Set(topics).size, topics.length, "El catálogo no debe repetir un tema por nivel o semestre");
+assert.equal(new Set(individualCourses.map(({ slug }) => slug)).size, individualCourses.length);
+assert.ok(individualCourses.every(({ title, description, topics, exercise }) =>
+  title.trim() && description.trim() && topics.length > 0 && topics.every((topic) => topic.trim()) && exercise.trim()));
 console.log("Perfil público OK: historial docente, PDF liviano y sin datos sensibles");

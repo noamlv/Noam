@@ -33,24 +33,56 @@
   height: 21px;
 }
 
+.noam-logo--footer {
+  height: 1em;
+}
+
 .noam-enso {
   width: 32px;
   height: 32px;
 }
 
 .noam-brand-nav {
-  display: inline-flex;
+  display: inline-grid;
   align-items: center;
+  justify-items: start;
 }
 
 .noam-brand-nav .noam-logo {
-  display: none;
   height: 15px;
 }
 
-@media (min-width: 640px) {
-  .noam-brand-nav .noam-logo { display: block; }
-  .noam-brand-nav .noam-enso { display: none; }
+.noam-brand-nav .noam-enso {
+  display: none;
+}
+
+@media (width < 640px) {
+  .noam-brand-nav .noam-logo {
+    height: 18px;
+  }
+
+  .noam-brand-nav .noam-logo,
+  .noam-brand-nav .noam-enso {
+    display: block;
+    grid-area: 1 / 1;
+  }
+
+  .noam-brand-nav .noam-enso,
+  .noam-brand-nav--scrolled .noam-logo {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .noam-brand-nav--scrolled .noam-enso {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .noam-brand-nav svg {
+      transition: opacity 160ms ease, visibility 160ms;
+    }
+  }
 }
 
 .dark .noam-logo,

@@ -1,5 +1,6 @@
 import NextLink from "next/link";
 import { NoamLogo } from "@/components/brand/NoamLogo";
+import { LanguageSwitch } from "@/components/layout/language-switch";
 import { WhatsAppLink } from "@/components/commercial/whatsapp-link";
 import { siteConfig } from "@/lib/site-config";
 import { Container } from "@/components/ui";
@@ -83,16 +84,16 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-col gap-5 pt-7 text-xs text-white/55 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <NextLink href="/" aria-label="NOAM, inicio" className="inline-flex min-h-11 items-center">
-              <NoamLogo className="noam-logo--dark" aria-hidden="true" />
+              <NoamLogo className="noam-logo--dark noam-logo--footer" aria-hidden="true" />
             </NextLink>
             <span>© {new Date().getFullYear()} · Lima, Perú</span>
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             <a href={siteConfig.social.linkedin} target="_blank" rel="noreferrer" className="hover:text-white">LinkedIn</a>
             <a href={siteConfig.social.github} target="_blank" rel="noreferrer" className="hover:text-white">GitHub</a>
-            <NextLink href="/en" className="hover:text-white">English</NextLink>
+            <LanguageSwitch />
             <NextLink href="/contact" className="hover:text-white">Contacto</NextLink>
             <NextLink href="/privacy" className="hover:text-white">Privacidad</NextLink>
             <NextLink href="/terms" className="hover:text-white">Términos</NextLink>

@@ -14,14 +14,14 @@ export const siteConfig = {
     github: "https://github.com/noamlv"
   },
   nav: [
-    { href: "/", label: "Inicio" },
-    { href: "/services", label: "Servicios" },
-    { href: "/sectors", label: "Sectores" },
-    { href: "/dataperu", label: "DataPerú" },
-    { href: "/electoral", label: "Electoral" },
-    { href: "/evidence", label: "Evidencia" },
-    { href: "/cursos", label: "Cursos" },
-    { href: "/about", label: "NOAM" }
+    { href: "/", label: "Inicio", labelEn: "Home" },
+    { href: "/services", label: "Servicios", labelEn: "Services" },
+    { href: "/sectors", label: "Sectores", labelEn: "Sectors" },
+    { href: "/dataperu", label: "DataPerú", labelEn: "DataPerú" },
+    { href: "/electoral", label: "Electoral", labelEn: "Elections" },
+    { href: "/evidence", label: "Evidencia", labelEn: "Evidence" },
+    { href: "/cursos", label: "Cursos", labelEn: "Courses" },
+    { href: "/about", label: "Nosotros", labelEn: "About us" }
   ]
 } as const;
 

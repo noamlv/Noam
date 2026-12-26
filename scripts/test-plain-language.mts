@@ -36,7 +36,7 @@ const hero = home.slice(home.indexOf('<Heading as="h1"'), home.indexOf("<Rotatin
 assert.match(hero, />\s*Soluciones para decidir mejor\s*<\/Heading>/);
 assert.match(hero, />\s*Datos, información y conocimiento para resolver problemas\s*<\/p>/);
 assert.equal(hero.match(/<Button\b/g)?.length, 1);
-assert.match(hero, /href="\/dataperu\/analisis"[^>]*>\s*Explora nuestros temas\s*</);
+assert.match(hero, /href="\/dataperu\/analisis"[^>]*>\s*Consulta nuestros análisis\s*</);
 const contact = readFileSync("app/contact/page.tsx", "utf8");
 assert.ok(!/Contacto directo y trazable|infraestructura persistente|almacenar de forma persistente/.test(contact), "Contact copy is for visitors, not developers");
 const barometer = readFileSync("app/barometro-ciudadano/page.tsx", "utf8");

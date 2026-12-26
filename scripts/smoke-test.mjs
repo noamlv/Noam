@@ -52,8 +52,16 @@ for (const [path, title] of [
   assert.ok((await deck.text()).includes("<title>" + title), path);
 }
 
+const catalog = await expectHtml("/cursos", "Abrir presentación");
+assert.ok(catalog.body.includes("Cursos disponibles") && catalog.body.includes("Temario y práctica"));
+assert.match(catalog.body, /href="\/cursos\/crimen-poder-y-estado\/"/);
+assert.ok(catalog.body.includes("IA en la gestión pública"));
+assert.ok(catalog.body.includes("Métodos cuantitativos"));
+assert.ok(catalog.body.includes('href="/cv#docencia"'));
+assert.doesNotMatch(catalog.body, /Proyecto final [123]|Seminario de investigación [12]/);
+assert.match(catalog.body, /href="https:\/\/wa\.me\/\d+\?text=[^"]*clases%20individuales[^"]*"/);
+
 const publicPages = [
-  ["/cursos", "Abrir presentación"],
   ["/dataperu/analisis", "Análisis por tema"],
   ["/barometro-ciudadano", "Barómetro ciudadano"],
   ["/analisis", "Explora los análisis por tema"],
@@ -256,7 +264,11 @@ assert.ok(publicSectorDirectory.body.includes("Políticas y programas sociales")
 assert.ok(publicSectorDirectory.body.includes("Salud territorial"), "Sector público debe incluir salud territorial");
 assert.ok(publicSectorDirectory.body.includes("Inversión pública y proyectos"), "Sector público debe incluir inversión pública y proyectos");
 
-const englishPage = await expectHtml("/en", "English overview");
+const englishPage = await expectHtml("/en", "View our analyses");
+const englishNav = englishPage.body.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
+assert.match(englishNav, /<a\b(?=[^>]*aria-label="Español")[^>]*href="\/"[^>]*>ES<\/a>/);
+assert.match(englishNav, /href="\/about"[^>]*>About us<\/a>/);
+assert.doesNotMatch(englishNav, />(Servicios|Nosotros|EN)<\/a>/);
 assert.ok(englishPage.body.includes('href="#topics"') && englishPage.body.includes('id="topics"'));
 assert.ok(englishPage.body.includes("Peru in data") && englishPage.body.includes("/analisis/apoyo-deportista#datos"));
 assert.ok(englishPage.body.includes('lang="en"'), "La portada internacional debe declarar su idioma");
@@ -304,7 +316,10 @@ assert.ok(companiesPage.body.includes('"@type":"Service"'), "Empresas debe decla
 
 const visualHome = await expectHtml("/", "Soluciones para decidir mejor");
 assert.match(visualHome.body, /Datos, información y conocimiento para resolver problemas/);
-assert.match(visualHome.body, /href="\/dataperu\/analisis"[^>]*>Explora nuestros temas<\/a>/);
+assert.match(visualHome.body, /href="\/dataperu\/analisis"[^>]*>Consulta nuestros análisis<\/a>/);
+const spanishNav = visualHome.body.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
+assert.match(spanishNav, /<a\b(?=[^>]*aria-label="English")[^>]*href="\/en"[^>]*>EN<\/a>/);
+assert.match(spanishNav, /href="\/about"[^>]*>Nosotros<\/a>/);
 assert.doesNotMatch(visualHome.body, /Gobierno · Datos · IA|header:contact|home:hero-contact|Conversar sobre un problema|Ver análisis por tema/);
 assert.match(visualHome.body, /aria-haspopup="dialog"[^>]*aria-label="Buscar en NOAM"/, "La cabecera debe ofrecer la búsqueda flotante");
 assert.ok(!visualHome.body.includes("territory:municipality:"), "El índice no se debe serializar con la portada");

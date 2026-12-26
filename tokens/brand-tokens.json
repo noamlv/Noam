@@ -13,7 +13,7 @@
   },
   "rules": {
     "primaryWordmark": "Usar el logotipo vectorial completo. La N, la A y la M conservan la forma de la versión 2.1. El Ensō sustituye a la O, sin añadir otro símbolo.",
-    "navigation": "En la cabecera y la búsqueda, mostrar solo el Ensō por debajo de 640 px. Conservar el nombre completo en el pie.",
+    "navigation": "Mostrar NOAM al inicio y en la búsqueda. En móviles, sustituirlo por el Ensō al desplazarse 64 px y recuperar el nombre al volver arriba. En el pie, ajustar el nombre al tamaño del texto de copyright.",
     "standaloneIsotipo": "Usar el Ensō solo (sin texto) para favicon, ícono de app, avatar, membrete de documentos, firmas y sellos.",
     "minSizeIsotipoPx": 16,
     "clearSpace": "Margen libre mínimo equivalente al 50% de la altura de la letra N en los cuatro lados."
@@ -35,6 +35,8 @@
     "wordmarkViewBox": "0 0 242 56",
     "wordmarkHeightPx": 21,
     "navigationHeightPx": 15,
+    "mobileNavigationHeightPx": 18,
+    "footerHeightEm": 1,
     "isotipoViewBox": "0 0 56 56",
     "isotipoSizePx": 32,
     "breakpointPx": 640

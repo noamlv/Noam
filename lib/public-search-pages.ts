@@ -1,12 +1,12 @@
 import type { SearchEntry, SearchKind } from "@/lib/search-core";
-import { courses } from "@/lib/courses";
+import { courses, individualCourses } from "@/lib/courses";
 import { talks } from "@/lib/profile-resources";
 
 type PublicPage = [href: string, title: string, description: string, kind: SearchKind];
 
 const pages: PublicPage[] = [
   ...talks.map((talk): PublicPage => [talk.href, talk.title, "Ponencia de Noam López Villanes. " + talk.context + ".", "evidence"]),
-  ["/cursos", "Cursos de Noam López Villanes", "Presentaciones de clase con notas y fuentes.", "evidence"],
+  ["/cursos", "Cursos individuales con Noam López Villanes", "Clases de gestión pública, inteligencia artificial, seguridad, estadística e investigación. Consulta precios y horarios.", "evidence"],
   ...courses.map((course): PublicPage => [course.href, course.title, course.program + ". " + course.description, "evidence"]),
   ["/", "NOAM: análisis de datos para gobiernos y empresas", "Consultoría, estudios y herramientas para decisiones públicas y territoriales.", "solution"],
   ["/about", "Sobre NOAM", "Consultoría para gobiernos y empresas, equipo y trayectoria de Noam López.", "solution"],
@@ -44,5 +44,5 @@ const labels: Record<SearchKind, string> = {
 
 export const publicSearchPages: SearchEntry[] = pages.map(([href, title, description, kind]) => ({
   id: `page:${href}`, href, title, description, kind, label: labels[kind],
-  keywords: href.split(/[/-]/).filter(Boolean)
+  keywords: href === "/cursos" ? individualCourses.map((course) => course.title) : href.split(/[/-]/).filter(Boolean)
 }));
