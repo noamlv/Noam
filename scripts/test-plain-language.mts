@@ -34,9 +34,10 @@ assert.ok(!home.includes("proofSignals"), "Do not restore internal counters in t
 assert.ok(!home.includes("hero.caption") && !home.includes("hero.eyebrow"), "Keep editorial slogans off the hero image");
 const hero = home.slice(home.indexOf('<Heading as="h1"'), home.indexOf("<RotatingHomeHero"));
 assert.match(hero, />\s*Soluciones para decidir mejor\s*<\/Heading>/);
-assert.match(hero, />\s*Datos, información y conocimiento para resolver problemas\s*<\/p>/);
+assert.match(hero, />\s*Ayudamos a gobiernos y empresas a decidir dónde invertir y a medir los resultados de sus proyectos\.\s*<\/p>/);
 assert.equal(hero.match(/<Button\b/g)?.length, 1);
 assert.match(hero, /href="\/dataperu\/analisis"[^>]*>\s*Consulta nuestros análisis\s*</);
+assert.match(hero, /href="\/contact\?interest=reunion&from=\/"[^>]*>\s*Solicitar una reunión\s*</);
 const contact = readFileSync("app/contact/page.tsx", "utf8");
 assert.ok(!/Contacto directo y trazable|infraestructura persistente|almacenar de forma persistente/.test(contact), "Contact copy is for visitors, not developers");
 const barometer = readFileSync("app/barometro-ciudadano/page.tsx", "utf8");

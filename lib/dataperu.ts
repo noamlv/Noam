@@ -128,6 +128,7 @@ type ProjectPortfolioData = {
     municipalitiesWithProjects: number;
     expectedWithProjects: number;
     projects: number;
+    maxProjectsPerMunicipality: number;
   };
   municipalities: Record<string, MunicipalityProject[]>;
 };

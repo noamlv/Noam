@@ -18,8 +18,8 @@ export const editorialPillars: Record<Topic, EditorialPillar> = {
   gobierno: {
     topic: "gobierno",
     eyebrow: "Gobierno y gestión pública",
-    title: "Estudios y datos para mejorar la gestión pública",
-    description: "Análisis para conocer problemas, revisar inversiones y servicios, y dar seguimiento al trabajo de una entidad pública.",
+    title: "Presupuesto y servicios públicos",
+    description: "Compara cuánto gasta cada municipio y qué servicios llegan a la población.",
     thesis: "Para usar los datos en la gestión hace falta definir qué problema se revisará, quién es responsable y qué recursos y plazos están disponibles.",
     accent: "#b95337",
     questions: ["¿Qué debe priorizar una nueva gestión?", "¿Cómo seguir inversión y servicios?", "¿Qué cambia entre territorios?"],
@@ -30,8 +30,8 @@ export const editorialPillars: Record<Topic, EditorialPillar> = {
   inversion: {
     topic: "inversion",
     eyebrow: "Inversión y territorio",
-    title: "Estudios para conocer mercados y territorios",
-    description: "Métodos para comparar ubicaciones, estudiar la demanda y revisar los riesgos de una inversión.",
+    title: "Evaluación de mercados y ubicaciones",
+    description: "Contrasta demanda, accesos y riesgos antes de elegir una sede.",
     thesis: "Antes de invertir conviene comprobar la demanda, el acceso, los costos, los servicios y los riesgos de cada ubicación. Los datos públicos son un punto de partida que debe contrastarse en campo.",
     accent: "#a17a24",
     questions: ["¿Dónde conviene invertir?", "¿Qué riesgos deben validarse?", "¿Qué cambia la viabilidad operativa?"],
@@ -42,8 +42,8 @@ export const editorialPillars: Record<Topic, EditorialPillar> = {
   ia: {
     topic: "ia",
     eyebrow: "IA y transformación",
-    title: "IA y automatización para tareas concretas",
-    description: "Guías para elegir una tarea, revisar los datos y probar la inteligencia artificial con controles y supervisión.",
+    title: "IA en el trabajo con documentos",
+    description: "Aprende a probar una tarea con IA, detectar errores y definir quién revisa los resultados.",
     thesis: "Empieza por una tarea que necesite mejorar. Antes de probar la IA, define los datos que puede usar, cómo revisar las respuestas y qué resultados permitirían continuar o detener la prueba.",
     accent: "#475c63",
     questions: ["¿Qué proceso vale la pena intervenir?", "¿Qué datos y controles hacen falta?", "¿Cómo medir antes de escalar?"],
@@ -54,8 +54,8 @@ export const editorialPillars: Record<Topic, EditorialPillar> = {
 };
 
 export const editorialCollections = [
-  { type: "insights" as const, label: "Estudios", description: "Análisis de problemas y métodos para investigarlos.", href: "/insights" },
-  { type: "indicators" as const, label: "Indicadores", description: "Qué mide cada indicador y cómo interpretar sus resultados.", href: "/indicators" },
-  { type: "toolkits" as const, label: "Métodos y guías", description: "Preguntas, listas de revisión y plantillas para tu equipo.", href: "/toolkits" },
-  { type: "cases" as const, label: "Casos", description: "Consultorías realizadas, productos propios y demostraciones.", href: "/cases" }
+  { type: "insights" as const, label: "Estudios", description: "Consulta los hallazgos y cómo se obtuvieron.", href: "/insights" },
+  { type: "indicators" as const, label: "Indicadores", description: "Revisa cómo se calcula cada cifra antes de citarla.", href: "/indicators" },
+  { type: "toolkits" as const, label: "Métodos y guías", description: "Usa las plantillas para preparar una encuesta o una evaluación.", href: "/toolkits" },
+  { type: "cases" as const, label: "Casos", description: "Conoce el problema de cada institución y lo que entregamos.", href: "/cases" }
 ];

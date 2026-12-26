@@ -31,7 +31,12 @@ export const budgetRangeOptions = [
 ] as const;
 
 export const generalInterestOptions = [
-  { value: "dataperu", label: "DataPerú o módulo territorial" },
+  { value: "reunion", label: "Reunión sobre un proyecto", topic: "la posibilidad de reunirnos para revisar mi proyecto" },
+  { value: "cotizar-estudio", label: "Cotización de un estudio o evaluación", topic: "el costo y los plazos de un estudio o evaluación" },
+  { value: "demo-observatorio", label: "Demostración de un tablero de seguimiento", topic: "una demostración del tablero de seguimiento" },
+  { value: "piloto-ia", label: "Prueba piloto de IA", topic: "una prueba piloto de IA para mi equipo" },
+  { value: "informe-territorial", label: "Informe territorial para una inversión", topic: "un informe territorial para evaluar una inversión" },
+  { value: "dataperu", label: "Datos de DataPerú" },
   { value: "electoral", label: "Análisis electoral u opinión pública" },
   { value: "agua-saneamiento", label: "Agua, saneamiento y prestación de servicios" },
   { value: "movilidad-transporte", label: "Movilidad, transporte y seguridad vial" },
@@ -45,7 +50,7 @@ export const generalInterestOptions = [
   { value: "gestion-ambiental", label: "Gestión, monitoreo y fiscalización ambiental" },
   { value: "general-public", label: "Otra necesidad del sector público" },
   { value: "general-private", label: "Otra necesidad empresarial" },
-  { value: "other", label: "Otro desafío" }
+  { value: "other", label: "Otra consulta" }
 ] as const;
 
 export const solutionInterestOptions = solutions.map((solution) => ({ value: solution.slug, label: solution.title }));

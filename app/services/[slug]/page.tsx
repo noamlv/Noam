@@ -55,7 +55,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             <div className="border-l border-border pl-6">
               <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Punto de partida</p>
               <p className="mt-3 text-sm leading-6 text-ink/68">{service.timeline}. El alcance final depende de fuentes, cobertura territorial y trabajo de campo.</p>
-              <Button href={`/contact?interest=${slug}`} className="mt-6 rounded-full">Solicitar alcance</Button>
+              <Button href={`/contact?interest=${service.inquiry.interest}&from=/services/${slug}`} className="mt-6 rounded-full">{service.inquiry.label}</Button>
             </div>
           </div>
           <figure className="group relative mt-12 overflow-hidden rounded-[1.25rem] border border-ink/10 shadow-visual md:mt-16">

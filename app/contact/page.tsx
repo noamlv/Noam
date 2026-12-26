@@ -25,7 +25,7 @@ import { siteConfig } from "@/lib/site-config";
 
 export const metadata = buildMetadata({
   title: "Contacto",
-  description: "Cuéntanos qué decisión, estudio o sistema necesita tu organización.",
+  description: "Solicita una reunión, una cotización o una demostración de un tablero de seguimiento.",
   path: "/contact"
 });
 
@@ -54,8 +54,9 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
   const defaultTimeline = scopeRecommendation?.timeline ?? "to-define";
   const originPath = contextualInquiry?.sourcePath ?? safeFrom ?? (selectedSolution ? `/solutions/${selectedSolution.slug}` : params.interest === "dataperu" ? "/dataperu" : params.interest === "electoral" ? "/electoral" : "/contact");
   const emailSubject = encodeURIComponent(contextualInquiry ? `Consulta: ${contextualInquiry.title} en ${contextualInquiry.territory}` : selectedInterestTitle ? `Consulta: ${selectedInterestTitle}` : "Consulta para NOAM");
-  const emailBody = encodeURIComponent(buildDirectEmailBody({ topic: selectedInterestTitle, territory: defaultTerritory, context: defaultMessage }));
-  const directContactContext = contextualInquiry ? `${contextualInquiry.title.toLowerCase()} en ${contextualInquiry.territory}` : selectedInterestTitle ?? "una posible consultoría";
+  const topic = selectedInterest && "topic" in selectedInterest ? selectedInterest.topic : selectedInterestTitle;
+  const emailBody = encodeURIComponent(buildDirectEmailBody({ topic, territory: defaultTerritory, context: defaultMessage }));
+  const directContactContext = contextualInquiry ? `${contextualInquiry.title.toLowerCase()} en ${contextualInquiry.territory}` : topic ?? "una posible consultoría";
 
   return (
     <>
@@ -66,25 +67,24 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             <div className="lg:sticky lg:top-28 lg:self-start">
               <Eyebrow className="text-rust">Contacto</Eyebrow>
               <Heading as="h1" size="display" className="max-w-[11ch]">Conversemos</Heading>
-              <p className="mt-6 max-w-xl text-base leading-8 text-ink/68">Cuéntanos qué necesitas y en qué podemos ayudarte.</p>
+              <p className="mt-6 max-w-xl text-base leading-8 text-ink/68">Cuéntanos qué quieres resolver, para quién y en qué plazo.</p>
 
               {selectedInterestTitle && params.interest ? (
                 <div className="mt-8 rounded-md border border-rust/25 bg-rust/[0.045] p-5">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-rust">Tema seleccionado</p>
                   <p className="mt-3 text-lg font-medium tracking-[-0.02em] text-ink">{selectedInterestTitle}</p>
-                  <p className="mt-2 text-xs leading-5 text-ink/60">{runtimeCapabilities.leadIntake ? "Puedes cambiarla dentro del formulario si el desafío es distinto." : "La incluiremos como contexto inicial en el canal que elijas."}</p>
                 </div>
               ) : null}
               {municipalityInquiry ? <div className="mt-4 rounded-md border border-border bg-panel p-5"><p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-muted">Señal municipal seleccionada</p><p className="mt-2 text-sm font-medium text-ink">{municipalityInquiry.title}</p><p className="mt-1 text-xs leading-5 text-muted">{municipalityInquiry.territory} · lectura descriptiva que requiere validación.</p></div> : null}
               {departmentInquiry ? <div className="mt-4 rounded-md border border-border bg-panel p-5"><p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-muted">{departmentInquiry.kindLabel} seleccionada</p><p className="mt-2 text-sm font-medium text-ink">{departmentInquiry.title}</p><p className="mt-1 text-xs leading-5 text-muted">{departmentInquiry.territory} · síntesis preliminar que requiere validación local.</p></div> : null}
 
               <div className="mt-9 border-t border-border pt-7">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Qué ocurre después</p>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Cómo empezamos</p>
                 <ol className="mt-5 space-y-4">
                   {[
-                    "Leemos tu consulta.",
-                    "Te contactamos para conocer mejor el problema.",
-                    "Si podemos ayudarte, acordamos cómo empezar."
+                    "Revisamos tu solicitud.",
+                    "Te contactamos para precisar qué necesitas.",
+                    "Si decides avanzar, definimos los entregables, el plazo y el costo."
                   ].map((item, index) => (
                     <li key={item} className="grid grid-cols-[28px_1fr] gap-3 text-sm leading-6 text-ink/68"><span className="font-mono text-[10px] text-rust">0{index + 1}</span>{item}</li>
                   ))}
@@ -92,9 +92,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               </div>
 
               {runtimeCapabilities.leadIntake ? <div className="mt-8 rounded-[1rem] border border-[#15211d]/12 bg-[#15211d] p-5 text-white shadow-subtle">
-                <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#d9a48f]">Respuesta directa</p>
                 <p className="mt-3 text-lg font-medium tracking-[-0.025em]">¿Prefieres WhatsApp?</p>
-                <p className="mt-2 text-xs leading-5 text-white/58">Escríbenos con un mensaje prellenado según la página desde la que llegaste.</p>
                 <WhatsAppLink context={directContactContext} analyticsTarget="contact:whatsapp" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-medium text-ink transition-transform hover:-translate-y-px">
                   {siteConfig.phone}
                 </WhatsAppLink>
@@ -106,13 +104,10 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 <div className="rounded-[1.25rem] border border-border bg-panel p-6 shadow-subtle md:p-8">
                   <Eyebrow>Escríbenos</Eyebrow>
                   <Heading size="lg" className="max-w-[18ch]">Por correo o WhatsApp</Heading>
-                  <p className="mt-5 max-w-2xl text-sm leading-7 text-ink/65">
-                    Elige cómo prefieres conversar con nosotros.
-                  </p>
                   <div className="mt-7 grid gap-3 sm:grid-cols-2">
                     <a href={`mailto:${siteConfig.email}?subject=${emailSubject}&body=${emailBody}`} className="group rounded-md border border-border bg-canvas p-5 transition-all hover:-translate-y-0.5 hover:border-border-strong hover:shadow-subtle">
                       <Mail className="h-4 w-4 text-rust" aria-hidden />
-                      <span className="mt-5 block text-lg font-medium tracking-[-0.025em] text-ink">Escribir por email</span>
+                      <span className="mt-5 block text-lg font-medium tracking-[-0.025em] text-ink">Enviar un correo</span>
                       <span className="mt-2 block text-xs text-muted">{siteConfig.email}</span>
                     </a>
                     <WhatsAppLink context={directContactContext} analyticsTarget="contact:direct-whatsapp" className="group rounded-md border border-border bg-canvas p-5 transition-all hover:-translate-y-0.5 hover:border-border-strong hover:shadow-subtle">
@@ -154,8 +149,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
                 <fieldset className="mt-9">
                   <legend className="w-full border-b border-border pb-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">03 · Encargo</legend>
-                  <label className="mt-5 block text-sm font-medium text-ink">¿En qué podemos ayudar? *<span className="relative block"><select name="interest" required defaultValue={defaultInterest} className={`${fieldClass} appearance-none pr-10`}><optgroup label="Soluciones">{solutionInterestOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</optgroup><optgroup label="Otros puntos de entrada">{generalInterestOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</optgroup></select><ArrowDown className="pointer-events-none absolute bottom-4 right-4 h-3.5 w-3.5 text-muted" aria-hidden /></span></label>
-                  <label className="mt-5 block text-sm font-medium text-ink">Contexto y objetivo *<textarea name="message" rows={7} required minLength={10} maxLength={5000} defaultValue={defaultMessage} placeholder="¿Qué necesitan decidir, comprender o construir? ¿Existe un hito o restricción importante?" className={fieldClass} /></label>
+                  <label className="mt-5 block text-sm font-medium text-ink">¿En qué podemos ayudar? *<span className="relative block"><select name="interest" required defaultValue={defaultInterest} className={`${fieldClass} appearance-none pr-10`}><optgroup label="Soluciones">{solutionInterestOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</optgroup><optgroup label="Otras consultas">{generalInterestOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</optgroup></select><ArrowDown className="pointer-events-none absolute bottom-4 right-4 h-3.5 w-3.5 text-muted" aria-hidden /></span></label>
+                  <label className="mt-5 block text-sm font-medium text-ink">Tu consulta *<textarea name="message" rows={7} required minLength={10} maxLength={5000} defaultValue={defaultMessage} placeholder="Ejemplo: queremos saber qué distritos necesitan más puntos de atención antes de preparar el presupuesto." className={fieldClass} /></label>
                 </fieldset>
 
                 <details className="group mt-7 rounded-sm border border-border bg-canvas" open={Boolean(defaultTerritory || scopeInput || params.error === "validation")}>

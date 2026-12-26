@@ -4,6 +4,7 @@ export type ServiceLine = {
   title: string;
   shortTitle: string;
   promise: string;
+  inquiry: { interest: string; label: string };
   description: string;
   outcomes: string[];
   deliverables: string[];
@@ -18,21 +19,20 @@ export const serviceLines: ServiceLine[] = [
     number: "01",
     title: "Estudios, diagnósticos y evaluación",
     shortTitle: "Entender y priorizar",
-    promise: "Comprender problemas, medir resultados y definir prioridades.",
+    promise: "Identifica a quién no llega un programa y qué cambios conviene probar.",
+    inquiry: { interest: "cotizar-estudio", label: "Cotizar un estudio" },
     description:
-      "Estudiamos problemas de una localidad u organización y evaluamos programas, mercados e inversiones. El alcance puede ir desde un diagnóstico rápido hasta una evaluación completa.",
+      "Combinamos registros, encuestas y entrevistas para comparar la situación inicial con los resultados de tu programa.",
     outcomes: [
-      "Una explicación del problema y sus causas",
-      "Datos que ayuden a elegir qué atender primero",
-      "Argumentos para explicar las decisiones al equipo o directorio",
-      "Un plan de trabajo con responsables y plazos"
+      "Diferencias entre los grupos atendidos",
+      "Barreras de acceso al servicio",
+      "Recomendaciones para ajustar el programa"
     ],
     deliverables: [
-      "Diagnóstico territorial o institucional",
-      "Medición inicial e indicadores para seguir los cambios",
-      "Encuesta o estudio de opinión",
-      "Evaluación de programa o proyecto",
-      "Resumen ejecutivo y plan de trabajo"
+      "Diagnóstico con prioridades por territorio",
+      "Línea de base con indicadores de seguimiento",
+      "Evaluación con recomendaciones y plan de trabajo",
+      "Encuesta o estudio de opinión"
     ],
     timeline: "Desde 3 semanas",
     image: "/images/noam-field-research.jpg",
@@ -43,21 +43,20 @@ export const serviceLines: ServiceLine[] = [
     number: "02",
     title: "Observatorios y sistemas de decisión",
     shortTitle: "Monitorear y actuar",
-    promise: "Monitorear indicadores, proyectos, presupuesto y servicios.",
+    promise: "Compara el gasto y el avance de tus proyectos en un solo tablero.",
+    inquiry: { interest: "demo-observatorio", label: "Solicitar una demostración" },
     description:
-      "Reunimos datos de distintas fuentes en tableros y reportes para consultar indicadores, seguir proyectos y revisar el uso del presupuesto.",
+      "Integramos tus registros con datos públicos y acordamos con tu equipo qué cambios deben generar una alerta.",
     outcomes: [
-      "Los indicadores que necesita el equipo, reunidos en un solo lugar",
-      "Alertas tempranas para intervenir a tiempo",
-      "Seguimiento visible de compromisos y resultados",
-      "Menos trabajo manual para producir reportes"
+      "Proyectos con retrasos o gastos por revisar",
+      "Diferencias de cobertura entre zonas",
+      "Compromisos pendientes de cada área"
     ],
     deliverables: [
-      "Tablero de indicadores para la dirección",
-      "Observatorio temático o territorial",
-      "Mapa interactivo con datos por ubicación",
-      "Sistema de alertas y reportes",
-      "Proceso de actualización, catálogo de datos y definición de cada campo"
+      "Tablero de indicadores y alertas",
+      "Mapa interactivo de proyectos o servicios",
+      "Reportes para las reuniones de seguimiento",
+      "Guía para actualizar y verificar los datos"
     ],
     timeline: "Desde 4 semanas",
     image: "/images/noam-decision-room.jpg",
@@ -68,21 +67,19 @@ export const serviceLines: ServiceLine[] = [
     number: "03",
     title: "IA y transformación de la gestión",
     shortTitle: "Mejorar procesos",
-    promise: "Mejorar procesos con datos, automatización e inteligencia artificial (IA) bajo supervisión.",
+    promise: "Prueba qué tareas puedes automatizar sin perder la revisión humana.",
+    inquiry: { interest: "piloto-ia", label: "Consultar por un piloto de IA" },
     description:
-      "Revisamos cómo trabaja el equipo y qué necesita mejorar. Elegimos usos viables, definimos controles de riesgo y probamos un piloto que el equipo pueda operar.",
+      "Elegimos una tarea, como clasificar expedientes. Comparamos tiempos y errores con el proceso actual antes de recomendar una inversión.",
     outcomes: [
-      "Usos elegidos según su utilidad y la posibilidad de implementarlos",
-      "Menos tiempo en tareas documentales repetitivas",
-      "Controles claros para datos, riesgos y supervisión",
-      "Una prueba con resultados medibles antes de ampliar la inversión"
+      "Tareas en las que la IA resulta útil",
+      "Errores que requieren revisión humana",
+      "Criterios para ampliar o descartar el piloto"
     ],
     deliverables: [
-      "Revisión de los datos y recursos disponibles para comenzar",
-      "Lista de usos propuestos y sus prioridades",
-      "Reglas, responsables y controles de riesgo",
-      "Piloto funcional de IA o automatización",
-      "Plan para incorporar la herramienta y medir su uso"
+      "Piloto aplicado a un proceso de tu equipo",
+      "Protocolo de revisión y manejo de datos",
+      "Informe de resultados y próximos pasos"
     ],
     timeline: "Desde 3 semanas",
     image: "/images/noam-ai-oversight.jpg",
@@ -154,26 +151,26 @@ export const publicInstitutionTypes = [
   {
     slug: "municipalidades-distritales",
     label: "Municipalidades distritales",
-    description: "Estudios y herramientas para equipos pequeños que necesitan elegir prioridades y organizar inversiones y servicios.",
-    entry: "Perfil territorial, diagnóstico rápido o tablero de gestión"
+    description: "Prioriza los barrios con menor acceso a servicios y define qué puedes atender con tu presupuesto.",
+    entry: "Mapa de brechas y lista de inversiones prioritarias"
   },
   {
     slug: "municipalidades-provinciales",
     label: "Municipalidades provinciales",
-    description: "Analizamos los distritos, sus conexiones, servicios e inversiones para coordinar el trabajo de la provincia.",
-    entry: "Agenda provincial, observatorio o sistema de seguimiento"
+    description: "Compara las necesidades de tus distritos y coordina las inversiones que benefician a más de uno.",
+    entry: "Agenda provincial con proyectos y responsables"
   },
   {
     slug: "gobiernos-regionales",
     label: "Gobiernos regionales",
-    description: "Datos para coordinar políticas y proyectos entre unidades ejecutoras, y atender diferencias en el acceso a servicios entre provincias y sectores.",
-    entry: "Diagnóstico regional, cartera priorizada u observatorio"
+    description: "Identifica qué proyectos se retrasan y dónde persisten las mayores diferencias de cobertura.",
+    entry: "Tablero de inversión y servicios por provincia"
   },
   {
     slug: "entidades-nacionales",
     label: "Entidades y programas nacionales",
-    description: "Sistemas y estudios para revisar cómo se implementa un programa, a quiénes llega y qué resultados tiene en distintos territorios.",
-    entry: "Monitoreo territorial, evaluación o analítica de programas"
+    description: "Compara a quiénes llega un programa y qué resultados obtiene en cada región.",
+    entry: "Evaluación del programa con recomendaciones por territorio"
   }
 ] as const;
 
@@ -190,37 +187,37 @@ export const privateIndustries = [
   {
     slug: "infraestructura-construccion",
     title: "Infraestructura y construcción",
-    description: "Estudiamos dónde ubicar un proyecto, qué inversión pública se relaciona con él y qué instituciones intervienen, y seguimos su entorno local.",
+    description: "Compara ubicaciones, obras públicas cercanas y entidades que intervienen en cada proyecto.",
     decisions: ["Priorizar territorios", "Monitorear proyectos", "Anticipar restricciones"]
   },
   {
     slug: "energia-mineria",
     title: "Energía, minería y recursos",
-    description: "Estudiamos las zonas de operación, las personas e instituciones involucradas, los compromisos y los riesgos.",
+    description: "Ubica comunidades e instituciones de la zona y revisa qué compromisos siguen pendientes.",
     decisions: ["Comprender el entorno", "Seguir riesgos", "Revisar compromisos"]
   },
   {
     slug: "servicios-publicos",
     title: "Servicios públicos y saneamiento",
-    description: "Revisamos a quién llega el servicio, cómo lo viven los usuarios, qué falta cubrir y cómo funcionan las inversiones y la operación en cada lugar.",
+    description: "Contrasta la cobertura de la red con la experiencia de los usuarios para orientar las mejoras.",
     decisions: ["Diagnosticar cobertura", "Escuchar usuarios", "Seguir desempeño"]
   },
   {
     slug: "comercio-expansion",
     title: "Comercio y expansión territorial",
-    description: "Comparamos posibles ubicaciones según la demanda, el acceso, la competencia y las condiciones institucionales.",
+    description: "Compara demanda, competencia y accesos antes de abrir un local o entrar en otra ciudad.",
     decisions: ["Seleccionar ciudades", "Segmentar mercados", "Validar expansión"]
   },
   {
     slug: "agroindustria",
     title: "Agroindustria y cadenas productivas",
-    description: "Estudiamos las conexiones entre productores, la infraestructura disponible, los riesgos climáticos y las capacidades de las entidades locales.",
+    description: "Identifica dónde se interrumpe el traslado de productos y qué zonas están más expuestas a riesgos climáticos.",
     decisions: ["Mapear cadenas", "Priorizar zonas", "Evaluar riesgos"]
   },
   {
     slug: "desarrollo-impacto",
     title: "Cooperación, fundaciones e impacto",
-    description: "Medimos la situación inicial y apoyamos el diseño, seguimiento y evaluación de iniciativas junto al Estado y las comunidades.",
+    description: "Define una línea de base y mide qué cambió para las comunidades que participan en tu programa.",
     decisions: ["Diseñar intervenciones", "Medir resultados", "Comunicar impacto"]
   }
 ] as const;
@@ -250,28 +247,28 @@ export const deliverySteps = [
   {
     number: "01",
     title: "Definir la decisión",
-    description: "Acordamos la pregunta, los usuarios, el resultado esperado y los límites del encargo."
+    description: "Acordamos qué decisión debes tomar, qué necesitas recibir y en qué plazo."
   },
   {
     number: "02",
     title: "Reunir y analizar la información",
-    description: "Integramos fuentes públicas, datos institucionales, trabajo de campo y conocimiento experto."
+    description: "Revisamos tus registros y las fuentes públicas. Si falta información, diseñamos encuestas o entrevistas."
   },
   {
     number: "03",
     title: "Entregar el estudio o la herramienta",
-    description: "Preparamos un informe, tablero, mapa, sistema o protocolo que el equipo pueda usar."
+    description: "Presentamos los hallazgos y las opciones de acción en un informe, un mapa o un tablero."
   },
   {
     number: "04",
     title: "Acompañar al equipo",
-    description: "Enseñamos a usar lo entregado, revisamos su uso y hacemos ajustes con el equipo responsable."
+    description: "Trabajamos con tu equipo en un caso propio para que pueda interpretar los resultados y aplicar las recomendaciones."
   }
 ];
 
 export const evidencePrinciples = [
-  "Indicamos las fuentes y los supuestos del análisis",
-  "Elegimos métodos adecuados a la pregunta",
-  "Documentamos de dónde viene cada dato y cómo se obtiene cada resultado",
-  "Presentamos los resultados para que puedan entenderse sin conocimientos técnicos"
+  "Citamos las fuentes y el periodo de los datos",
+  "Explicamos cómo calculamos cada indicador",
+  "Distinguimos los hallazgos de las hipótesis por comprobar",
+  "Señalamos qué conclusiones permiten los datos y cuáles no"
 ];

@@ -6,50 +6,58 @@ import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Electoral",
-  description: "Datos, propuestas, territorio y transición para comprender las ERM 2026 y preparar mejores decisiones públicas.",
+  description: "Compara los planes de gobierno con las necesidades de tu municipio o región y organiza las prioridades de los primeros 100 días.",
   path: "/electoral"
 });
 
 const audiences = [
   {
-    icon: UsersRound,
-    label: "Ciudadanía",
-    question: "¿Quién compite y qué propone en mi territorio?",
-    answer: "Planes comparables, contexto territorial y acceso directo a las fuentes oficiales."
-  },
-  {
-    icon: Newspaper,
-    label: "Medios y análisis",
-    question: "¿Qué cambió y dónde está la historia relevante?",
-    answer: "Evidencia trazable para investigar candidaturas, propuestas, opinión pública y gestión."
+    icon: Route,
+    label: "Gobiernos regionales y municipales",
+    question: "¿Qué atender en los primeros 100 días?",
+    answer: "Revisamos las obras pendientes, los recursos disponibles y los compromisos de gestión. Recibes una agenda con plazos y responsables.",
+    href: "/contact?interest=transicion&from=/electoral",
+    action: "Consultar por un plan de 100 días"
   },
   {
     icon: Building2,
     label: "Empresas y organizaciones",
-    question: "¿Qué implica el cambio político para un territorio o sector?",
-    answer: "Briefings territoriales, escenarios y seguimiento institucional bajo alcance definido."
+    question: "¿Qué proyectos pueden afectar tu operación?",
+    answer: "Preparamos un informe sobre las inversiones y propuestas de las nuevas autoridades en las zonas donde trabajas.",
+    href: "/contact?interest=informe-territorial&from=/electoral",
+    action: "Solicitar un informe territorial"
   },
   {
-    icon: Route,
-    label: "Gobiernos y equipos",
-    question: "¿Cómo convertir compromisos en una gestión operable?",
-    answer: "Diagnóstico, transferencia, prioridades de 100 días e indicadores de seguimiento."
+    icon: UsersRound,
+    label: "Ciudadanía",
+    question: "¿Qué propusieron los partidos?",
+    answer: "Compara los planes de gobierno por tema y consulta los documentos originales.",
+    href: "/electoral/planometro-2026",
+    action: "Comparar propuestas"
+  },
+  {
+    icon: Newspaper,
+    label: "Prensa e investigación",
+    question: "¿Qué muestran las encuestas?",
+    answer: "Revisa los resultados de enero de 2026 por grupo de población y consulta cómo se hizo la encuesta.",
+    href: "/electoral/barometro-enero-2026",
+    action: "Consultar el Barómetro"
   }
 ];
 
 const cycle = [
-  { number: "01", title: "Antes de elegir", text: "Planes de gobierno, perfiles territoriales, opinión pública y comparación de agendas." },
-  { number: "02", title: "Durante la campaña", text: "Lectura de segmentos, territorio, conversación y riesgos con criterios transparentes." },
-  { number: "03", title: "Durante la transición", text: "Diagnóstico de transferencia, cartera priorizada y agenda de los primeros 100 días." },
-  { number: "04", title: "Durante la gestión", text: "Tableros de compromisos, observatorios e indicadores para seguir resultados." }
+  { number: "01", title: "Propuestas", text: "Identifica qué prometió cada organización y a quién beneficiaría." },
+  { number: "02", title: "Presupuesto", text: "Contrasta cada propuesta con los recursos y proyectos de la zona." },
+  { number: "03", title: "Transferencia", text: "Revisa qué obras y servicios requieren atención inmediata." },
+  { number: "04", title: "Gestión", text: "Asigna responsables y fechas para comprobar el avance de cada compromiso." }
 ];
 
 const products = [
-  { icon: BarChart3, title: "Conteo presidencial 2026", label: "Corte histórico", status: "Publicado", description: "Corte parcial del 15 de abril de 2026. Consulta los votos del corte parcial en Perú y en el extranjero.", href: "/analisis/conteo-presidencial-2026", metrics: ["84,720 mesas en la copia", "Corte parcial histórico"] },
-  { icon: FileSearch, title: "Planómetro", label: "Planes de gobierno", status: "Publicado", description: "Extracción y comparación de propuestas por temas, territorios y nivel de concreción.", href: "/electoral/planometro-2026", metrics: ["36 planes", "2,742 propuestas operativas"] },
-  { icon: BarChart3, title: "Barómetro electoral", label: "Opinión pública", status: "Publicado", description: "Lectura analítica de encuestas, segmentos, escenarios y señales de cambio.", href: "/electoral/barometro-enero-2026", metrics: ["1,300 entrevistas", "184 variables"] },
-  { icon: Map, title: "Perfiles territoriales", label: "DataPerú", status: "Publicado", description: "Contexto demográfico, institucional, presupuestal y de inversión para cada municipalidad.", href: "/dataperu/municipios", metrics: ["1,891 municipalidades", "9,429 proyectos visibles"] },
-  { icon: Route, title: "Gobierno desde el día uno", label: "Transición", status: "Servicio", description: "Diagnóstico, prioridades, plan de 100 días y sistema de seguimiento para nuevas gestiones.", href: "/solutions/transferencia-gestion-100-dias", metrics: ["Agenda priorizada", "Sistema de seguimiento"] }
+  { icon: BarChart3, title: "Conteo presidencial 2026", status: "Acceso libre", description: "Compara los votos registrados en el Perú y en el extranjero al 15 de abril de 2026.", href: "/analisis/conteo-presidencial-2026", metrics: ["84,720 mesas", "Conteo parcial"] },
+  { icon: FileSearch, title: "Planómetro", status: "Acceso libre", description: "Distingue las propuestas que fijan una meta de las que solo expresan una intención.", href: "/electoral/planometro-2026", metrics: ["36 planes", "2,742 propuestas operativas"] },
+  { icon: BarChart3, title: "Barómetro electoral", status: "Acceso libre", description: "Compara las respuestas de distintos grupos en la encuesta de enero de 2026.", href: "/electoral/barometro-enero-2026", metrics: ["1,300 entrevistas", "184 variables"] },
+  { icon: Map, title: "Perfiles territoriales", status: "Acceso libre", description: "Revisa la población, el presupuesto y las inversiones de cada municipio.", href: "/dataperu/municipios", metrics: ["1,891 municipalidades", "9,429 proyectos"] },
+  { icon: Route, title: "Gobierno desde el día uno", status: "Servicio", description: "Prepara la transferencia de gestión y organiza el trabajo de los primeros 100 días.", href: "/solutions/transferencia-gestion-100-dias", metrics: ["Agenda priorizada", "Sistema de seguimiento"] }
 ];
 
 
@@ -61,12 +69,11 @@ export default function ElectoralPage() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[1fr_0.42fr] lg:items-end">
             <div>
-              <Eyebrow className="text-rust">Elecciones · Territorio · Gobierno</Eyebrow>
               <Heading as="h1" size="display" className="max-w-[15ch]">Análisis electoral y planes de gobierno</Heading>
             </div>
             <div>
-              <p className="text-sm leading-7 text-ink/68 md:text-base">Consulta planes de gobierno y análisis de encuestas, con sus fuentes y fechas. También encontrarás datos territoriales para preparar y seguir la gestión pública.</p>
-              <div className="mt-7 flex flex-wrap gap-3"><Button href="/electoral/erm-2026" className="rounded-full">Ver ERM 2026</Button><Button href="/electoral/planometro-2026" variant="ghost">Explorar Planómetro</Button></div>
+              <p className="text-sm leading-7 text-ink/68 md:text-base">Contrasta las propuestas con el presupuesto y los proyectos de tu municipio o región. Consulta los planes y las encuestas de 2026 con sus fuentes y fechas.</p>
+              <div className="mt-7 flex flex-wrap gap-3"><Button href="/electoral/erm-2026" className="rounded-full">Ver la agenda regional y municipal</Button><Button href="/electoral/planometro-2026" variant="ghost">Explorar Planómetro</Button></div>
             </div>
           </div>
         </Container>
@@ -81,20 +88,17 @@ export default function ElectoralPage() {
             </div>
             <div>
               <Eyebrow>Especial ERM 2026</Eyebrow>
-              <h2 className="mt-2 text-2xl font-medium tracking-[-0.035em] text-ink md:text-3xl">Preparación de la nueva gestión</h2>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-ink/62">Una ruta para transformar evidencia territorial y compromisos en prioridades, responsables y seguimiento.</p>
+              <h2 className="mt-2 text-2xl font-medium tracking-[-0.035em] text-ink md:text-3xl">Prioridades de la nueva gestión</h2>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-ink/62">Identifica qué servicios deben continuar, qué obras revisar y qué compromisos pueden cumplirse en los primeros meses.</p>
             </div>
-            <span className="inline-flex items-center gap-2 text-sm font-medium text-ink">Conocer la propuesta</span>
+            <span className="inline-flex items-center gap-2 text-sm font-medium text-ink">Consultar la agenda</span>
           </NextLink>
         </Container>
       </section>
 
       <Section>
         <Container>
-          <div className="grid gap-8 md:grid-cols-[0.48fr_1fr] md:items-end">
-            <div><Eyebrow>Según tu interés</Eyebrow><Heading size="xl">Qué puedes consultar según tu interés</Heading></div>
-            <p className="max-w-2xl text-sm leading-7 text-ink/65 md:justify-self-end">Elige el contenido según lo que necesitas conocer. Revisa la fecha y la metodología: los análisis publicados no son un seguimiento electoral en tiempo real.</p>
-          </div>
+          <Heading size="xl">Servicios y consultas abiertas</Heading>
           <div className="mt-12 grid gap-px overflow-hidden rounded-md border border-border bg-border md:grid-cols-2">
             {audiences.map((audience) => {
               const Icon = audience.icon;
@@ -103,6 +107,7 @@ export default function ElectoralPage() {
                   <div className="flex items-center justify-between gap-4"><Icon className="h-5 w-5 text-rust" aria-hidden /><span className="text-[9px] font-semibold uppercase tracking-[0.15em] text-muted">{audience.label}</span></div>
                   <h2 className="mt-10 max-w-lg text-2xl font-medium leading-tight tracking-[-0.035em] text-ink">{audience.question}</h2>
                   <p className="mt-4 max-w-xl text-sm leading-6 text-ink/62">{audience.answer}</p>
+                  <NextLink href={audience.href} prefetch={false} className="mt-5 inline-block text-sm font-medium text-rust underline underline-offset-4">{audience.action}</NextLink>
                 </article>
               );
             })}
@@ -127,15 +132,15 @@ export default function ElectoralPage() {
       <Section>
         <Container>
           <div className="grid gap-8 md:grid-cols-[0.55fr_1fr] md:items-end">
-            <div><Eyebrow>Productos y servicios</Eyebrow><Heading size="xl">Análisis disponibles y apoyo a la gestión</Heading></div>
-            <p className="text-sm leading-7 text-ink/65">Los productos públicos informan a ciudadanía, medios y equipos técnicos. Los encargos privados o institucionales tienen reglas de independencia, confidencialidad y uso responsable de datos.</p>
+            <div><Heading size="xl">Análisis y herramientas</Heading></div>
+            <p className="text-sm leading-7 text-ink/65">Los análisis electorales son de consulta libre. Si tu equipo necesita preparar la transferencia, puedes solicitar un plan de trabajo.</p>
           </div>
           <div className="mt-12 grid gap-4 md:grid-cols-2">
             {products.map((product) => {
               const Icon = product.icon;
               return (
                 <NextLink key={product.title} href={product.href} className="group rounded-md border border-border bg-panel p-6 transition-all hover:-translate-y-0.5 hover:border-border-strong">
-                  <div className="flex items-start justify-between"><Icon className="h-5 w-5 text-rust" /><div className="flex gap-2"><Badge>{product.label}</Badge><Badge>{product.status}</Badge></div></div>
+                  <div className="flex items-start justify-between"><Icon className="h-5 w-5 text-rust" /><div className="flex gap-2"><Badge>{product.status}</Badge></div></div>
                   <h2 className="mt-10 text-2xl font-medium tracking-[-0.03em] text-ink">{product.title}</h2>
                   <p className="mt-3 max-w-xl text-sm leading-6 text-ink/65">{product.description}</p>
                   <div className="mt-6 flex flex-wrap gap-2">{product.metrics.map((metric) => <span key={metric} className="rounded-full border border-border bg-canvas px-3 py-1.5 text-[10px] font-medium text-ink/65">{metric}</span>)}</div>
@@ -153,8 +158,8 @@ export default function ElectoralPage() {
         <Container>
           <div className="rounded-[1.5rem] bg-rust px-7 py-12 text-white md:px-12 md:py-16">
             <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
-              <div><Eyebrow className="text-white/58">Análisis a medida</Eyebrow><h2 className="mt-4 max-w-3xl text-3xl font-medium leading-tight tracking-[-0.045em] md:text-5xl">¿Necesitas un análisis de tu región o municipio?</h2></div>
-              <Button href="/contact?interest=electoral&from=/electoral" analyticsEvent="cta_click" analyticsTarget="electoral:final-contact" variant="secondary" className="rounded-full border-white bg-white px-6 text-ink">Conversar sobre una necesidad</Button>
+              <div><h2 className="mt-4 max-w-3xl text-3xl font-medium leading-tight tracking-[-0.045em] md:text-5xl">¿Necesitas un análisis de tu región o municipio?</h2></div>
+              <Button href="/contact?interest=electoral&from=/electoral" analyticsEvent="cta_click" analyticsTarget="electoral:final-contact" variant="secondary" className="rounded-full border-white bg-white px-6 text-ink">Solicitar un análisis</Button>
             </div>
           </div>
         </Container>

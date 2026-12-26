@@ -13,39 +13,39 @@ import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Soluciones para decidir mejor",
   description:
-    "Datos, información y conocimiento para resolver problemas. Explora estudios, indicadores municipales y análisis de inversión pública en el Perú.",
+    "Estudios, evaluaciones y tableros de seguimiento para gobiernos y empresas. Consulta datos sobre municipios e inversión pública en el Perú.",
   path: "/",
   languages: { es: "/", en: "/en" }
 });
 
 const entryPoints = [
   {
-    title: "Servicios para gobiernos",
-    description: "Diagnósticos y evaluaciones para entidades nacionales, regionales y municipales.",
+    title: "Gobiernos y cooperación",
+    description: "Identifica brechas en los servicios y evalúa los resultados de tus programas.",
     href: "/sectors/public-sector"
   },
   {
-    title: "Servicios para empresas",
-    description: "Estudios para conocer mercados, instituciones y las zonas donde opera una empresa.",
+    title: "Empresas y gremios",
+    description: "Compara mercados y riesgos antes de elegir dónde invertir.",
     href: "/sectors/companies"
   },
   {
-    title: "Explorar datos y análisis del Perú",
+    title: "Datos abiertos del Perú",
     description: "Perfiles municipales, mapas e indicadores de acceso público.",
     href: "/dataperu"
   }
 ];
 
 const exploreLinks = [
-  { title: "Problemas por departamento", description: "Qué afecta a la población y qué falta atender", href: "/dataperu/agendas-territoriales" },
-  { title: "Presupuesto municipal", description: "Consulta recursos y ejecución del gasto", href: "/dataperu/municipios" },
-  { title: "Proyectos de inversión", description: "Revisa montos y avance financiero", href: "/dataperu/inversiones" },
-  { title: "Análisis por tema", description: "Explora datos, gráficos y resultados", href: "/dataperu/analisis" }
+  { title: "Problemas por departamento", description: "A quiénes afectan y dónde se concentran", href: "/dataperu/agendas-territoriales" },
+  { title: "Presupuesto municipal", description: "Cuánto se presupuestó y cuánto se gastó", href: "/dataperu/municipios" },
+  { title: "Proyectos de inversión", description: "Montos y avance del gasto por proyecto", href: "/dataperu/inversiones" },
+  { title: "Análisis por tema", description: "Residuos, planificación, discapacidad y deporte", href: "/dataperu/analisis" }
 ];
 
 const publications = [
   { title: "DataPerú", description: "Consulta información de municipios, departamentos, presupuesto y servicios públicos.", href: "/dataperu" },
-  { title: "Barómetro ciudadano", description: "Conoce qué dicen las encuestas y cómo interpretar sus resultados. Consulta el análisis de enero de 2026.", href: "/barometro-ciudadano" },
+  { title: "Barómetro ciudadano", description: "Resultados de la encuesta de IMASEN de enero de 2026 y cómo interpretarlos.", href: "/barometro-ciudadano" },
   { title: "Análisis por tema", description: "Revisa nuestros análisis de residuos, planeamiento territorial, discapacidad y deporte.", href: "/dataperu/analisis" }
 ];
 
@@ -71,11 +71,14 @@ export default async function HomePage() {
             </Heading>
             <div className="reveal reveal-delay-2 lg:pb-2">
               <p className="max-w-[32ch] text-balance text-lg leading-relaxed text-ink/80">
-                Datos, información y conocimiento para resolver problemas
+                Ayudamos a gobiernos y empresas a decidir dónde invertir y a medir los resultados de sus proyectos.
               </p>
               <Button href="/dataperu/analisis" analyticsEvent="cta_click" analyticsTarget="home:topics" className="mt-6 rounded-full px-6">
                 Consulta nuestros análisis
               </Button>
+              <NextLink href="/contact?interest=reunion&from=/" prefetch={false} data-analytics-event="cta_click" data-analytics-target="home:meeting" className="mt-2 block w-fit py-2 text-sm font-medium underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
+                Solicitar una reunión
+              </NextLink>
             </div>
           </div>
 
@@ -91,6 +94,10 @@ export default async function HomePage() {
               </NextLink>
             ))}
           </div>
+          <div className="mt-6 flex flex-wrap items-baseline justify-between gap-3 text-sm leading-6">
+            <p>También diseñamos tableros para seguir el presupuesto y los proyectos de tu organización.</p>
+            <NextLink href="/contact?interest=demo-observatorio&from=/" prefetch={false} className={styles.link}>Solicitar una demostración</NextLink>
+          </div>
         </Container>
       </section>
 
@@ -100,7 +107,7 @@ export default async function HomePage() {
             <div className="relative overflow-hidden rounded-[1.25rem] bg-[#15211d] p-7 text-white md:p-10">
               <div className="relative flex h-full flex-col">
                 <h2 className="max-w-[14ch] text-4xl font-medium leading-[1.02] tracking-[-0.05em] md:text-5xl">Agenda de gestión 2026</h2>
-                <p className="mt-6 max-w-xl text-sm leading-7 text-white/62">Prioridades locales para la nueva gestión regional y municipal.</p>
+                <p className="mt-6 max-w-xl text-sm leading-7 text-white/62">Revisa qué obras siguen pendientes y qué servicios priorizar en los primeros 100 días.</p>
                 <div className="mt-auto flex flex-wrap gap-3 pt-10">
                   <Button href="/electoral/erm-2026" analyticsEvent="cta_click" analyticsTarget="home:erm-2026" variant="secondary" className="rounded-full border-white bg-white text-ink">Consultar la agenda</Button>
                 </div>
@@ -114,8 +121,8 @@ export default async function HomePage() {
       <Section>
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <Heading size="xl">Nuestra experiencia</Heading>
-            <Button href="/cases" variant="ghost" className="gap-2">Ver experiencias</Button>
+            <Heading size="xl">Proyectos con instituciones públicas</Heading>
+            <Button href="/cases" variant="ghost" className="gap-2">Ver todos los casos</Button>
           </div>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {institutionalCases.map((item) => (
@@ -161,7 +168,7 @@ export default async function HomePage() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.48fr_1fr] lg:gap-20">
             <div>
-              <Heading size="xl">¿Qué buscas?</Heading>
+              <Heading size="xl">Para quién trabajamos</Heading>
             </div>
             <div className="divide-y divide-border border-y border-border">
               {entryPoints.map((entry) => (
@@ -177,7 +184,10 @@ export default async function HomePage() {
 
       <Section id="servicios" className="border-y border-border bg-panel/45">
         <Container>
-          <Heading size="xl">Estudios, seguimiento y mejora de procesos</Heading>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <Heading size="xl">Nuestros servicios</Heading>
+            <Button href="/solutions" variant="ghost">Ver opciones de trabajo</Button>
+          </div>
           <ul className="mt-8 grid gap-6 md:grid-cols-3 md:gap-8">
             {serviceLines.map((service) => (
               <li key={service.slug} className="border-t border-rust">
@@ -197,7 +207,7 @@ export default async function HomePage() {
             <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full border-[56px] border-white/10" />
             <div className="relative grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
               <div><h2 className="max-w-3xl text-3xl font-medium leading-tight tracking-[-0.045em] md:text-5xl">Cuéntanos qué necesitas estudiar o mejorar</h2></div>
-              <div className="flex flex-wrap gap-3"><Button href="/solutions" variant="ghost" className="!text-white/90 hover:!text-white">Ver opciones de trabajo</Button><Button href="/diagnostico" variant="ghost" className="!text-white/90 hover:!text-white">Describir mi consulta</Button><Button href="/contact" analyticsEvent="cta_click" analyticsTarget="home:final-contact" variant="secondary" className="rounded-full border-white bg-white px-6 text-ink">Contactar a NOAM</Button></div>
+              <div className="flex flex-wrap gap-3"><Button href="/diagnostico" variant="ghost" className="!text-white/90 hover:!text-white">Describir mi consulta</Button><Button href="/contact?interest=reunion&from=/" analyticsEvent="cta_click" analyticsTarget="home:final-contact" variant="secondary" className="rounded-full border-white bg-white px-6 text-ink">Solicitar una reunión</Button></div>
             </div>
           </div>
         </Container>

@@ -39,7 +39,7 @@ export function SiteFooter() {
         <div className="grid gap-12 border-b border-white/15 pb-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_0.8fr_0.7fr] md:pb-20">
           <div>
             <p className="max-w-lg text-balance text-2xl leading-tight tracking-[-0.035em] text-white/92 md:text-3xl">
-              Soluciones para decidir mejor
+              Estudios, tableros de datos e IA para gobiernos y empresas
             </p>
             <a href={`mailto:${siteConfig.email}`} className="mt-8 inline-flex items-center gap-2 text-sm text-white/65 transition-colors hover:text-white">
               {siteConfig.email}
@@ -86,9 +86,9 @@ export function SiteFooter() {
         <div className="flex flex-col gap-5 pt-7 text-xs text-white/55 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-3">
             <NextLink href="/" aria-label="NOAM, inicio" className="inline-flex min-h-11 items-center">
-              <NoamLogo className="noam-logo--dark noam-logo--footer" aria-hidden="true" />
+              <NoamLogo className="noam-logo--footer" aria-hidden="true" />
             </NextLink>
-            <span>© {new Date().getFullYear()} · Lima, Perú</span>
+            <span>© 2026 - 2027 · Lima, Perú</span>
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             <a href={siteConfig.social.linkedin} target="_blank" rel="noreferrer" className="hover:text-white">LinkedIn</a>

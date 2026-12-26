@@ -156,6 +156,17 @@ export function NoamNavigator() {
             </button>
           </div>
 
+          {!answer && !audience ? (
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/90">
+              {[
+                { href: `/contact?interest=cotizar-estudio&from=${encodeURIComponent(pathname)}`, label: "Cotizar un estudio" },
+                { href: `/contact?interest=demo-observatorio&from=${encodeURIComponent(pathname)}`, label: "Solicitar una demostración" },
+                { href: "/dataperu", label: "Explorar DataPerú" }
+              ].map((item) => (
+                <NextLink key={item.href} href={item.href} prefetch={false} onClick={() => setOpen(false)} className="py-1 underline decoration-white/40 underline-offset-4 hover:decoration-white">{item.label}</NextLink>
+              ))}
+            </div>
+          ) : null}
           <form onSubmit={ask} className="mt-5">
             <label htmlFor="noam-navigator-question" className="block text-xs font-medium text-white/72">Escribe el tema o la información que necesitas.</label>
             <textarea id="noam-navigator-question" value={question} onChange={(event) => setQuestion(event.target.value)} minLength={5} maxLength={320} rows={2} placeholder="Ej.: Busco datos de residuos en Cajamarca" className="mt-3 w-full resize-y rounded-sm border border-white/14 bg-[#1b2d27] px-4 py-3 text-sm leading-6 text-white outline-none placeholder:text-white/35 focus:border-[#d9a48f]" />

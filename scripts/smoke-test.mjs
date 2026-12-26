@@ -194,6 +194,9 @@ for (const slug of ["residuos-municipales", "planes-territoriales", "registro-di
   assert.match(csv.headers.get("content-type") ?? "", /^text\/csv/);
   assert.ok((await csv.text()).includes('"Filas faltantes en el ámbito"'));
 }
+const dataPeruHome = await expectHtml("/dataperu", "Ejecución del presupuesto municipal en 2025");
+assert.doesNotMatch(dataPeruHome.body, /Índice ilustrativo|Vista de demostración/);
+assert.ok(dataPeruHome.body.includes('href="/contact?interest=demo-observatorio&amp;from=/dataperu"'));
 const dataPeruAnalyses = await expectHtml("/dataperu/analisis", "Residuos municipales");
 assert.ok(dataPeruAnalyses.body.includes("/analisis/apoyo-deportista"));
 assert.ok(!dataPeruAnalyses.body.includes("/analisis/conteo-presidencial-2026"), "Keep the electoral archive outside DataPerú's thematic cards");
@@ -246,10 +249,28 @@ for (const [path, page] of [["educacion", educationPage], ["agua-saneamiento", w
 assert.ok(limaMunicipalProfile.body.includes("Matrícula de Educación Básica Regular"), "La ficha municipal debe integrar la capa educativa");
 assert.ok(limaMunicipalCsvBody.includes("matricula_gestion_publica_porcentaje"), "El CSV municipal debe incluir matrícula por gestión pública");
 
-const servicesDirectory = await expectHtml("/services", "Encuentra el punto de partida");
+const servicesDirectory = await expectHtml("/services", "Encuentra el servicio que necesitas");
 assert.ok(servicesDirectory.body.includes("Por tipo de servicio"), "Servicios debe permitir buscar por tipo de encargo");
 assert.ok(servicesDirectory.body.includes("Por tema de gestión"), "Servicios debe permitir buscar por tema de gestión");
 assert.ok(servicesDirectory.body.includes('data-analytics-target="services:sector:gestion-ambiental"'), "El directorio debe medir la selección sectorial");
+
+for (const [interest, label] of [
+  ["reunion", "Reunión sobre un proyecto"],
+  ["cotizar-estudio", "Cotización de un estudio o evaluación"],
+  ["demo-observatorio", "Demostración de un tablero de seguimiento"],
+  ["piloto-ia", "Prueba piloto de IA"]
+]) {
+  assert.ok(servicesDirectory.body.includes(`href="/contact?interest=${interest}&amp;from=/services"`));
+  const inquiry = await expectHtml(`/contact?interest=${interest}&from=/services`, label);
+  assert.ok(inquiry.body.includes(`>${label}</p>`), `Contacto debe mostrar el motivo elegido: ${interest}`);
+  if (inquiry.body.includes("Por correo o WhatsApp")) {
+    const mailto = inquiry.body.match(/href="(mailto:[^"]+)"/)?.[1];
+    assert.ok(mailto && new URL(mailto.replaceAll("&amp;", "&")).searchParams.get("subject")?.includes(label));
+  } else {
+    assert.ok(inquiry.body.includes(`value="${interest}" selected`));
+    assert.ok(inquiry.body.includes('name="originPath" value="/services"'));
+  }
+}
 
 const publicSectorDirectory = await expectHtml("/sectors/public-sector", "¿Qué necesita resolver tu equipo?");
 assert.ok(publicSectorDirectory.body.includes('"@type":"Service"'), "Sector público debe declarar su oferta como Service");
@@ -315,7 +336,7 @@ const companiesPage = await expectHtml("/sectors/companies", "Consultoría para 
 assert.ok(companiesPage.body.includes('"@type":"Service"'), "Empresas debe declarar su oferta como Service");
 
 const visualHome = await expectHtml("/", "Soluciones para decidir mejor");
-assert.match(visualHome.body, /Datos, información y conocimiento para resolver problemas/);
+assert.match(visualHome.body, /Ayudamos a gobiernos y empresas a decidir dónde invertir y a medir los resultados de sus proyectos\./);
 assert.match(visualHome.body, /href="\/dataperu\/analisis"[^>]*>Consulta nuestros análisis<\/a>/);
 const spanishNav = visualHome.body.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
 assert.match(spanishNav, /<a\b(?=[^>]*aria-label="English")[^>]*href="\/en"[^>]*>EN<\/a>/);
@@ -414,7 +435,7 @@ if (hasPersistentForm) {
   assert.ok(contactPage.body.includes("Opcional · ayuda a preparar mejor la primera conversación"), "Contacto debe explicar los detalles opcionales");
 } else {
   assert.ok(contactPage.body.includes("Abrir WhatsApp"), "El modo sin persistencia debe ofrecer WhatsApp");
-  assert.ok(contactPage.body.includes("Escribir por email"), "El modo sin persistencia debe ofrecer email");
+  assert.ok(contactPage.body.includes("Enviar un correo"), "El modo sin persistencia debe ofrecer email");
 }
 
 const home = await get("/");

@@ -36,7 +36,7 @@
     "wordmarkHeightPx": 21,
     "navigationHeightPx": 15,
     "mobileNavigationHeightPx": 18,
-    "footerHeightEm": 1,
+    "footerHeightEm": 0.8,
     "isotipoViewBox": "0 0 56 56",
     "isotipoSizePx": 32,
     "breakpointPx": 640
