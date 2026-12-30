@@ -54,7 +54,12 @@
 
 @media (width < 640px) {
   .noam-brand-nav .noam-logo {
-    height: 18px;
+    height: 16px;
+  }
+
+  .noam-brand-nav .noam-enso {
+    width: 22px;
+    height: 22px;
   }
 
   .noam-brand-nav .noam-logo,

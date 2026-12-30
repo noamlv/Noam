@@ -14,14 +14,14 @@ export const siteConfig = {
     github: "https://github.com/noamlv"
   },
   nav: [
-    { href: "/", label: "Inicio", labelEn: "Home" },
-    { href: "/services", label: "Servicios", labelEn: "Services" },
-    { href: "/sectors", label: "Sectores", labelEn: "Sectors" },
-    { href: "/dataperu", label: "DataPerú", labelEn: "DataPerú" },
-    { href: "/electoral", label: "Electoral", labelEn: "Elections" },
-    { href: "/evidence", label: "Evidencia", labelEn: "Evidence" },
-    { href: "/cursos", label: "Cursos", labelEn: "Courses" },
-    { href: "/about", label: "Nosotros", labelEn: "About us" }
+    { href: "/", label: "Inicio", labelEn: "Home", hrefEn: "/en" },
+    { href: "/services", label: "Servicios", labelEn: "Services", hrefEn: "/en#services" },
+    { href: "/sectors", label: "Sectores", labelEn: "Sectors", hrefEn: "/en#sectors" },
+    { href: "/dataperu", label: "DataPerú", labelEn: "DataPerú", hrefEn: "/en#topics" },
+    { href: "/electoral", label: "Electoral", labelEn: "Elections", hrefEn: "/en#elections" },
+    { href: "/evidence", label: "Evidencia", labelEn: "Evidence", hrefEn: "/en#evidence" },
+    { href: "/cursos", label: "Cursos", labelEn: "Courses", hrefEn: "/en#courses" },
+    { href: "/about", label: "Nosotros", labelEn: "About us", hrefEn: "/en#about" }
   ]
 } as const;
 

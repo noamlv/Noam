@@ -27,6 +27,7 @@ const staticRoutes = [
   "/barometro-ciudadano",
   "/resources",
   "/newsletter",
+  "/mapa-del-sitio",
   "/brief",
   "/dataperu",
   "/dataperu/analisis",

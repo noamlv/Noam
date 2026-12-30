@@ -57,7 +57,7 @@ export default function BriefArchivePage() {
       </Section>
 
       <Section>
-        <Container><div className="grid gap-10 lg:grid-cols-[0.4fr_1fr] lg:gap-20"><div><Eyebrow>Recibir el Brief</Eyebrow><Heading size="xl">Recibe las nuevas ediciones</Heading><p className="mt-5 text-sm leading-7 text-ink/65">Sin listas compradas, sin frecuencia artificial y con baja disponible en cada envío.</p></div><NewsletterSignup sourcePath="/brief" /></div></Container>
+        <Container><div className="grid gap-10 lg:grid-cols-[0.4fr_1fr] lg:gap-20"><div><Heading size="xl">Recibe el Brief por correo</Heading><p className="mt-5 text-sm leading-7 text-ink/65">Enviamos como máximo una edición por semana.</p></div><NewsletterSignup sourcePath="/brief" /></div></Container>
       </Section>
     </>
   );

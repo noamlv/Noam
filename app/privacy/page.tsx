@@ -25,7 +25,7 @@ const sections = [
   },
   {
     title: "Brief NOAM",
-    body: "La solicitud editorial permanece pendiente hasta que confirmes el enlace enviado por correo. Utilizamos la dirección y las preferencias únicamente para gestionar la suscripción y preparar comunicaciones relacionadas con los temas elegidos. Puedes darte de baja mediante el enlace incluido en cada envío. Una dirección dada de baja no vuelve a activarse sin una nueva solicitud y confirmación."
+    body: "Si solicitas el Brief por correo, te pedimos que confirmes tu solicitud respondiendo a nuestro mensaje. Si usas el formulario, recibes un enlace de confirmación. Solo usamos tu dirección y tus preferencias para gestionar el boletín. Puedes cancelar la suscripción respondiendo al correo o usando el enlace de baja cuando esté disponible. Para volver a suscribirte debes solicitarlo y confirmarlo de nuevo."
   },
   {
     title: "Proveedores y transferencias",
@@ -45,7 +45,7 @@ const sections = [
   },
   {
     title: "Cookies y medición",
-    body: "Utilizamos medición propia para contar páginas vistas, clics en llamadas a la acción, descargas, envíos del formulario y, cuando existe, el dominio de referencia. Esta medición no instala cookies, no crea perfiles entre sesiones y no conserva direcciones IP ni identificadores de dispositivo. Respetamos las señales Do Not Track y Global Privacy Control. No utilizamos analítica publicitaria de terceros."
+    body: "Cuando está activa, la medición propia nos permite contar páginas vistas, clics en llamadas a la acción, descargas, envíos del formulario y, cuando existe, el dominio de referencia. Esta medición no instala cookies, no crea perfiles entre sesiones y no conserva direcciones IP ni identificadores de dispositivo. Respetamos las señales Do Not Track y Global Privacy Control. No utilizamos analítica publicitaria de terceros. El navegador puede recordar el territorio que elegiste y la siguiente imagen de portada. Puedes borrar estas preferencias desde los datos del sitio en tu navegador."
   }
 ];
 

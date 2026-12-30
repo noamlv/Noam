@@ -1,15 +1,11 @@
 import { Plus } from "lucide-react";
-import Image from "next/image";
-import NextLink from "next/link";
 import { WhatsAppLink } from "@/components/commercial/whatsapp-link";
 import { Container, Heading, Section } from "@/components/ui";
-import { courses, individualCourses } from "@/lib/courses";
-import { noamProfile } from "@/lib/profile";
+import { courseCatalog, courses, teamCourses } from "@/lib/courses";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Cursos individuales con Noam López Villanes",
-  description: "Clases individuales de gestión pública, políticas públicas, inteligencia artificial e investigación. Elige un curso y consulta el precio y los horarios.",
+  ...courseCatalog,
   path: "/cursos"
 });
 
@@ -17,27 +13,25 @@ export default function CoursesPage() {
   return (
     <Section className="pt-12 md:pt-20">
       <Container>
-        <div className="grid gap-8 pb-10 lg:grid-cols-[1.55fr_1fr] lg:items-end lg:gap-14 lg:pb-16">
+        <header className="flex flex-col items-start gap-6 pb-10 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:pb-14">
           <div>
             <Heading as="h1" size="xl">Cursos disponibles</Heading>
-            <p className="mt-5 max-w-lg text-lg leading-relaxed text-ink/80">
-              Clases individuales para gestores públicos. Trabaja con un caso de tu entidad y prepara un plan, un informe o un tablero para tu equipo.
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/80">
+              Capacitamos a equipos de empresas y entidades públicas con ejercicios basados en su trabajo diario.
             </p>
           </div>
-          <div className="flex items-center gap-5">
-            <Image src={noamProfile.photo} alt="" width={96} height={120} loading="eager" sizes="(min-width: 640px) 96px, 76px"
-              className="aspect-[4/5] w-[76px] shrink-0 rounded-md object-cover sm:w-24" />
-            <div>
-              <p className="text-lg font-medium tracking-tight">{noamProfile.name}</p>
-              <p className="mt-1 text-sm leading-6 text-muted">Docente en la PUCP y la Universidad del Pacífico. Exdirector en los ministerios de Trabajo y del Interior.</p>
-              <NextLink href="/cv#docencia" className="mt-2 inline-block text-sm font-medium text-rust underline-offset-4 hover:underline">Ver trayectoria docente</NextLink>
-            </div>
-          </div>
-        </div>
+          <WhatsAppLink
+            context="los precios y horarios de los cursos para el equipo de mi organización"
+            analyticsTarget="cursos:consulta"
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-accent px-5 py-2 text-sm font-medium text-accent-ink transition-colors hover:bg-accent/90"
+          >
+            Consultar precios y horarios<span className="sr-only"> por WhatsApp</span>
+          </WhatsAppLink>
+        </header>
 
         <ul className="divide-y divide-border border-y border-border">
-          {individualCourses.map((course) => (
-            <li key={course.slug} id={course.slug} className="grid scroll-mt-20 items-start gap-3 py-7 md:grid-cols-[1fr_1.4fr_auto] md:gap-8 md:py-9 lg:gap-12">
+          {teamCourses.map((course) => (
+            <li key={course.slug} id={course.slug} className="grid scroll-mt-20 items-start gap-3 py-7 md:grid-cols-[2fr_3fr] md:gap-8 md:py-9 lg:gap-12">
               <Heading size="md">{course.title}</Heading>
               <div>
                 <p className="leading-7 text-ink/80">{course.description}</p>
@@ -54,13 +48,6 @@ export default function CoursesPage() {
                   </div>
                 </details>
               </div>
-              <WhatsAppLink
-                context={`el precio y los horarios de las clases individuales de «${course.title}» con Noam López`}
-                analyticsTarget={`cursos:${course.slug}:clase`}
-                className="inline-flex min-h-11 w-fit items-center gap-2 whitespace-nowrap rounded-full border border-border-strong px-4 text-sm font-medium text-ink transition-colors hover:bg-accent hover:text-white"
-              >
-                Consultar precio y horarios<span className="sr-only"> de {course.title} por WhatsApp</span>
-              </WhatsAppLink>
             </li>
           ))}
         </ul>

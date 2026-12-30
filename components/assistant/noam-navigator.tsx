@@ -137,6 +137,8 @@ export function NoamNavigator() {
     setSubmittedFollowUp("");
   }
 
+  if (pathname === "/en") return null;
+
   return (
     <div className="fixed bottom-4 right-4 z-50 print:hidden sm:bottom-5 sm:right-5">
       {open ? (

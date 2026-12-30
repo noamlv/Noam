@@ -57,9 +57,14 @@ assert.ok(catalog.body.includes("Cursos disponibles") && catalog.body.includes("
 assert.match(catalog.body, /href="\/cursos\/crimen-poder-y-estado\/"/);
 assert.ok(catalog.body.includes("IA en la gestión pública"));
 assert.ok(catalog.body.includes("Métodos cuantitativos"));
-assert.ok(catalog.body.includes('href="/cv#docencia"'));
-assert.doesNotMatch(catalog.body, /Proyecto final [123]|Seminario de investigación [12]/);
-assert.match(catalog.body, /href="https:\/\/wa\.me\/\d+\?text=[^"]*clases%20individuales[^"]*"/);
+assert.ok(catalog.body.includes("Cursos para empresas y entidades públicas"));
+const courseContent = catalog.body.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+assert.doesNotMatch(courseContent, /Proyecto final [123]|Seminario de investigación [12]|<img\b|\/cv#docencia|Noam López Villanes/);
+assert.doesNotMatch(catalog.body, /(?:clases?|cursos?)(?:%20| )individual(?:es)?/i);
+assert.equal(courseContent.match(/Consultar precios y horarios/g)?.length, 1);
+const courseLinks = [...courseContent.matchAll(/href="(https:\/\/wa\.me\/\d+\?text=[^"]*)"/g)];
+assert.equal(courseLinks.length, 1, "Todos los cursos comparten una única consulta de WhatsApp");
+assert.match(new URL(courseLinks[0][1]).searchParams.get("text"), /precios y horarios.*equipo de mi organización/);
 
 const publicPages = [
   ["/dataperu/analisis", "Análisis por tema"],
@@ -105,6 +110,7 @@ const publicPages = [
   ["/products/ai-governance-lab", "Evalúa un posible uso de inteligencia artificial"],
   ["/resources", "Datos, métodos y herramientas para trabajar mejor"],
   ["/newsletter", "Recibe las publicaciones de NOAM"],
+  ["/mapa-del-sitio", "Mapa del sitio"],
   ["/newsletter/check-email", "Si la dirección requiere confirmación"],
   ["/newsletter/confirm?status=invalid", "El enlace no es válido o ya fue utilizado"],
   ["/newsletter/unsubscribe?status=invalid", "El enlace no es válido o la baja ya fue procesada"],
@@ -288,7 +294,12 @@ assert.ok(publicSectorDirectory.body.includes("Inversión pública y proyectos")
 const englishPage = await expectHtml("/en", "View our analyses");
 const englishNav = englishPage.body.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
 assert.match(englishNav, /<a\b(?=[^>]*aria-label="Español")[^>]*href="\/"[^>]*>ES<\/a>/);
-assert.match(englishNav, /href="\/about"[^>]*>About us<\/a>/);
+assert.match(englishNav, /href="\/en#about"[^>]*>About us<\/a>/);
+for (const id of ["services", "sectors", "topics", "elections", "evidence", "courses", "about"]) {
+  assert.ok(englishNav.includes('href="/en#' + id + '"') && englishPage.body.includes('id="' + id + '"'));
+}
+assert.doesNotMatch(englishPage.body, /English overview|>Orientador<|>Contáctanos</);
+assert.match(englishPage.body, />Contact us<\/a>/);
 assert.doesNotMatch(englishNav, />(Servicios|Nosotros|EN)<\/a>/);
 assert.ok(englishPage.body.includes('href="#topics"') && englishPage.body.includes('id="topics"'));
 assert.ok(englishPage.body.includes("Peru in data") && englishPage.body.includes("/analisis/apoyo-deportista#datos"));
@@ -344,6 +355,10 @@ assert.match(spanishNav, /href="\/about"[^>]*>Nosotros<\/a>/);
 assert.doesNotMatch(visualHome.body, /Gobierno · Datos · IA|header:contact|home:hero-contact|Conversar sobre un problema|Ver análisis por tema/);
 assert.match(visualHome.body, /aria-haspopup="dialog"[^>]*aria-label="Buscar en NOAM"/, "La cabecera debe ofrecer la búsqueda flotante");
 assert.ok(!visualHome.body.includes("territory:municipality:"), "El índice no se debe serializar con la portada");
+assert.match(spanishNav, /<details\b[\s\S]*?>English<\/a>/);
+assert.ok(visualHome.body.includes('href="/mapa-del-sitio"') && visualHome.body.includes('href="/newsletter"'));
+const newsletterPage = await expectHtml("/newsletter", "Recibe las publicaciones de NOAM");
+assert.match(newsletterPage.body, /name="consent"|mailto:[^"]+\?subject=Suscripci%C3%B3n[^"]+body=/);
 const publicIndex = await get("/buscar/indice.json");
 assert.equal(publicIndex.status, 200);
 assert.match(publicIndex.headers.get("x-robots-tag") ?? "", /noindex/);
@@ -351,7 +366,7 @@ assert.doesNotMatch(publicIndex.headers.get("cache-control") ?? "", /private|no-
 const indexEntries = await publicIndex.json();
 assert.equal(indexEntries.length, new Set(indexEntries.map((entry) => entry.href)).size, "El índice debe evitar URLs duplicadas");
 assert.ok(!indexEntries.some(({ href }) => /^\/(admin|portal|api)(\/|$)/.test(href)), "El índice solo debe mostrar rutas públicas");
-for (const href of ["/cv", "/analisis/apoyo-deportista", "/muestras/diagnostico-agenda-territorial", "/dataperu/departamentos/06", "/dataperu/municipios/150122"]) {
+for (const href of ["/mapa-del-sitio", "/cv", "/analisis/apoyo-deportista", "/muestras/diagnostico-agenda-territorial", "/dataperu/departamentos/06", "/dataperu/municipios/150122"]) {
   assert.ok(indexEntries.some((entry) => entry.href === href), `El índice debe cubrir ${href}`);
 }
 assert.match(visualHome.body, /<img\b[^>]*\balt="Vista aérea de una ciudad amazónica[^"]*"/, "La portada estática debe mostrar la primera imagen con texto alternativo");
@@ -368,6 +383,8 @@ const aiService = await expectHtml("/services/ia-transformacion-gestion", "IA y 
 assert.match(aiService.body, /noam-ai-oversight\.jpg/);
 assert.doesNotMatch(aiService.body, /Escena editorial representativa/);
 
+const publicationContact = await expectHtml("/contact?from=%2Fanalisis%2Fapoyo-deportista", "Sobre «Apoyo al deportista»");
+assert.ok(publicationContact.body.includes("Apoyo%20al%20deportista"));
 const contactPage = await expectHtml("/contact", "Conversemos");
 assert.doesNotMatch(contactPage.body, /No incluyas contraseñas ni información confidencial/);
 const hasPersistentForm = contactPage.body.includes("Añadir detalles del proyecto");
@@ -850,6 +867,7 @@ assert.ok(sitemapBody.includes("https://noam.pe/privacy"));
 assert.ok(sitemapBody.includes("https://noam.pe/terms"));
 assert.ok(sitemapBody.includes("https://noam.pe/transparency"));
 assert.ok(sitemapBody.includes("https://noam.pe/newsletter"));
+assert.ok(sitemapBody.includes("https://noam.pe/mapa-del-sitio"));
 assert.ok(sitemapBody.includes("https://noam.pe/brief"));
 assert.ok(sitemapBody.includes("https://noam.pe/brief/municipios-distintos-decisiones-distintas"));
 assert.ok(sitemapBody.includes("https://noam.pe/en"));

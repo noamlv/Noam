@@ -104,6 +104,14 @@ export async function ResourceDetail({ item, body, parentLabel, parentHref }: Re
                 </div>
               ) : null}
               <Prose><RenderMdx source={body} /></Prose>
+              <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-7">
+                <h2 className="text-xl font-medium tracking-tight">¿Te interesó este contenido?</h2>
+                <NextLink href={`/contact?from=${encodeURIComponent(item.url)}`} prefetch={false}
+                  data-analytics-event="cta_click" data-analytics-target="article:contact"
+                  className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-sm font-medium text-white hover:bg-ink/85">
+                  Contáctanos
+                </NextLink>
+              </div>
             </article>
           </div>
         </Container>

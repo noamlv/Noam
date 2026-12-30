@@ -12,17 +12,24 @@ const interests = [
 
 export function NewsletterSignup({ sourcePath = "/newsletter" }: { sourcePath?: string }) {
   if (!runtimeCapabilities.newsletter) {
-    const subject = encodeURIComponent("Quisiera consultar la última edición del Brief NOAM");
+    const subject = encodeURIComponent("Suscripción al Brief NOAM");
+    const body = encodeURIComponent("Hola, quiero recibir el Brief NOAM en la dirección desde la que escribo. Autorizo el uso de mi correo solo para este boletín. Gracias.");
 
     return (
-      <div className="rounded-[1.25rem] border border-border bg-panel p-6 text-ink shadow-subtle md:p-8">
-        <h3 className="text-2xl font-medium tracking-[-0.035em]">Lee el Brief sin registrarte</h3>
-        <div className="mt-6 flex flex-wrap gap-4">
-          <Button href="/brief" variant="secondary" className="min-h-11 rounded-full">Ver ediciones</Button>
-          <a href={`mailto:${siteConfig.email}?subject=${subject}`} className="inline-flex min-h-11 items-center text-sm font-medium text-ink underline decoration-border underline-offset-4 transition-colors hover:text-rust">
-            Pedir la última edición por correo
+      <div className="rounded-[1.25rem] bg-panel p-6 text-ink md:p-8">
+        <p className="max-w-lg leading-7">
+          Envía tu solicitud a {siteConfig.email} desde el correo donde quieres recibir el boletín.
+          Te responderemos para confirmar tu suscripción.
+        </p>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a href={`mailto:${siteConfig.email}?subject=${subject}&body=${body}`}
+            data-analytics-event="cta_click" data-analytics-target="brief:request-email"
+            className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-sm font-medium text-white hover:bg-ink/85">
+            Solicitar por correo
           </a>
+          <NextLink href="/brief" className="text-sm font-medium underline underline-offset-4">Ver ediciones</NextLink>
         </div>
+        <p className="mt-5 text-sm leading-6 text-muted">Puedes darte de baja respondiendo al boletín. <NextLink href="/privacy" className="underline underline-offset-4">Privacidad</NextLink></p>
       </div>
     );
   }
