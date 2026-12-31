@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
 import { securityTopics } from "../lib/seguridad-topics.ts";
+import { ranks, scenario } from "../lib/security-metrics.ts";
 
 registerHooks({
   resolve(id, context, next) {
@@ -52,10 +53,46 @@ assert.deepEqual(get("3-7", 0).areas!.Tumbes.map(pair => pair[2]), [562, 841]);
 assert.deepEqual(get("3-7", 0).areas!.Piura.map(pair => pair[2]), [2685, 1121]);
 assert.equal(get("3-7", 1).areas!["Apurímac"][1][6], null);
 assert.equal(get("3-7", 1).areas!["Moquegua"][1][6], 0);
+const counts = get("3-7", 0);
+const rates = get("3-7", 1);
+const positions = ranks(counts, rates, 2, 1);
+for (const [name, expected] of Object.entries({
+  "Lima Metropolitana": [7782, 1, 74, 4], Tumbes: [841, 5, 307, 1],
+  "Madre de Dios": [151, 14, 72, 5], Moquegua: [72, 21, 35, 11]
+})) {
+  const result = positions.find(row => row.name === name)!;
+  assert.deepEqual([result.count, result.byCount, result.rate, result.byRate], expected);
+}
+assert.equal(ranks(counts, rates, 6, 1).find(r => r.name === "Apurímac")!.byRate, null);
+assert.ok(ranks(counts, rates, 6, 1).find(r => r.name === "Moquegua")!.byRate);
+assert.equal(scenario(counts, 6, []).rows.length, 24);
+assert.equal(scenario(counts, 2, ["Lima Metropolitana"]).after, 19526 - 7782);
+for (const i of counts.labels.keys()) {
+  for (const excluded of [[], ["Tumbes", "Piura"], Object.keys(counts.areas!)]) {
+    const s = scenario(counts, i, excluded);
+    assert.equal(s.before + sum(s.bars.map(b => b.delta)), s.after);
+    if (!excluded.length && s.rows.length === 26) {
+      assert.deepEqual([s.before, s.after], counts.series.map(s => s.values[i]));
+    }
+  }
+}
+assert.equal(total("3-6", 11)+total("3-6", 11, 1)+total("3-6", 12)+total("3-6", 12, 1), 303868);
+assert.equal(total("6-2", 3), 20408);
+assert.equal(total("2-0", 1)+total("2-0", 1, 1), 20947-55);
 assert.equal(total("3-4", 0), 814564);
 assert.equal(get("3-6", 0).series[0].values.at(-1), 785866);
 assert.equal(total("3-5", 0), 2312);
 assert.equal(total("3-5", 1), total("3-7", 2, 1));
+const regions = Object.values(get("3-7", 2).areas!);
+assert.deepEqual([0, 1].map(i => sum(regions.map(r => r[i][0]))), [2520, 2312]);
+assert.equal(regions.filter(r => r[1][0]! > r[0][0]!).length, 6);
+assert.equal(regions.filter(r => r[1][0]! < r[0][0]!).length, 18);
+for (let i = 0; i < 2; i++) assert.equal(total("3-5", 2, i), get("3-5", 1).series[0].values[i]);
+assert.deepEqual(get("3-5", 0).labels, get("3-5", 2).labels);
+const monthlyDeaths = get("3-5", 0).series[0].values;
+monthlyDeaths.forEach((value,i) => assert.ok(value! >= sum(get("3-5", 2).series.map(s=>s.values[i]))));
+assert.equal(Math.max(...monthlyDeaths.map(Number)), monthlyDeaths[10]);
+assert.equal(Math.min(...monthlyDeaths.map(Number)), monthlyDeaths[8]);
 assert.equal(total("3-0", 2), 198924);
 assert.equal(total("3-1", 0), 69100);
 for (let i = 1; i < 8; i++) assert.equal(total("3-1", i), 2109);

@@ -203,7 +203,16 @@ for (const slug of ["residuos-municipales", "planes-territoriales", "registro-di
   assert.match(csv.headers.get("content-type") ?? "", /^text\/csv/);
   assert.ok((await csv.text()).includes('"Filas faltantes en el ámbito"'));
 }
-const dataPeruHome = await expectHtml("/dataperu", "Ejecución del presupuesto municipal en 2025");
+const dataPeruHome = await expectHtml("/dataperu", "Datos y análisis por tema y territorio");
+for (const section of ["seguridad", "deporte", "panorama-municipal-2025", "departamentos", "municipios", "analisis", "mapa", "radar", "temas", "agendas-territoriales", "inversiones", "educacion", "agua-saneamiento"]) {
+  assert.ok(dataPeruHome.body.includes('href="/dataperu/' + section + '"'));
+}
+for (const text of ["Explora los datos", "Atlas departamental", "Indicadores y visualizaciones", "Consultar por un diagnóstico"]) {
+  assert.ok(dataPeruHome.body.includes(text));
+}
+const homicidePage = await expectHtml("/dataperu/seguridad/homicidios", "El descenso nacional no fue uniforme");
+assert.ok(homicidePage.body.includes("Composición mensual"));
+assert.ok((await (await get("/dataperu/seguridad/homicidios/datos.csv")).text()).includes("La Libertad"));
 const sports = await expectHtml("/dataperu/deporte", "Beneficiarios por federación en 2025");
 assert.match(sports.body, /Participación por sexo y edad/);
 assert.match(sports.body, /href="https:\/\/www\.gob\.pe\/38473-/);

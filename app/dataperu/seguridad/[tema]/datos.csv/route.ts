@@ -25,7 +25,12 @@ export async function GET(_request: Request, { params }: { params: Promise<{ tem
         "SIDPOL", labels[i], v, "denuncias por 100 000 habitantes", sources[2]]));
     }
   }
-  for (const report of topic.reports.map(securityReport)) {
+  const reports = topic.reports.map(securityReport);
+  if (tema === "homicidios") {
+    const byPlace = securityReport("3-7");
+    reports.push({ ...byPlace, charts: [byPlace.charts[2]] });
+  }
+  for (const report of reports) {
     for (const c of report.charts) {
       const groups = { [c.areas ? "Perú" : ""]: c.series.map(s => s.values), ...c.areas };
       for (const [area, series] of Object.entries(groups)) {
