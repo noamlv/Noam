@@ -19,14 +19,14 @@ const sans = Manrope({
 });
 
 export const metadata: Metadata = {
-  applicationName: "NOAM",
-  creator: "NOAM",
-  publisher: "NOAM",
+  applicationName: "Noam",
+  creator: "Noam",
+  publisher: "Noam",
   category: "consulting",
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Soluciones para decidir mejor | NOAM",
-    template: "%s | NOAM"
+    default: "Soluciones para decidir mejor | Noam",
+    template: "%s | Noam"
   },
   description: siteConfig.description,
   manifest: "/manifest.webmanifest",
@@ -61,22 +61,22 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     locale: "es_PE",
     url: siteConfig.url,
-    title: "Soluciones para decidir mejor | NOAM",
+    title: "Soluciones para decidir mejor | Noam",
     description: siteConfig.description,
     images: [
       {
-        url: "/og-default.png",
+        url: "/og-default.png?v=continua",
         width: 1200,
         height: 630,
-        alt: "NOAM"
+        alt: "Noam"
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Soluciones para decidir mejor | NOAM",
+    title: "Soluciones para decidir mejor | Noam",
     description: siteConfig.description,
-    images: ["/og-default.png"]
+    images: ["/og-default.png?v=continua"]
   },
   verification: {
     ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}),

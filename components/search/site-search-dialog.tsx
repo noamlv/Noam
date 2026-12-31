@@ -119,7 +119,7 @@ export function SiteSearchDialog({ id, onClose, english }: { id: string; onClose
       </header>
 
       <div className="mx-auto max-w-[48rem] px-6 pb-14 pt-[clamp(3rem,8vh,6rem)] sm:px-8 sm:pt-[clamp(4rem,10vh,7rem)]">
-        <h2 id={`${id}-title`} className="sr-only">{english ? "Search NOAM" : "Buscar en NOAM"}</h2>
+        <h2 id={`${id}-title`} className="sr-only">{english ? "Search Noam" : "Buscar en Noam"}</h2>
         <form role="search" onSubmit={submit} className="flex min-h-14 items-center gap-3 border-b border-border transition-colors focus-within:border-ink/55 sm:min-h-16">
           <label className="relative min-w-0 flex-1">
             <span className="sr-only">{english ? "Enter a word or phrase" : "Escribe una palabra o frase"}</span>

@@ -1,0 +1,133 @@
+.hero {
+  isolation: isolate;
+  position: relative;
+  color: white;
+  background: #0c211e url("/relieve.webp") center / cover no-repeat;
+}
+.hero::after, .terrain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.terrain {
+  opacity: 0;
+  background: radial-gradient(ellipse at 74% 38%, #25403b, #0b211e 68%);
+}
+.hero::after {
+  content: "";
+  background: linear-gradient(90deg, #071b19db, #071b1980 44%, transparent 72%);
+}
+.frame {
+  position: relative;
+  min-height: clamp(560px, 47vw, 740px);
+  display: flex;
+  align-items: center;
+  padding-block: 56px 86px;
+}
+.copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.copy h1 {
+  font-size: min(7.1vw, 104px);
+  letter-spacing: -.052em;
+  word-spacing: .015em;
+  line-height: 1.045;
+  color: #fff;
+  font-weight: 550;
+  text-wrap: balance;
+  max-width: 7.56em;
+  margin: 0;
+}
+.copy p {
+  font-weight: 500;
+  font-size: clamp(17px,1.45vw,21px);
+  line-height: 1.54;
+  letter-spacing: -.019em;
+  margin: 26px 0 32px;
+  color: #f7f7f5;
+  max-width: 24em;
+  text-wrap: pretty;
+}
+.copy > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px clamp(16px,2vw,32px);
+}
+.copy a {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: clamp(14px,1.04vw,16px);
+  font-weight: 620;
+  letter-spacing: -.02em;
+  text-align: center;
+}
+.copy a:first-child {
+  border: 0;
+  background: #fff;
+  color: #14211d;
+  border-radius: 10px;
+  padding: 10px 23px;
+}
+.copy a:last-child { text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #ffffff99 }
+.copy a:first-child:hover { background: #f6decc }
+.copy a:last-child:hover { color: #f5ba9a }
+.hero :is(a,button):focus-visible { outline: 3px solid #ffcb98; outline-offset: 4px }
+.motion {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  padding: 0 16px;
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  background: #0a201ee6;
+  border: 1px solid #ffffff80;
+  border-radius: 24px;
+  font: inherit;
+  font-size: 13px;
+  color: white;
+  cursor: pointer;
+}
+.motion[hidden] { display:none }
+@media (max-width:1023px) {
+  .frame { min-height: 510px }
+  .copy h1 { font-size: 8vw }
+  .copy p { margin: 18px 0 21px }
+  .copy a:first-child { padding-inline: 16px }
+}
+@media (max-width:699px) {
+  .hero { background-image: url("/relieve-movil.webp"); background-position: center }
+  .hero::after { background: linear-gradient(#081d1bd9 2%,#081d1bbd 48%,transparent 78%) }
+  .frame { min-height: clamp(575px,72svh,740px); align-items: flex-start; padding-block: 36px 110px }
+  .copy h1 { font-size: min(11.62vw,68px) }
+  .copy p { font-size: clamp(16px,4.16vw,19px); max-width: 30em; margin: 18px 0 20px; line-height: 1.49 }
+  .copy a { font-size: clamp(13px,3.43vw,15px) }
+  .copy a:first-child { padding-inline: 12px }
+  .copy > div { column-gap: 12px }
+  .motion { bottom: 16px; max-width: calc(100% - 144px); padding-inline: 11px; font-size: 12px }
+}
+@media (max-width:439px) {
+  .copy a { font-size: 13px }
+  .copy > div { column-gap: 9px }
+  .copy a:first-child { padding-inline: 9px }
+}
+@media (max-width:379px) {
+  .copy a { width: 100% }
+  .motion { bottom: 78px; max-width: 100% }
+  .frame { min-height: 640px; padding-bottom: 170px }
+}
+@media print {
+  .hero { background: white }
+  .motion,.terrain,.hero::after { display: none }
+  .copy h1,.copy p,.copy a,.copy a:first-child { color: #14211d }
+  .frame { min-height: auto; padding-block: 22px }
+}

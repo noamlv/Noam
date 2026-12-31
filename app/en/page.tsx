@@ -1,5 +1,5 @@
 import { BarChart3, Building2, Check, Landmark } from "lucide-react";
-import Image from "next/image";
+import { Relieve } from "@/components/brand/Relieve";
 import NextLink from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button, Container, Eyebrow, Heading, Section } from "@/components/ui";
@@ -56,22 +56,14 @@ export default function EnglishLandingPage() {
     <div lang="en">
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "English", path: "/en" }])} />
 
-      <section className="overflow-hidden pb-16 pt-12 md:pb-24 md:pt-16">
-        <Container>
-          <div className="grid gap-7 lg:grid-cols-[1fr_0.46fr] lg:items-end lg:gap-12">
-            <Heading as="h1" size="display" className="max-w-[15ch]">Solutions for better decisions</Heading>
-            <div className="lg:pb-2">
-              <p className="max-w-[32ch] text-balance text-lg leading-relaxed text-ink/80">We help governments and businesses decide where to invest and measure the results of their projects.</p>
-              <Button href="#topics" className="mt-6 rounded-full px-6">View our analyses</Button>
-              <a href={`mailto:${siteConfig.email}?subject=Project%20meeting%20request`} className="mt-2 block w-fit py-2 text-sm font-medium underline decoration-ink/30 underline-offset-4 hover:decoration-ink">Request a meeting</a>
-            </div>
-          </div>
-          <figure className="group relative mt-14 overflow-hidden rounded-[1.5rem] border border-ink/10 shadow-visual md:mt-20">
-            <Image src="/images/noam-decision-room.jpg" alt="A decision team reviewing a territorial map and management indicators" width={1672} height={941} priority sizes="(max-width: 768px) 100vw, 1160px" className="aspect-[1.15/1] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.018] sm:aspect-[1.9/1] lg:aspect-[2.35/1]" />
-          </figure>
-
-        </Container>
-      </section>
+      <Relieve english>
+        <Heading as="h1" size="display">Solutions for better decisions</Heading>
+        <p>We help governments and businesses decide where to invest and measure the results of their projects.</p>
+        <div>
+          <Button href="#evidence" analyticsEvent="cta_click" analyticsTarget="home:tools">Explore our tools</Button>
+          <a href={`mailto:${siteConfig.email}?subject=Project%20meeting%20request`} data-analytics-event="cta_click" data-analytics-target="home:meeting">Request a meeting</a>
+        </div>
+      </Relieve>
 
       <Section id="topics" className="scroll-mt-16">
         <Container>

@@ -62,7 +62,7 @@ export function SiteHeader() {
         href={english ? item.hrefEn : item.href}
         hrefLang={english ? "en" : "es"}
         aria-current={pathname === item.href ? "page" : undefined}
-        className="block px-3 py-3 text-sm font-medium text-ink transition-colors lg:whitespace-nowrap lg:px-0 lg:text-[13px] lg:text-ink/70 lg:hover:text-ink"
+        className="block px-3 py-3 text-sm font-medium text-ink transition-colors lg:whitespace-nowrap lg:px-0 lg:font-[580] lg:hover:text-rust"
       >
         {english ? item.labelEn : item.label}
       </NextLink>
@@ -71,8 +71,8 @@ export function SiteHeader() {
 
   return (
     <header lang={english ? "en" : "es"} className="sticky top-0 z-40 has-[details[open]]:z-[60] bg-white/95 backdrop-blur-xl print:hidden">
-      <Container as="nav" size="wide" className="flex min-h-16 items-center justify-between gap-4">
-        <NextLink href={english ? "/en" : "/"} className="inline-flex min-h-11 min-w-11 shrink-0 items-center" aria-label={english ? "NOAM, home" : "NOAM, inicio"}>
+      <Container as="nav" size="wide" className="noam-cover-width flex min-h-16 items-center justify-between gap-4 lg:min-h-[76px]">
+        <NextLink href={english ? "/en" : "/"} className="inline-flex min-h-11 min-w-11 shrink-0 items-center" aria-label={english ? "Noam, home" : "Noam, inicio"}>
           <HeaderLogo />
         </NextLink>
 

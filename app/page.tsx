@@ -1,6 +1,6 @@
 import styles from "./home.module.css";
 import NextLink from "next/link";
-import { RotatingHomeHero } from "@/components/brand/rotating-home-hero";
+import { Relieve } from "@/components/brand/Relieve";
 import { ResourceThumb } from "@/components/content/resource-thumb";
 import { TerritoryEntry } from "@/components/dataperu/territory-entry";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -11,7 +11,7 @@ import { getInstitutionalCases } from "@/lib/institutional-cases";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Soluciones para decidir mejor",
+  title: "Soluciones para decidir mejor | Noam",
   description:
     "Estudios, evaluaciones y tableros de seguimiento para gobiernos y empresas. Consulta datos sobre municipios e inversión pública en el Perú.",
   path: "/",
@@ -37,7 +37,7 @@ const entryPoints = [
 ];
 
 const exploreLinks = [
-  { title: "Problemas por departamento", description: "A quiénes afectan y dónde se concentran", href: "/dataperu/agendas-territoriales" },
+  { title: "Problemas por departamento", description: "Dónde y a quiénes afectan", href: "/dataperu/agendas-territoriales" },
   { title: "Presupuesto municipal", description: "Cuánto se presupuestó y cuánto se gastó", href: "/dataperu/municipios" },
   { title: "Proyectos de inversión", description: "Montos y avance del gasto por proyecto", href: "/dataperu/inversiones" },
   { title: "Análisis por tema", description: "Residuos, planificación, discapacidad y deporte", href: "/dataperu/analisis" }
@@ -63,42 +63,36 @@ export default async function HomePage() {
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Inicio", path: "/" }])} />
 
-      <section className="overflow-hidden pb-16 pt-14 md:pb-24 md:pt-20">
-        <Container>
-          <div className="grid gap-7 lg:grid-cols-[1fr_0.46fr] lg:items-end lg:gap-12">
-            <Heading as="h1" size="display" className="reveal max-w-[15ch]">
-              Soluciones para decidir mejor
-            </Heading>
-            <div className="reveal reveal-delay-2 lg:pb-2">
-              <p className="max-w-[32ch] text-balance text-lg leading-relaxed text-ink/80">
-                Ayudamos a gobiernos y empresas a decidir dónde invertir y a medir los resultados de sus proyectos.
-              </p>
-              <Button href="/dataperu/analisis" analyticsEvent="cta_click" analyticsTarget="home:topics" className="mt-6 rounded-full px-6">
-                Consulta nuestros análisis
-              </Button>
-              <NextLink href="/contact?interest=reunion&from=/" prefetch={false} data-analytics-event="cta_click" data-analytics-target="home:meeting" className="mt-2 block w-fit py-2 text-sm font-medium underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
-                Solicitar una reunión
-              </NextLink>
-            </div>
-          </div>
-
-          <div className="reveal reveal-delay-3 relative mt-12 overflow-hidden rounded-[1.5rem] border border-ink/10 shadow-visual md:mt-16">
-            <RotatingHomeHero />
-          </div>
-          <div className="draw-line mt-8 h-px bg-border" />
-          <div className="grid divide-y divide-border border-b border-border sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
-            {exploreLinks.map((link) => (
-              <NextLink key={link.href} href={link.href} className="group py-6 sm:px-6 sm:first:pl-0 lg:py-8">
-                <h2 className={`${styles.link} text-lg font-medium leading-6 tracking-tight`}>{link.title}</h2>
-                <p className="mt-3 text-sm leading-6 text-muted">{link.description}</p>
-              </NextLink>
-            ))}
-          </div>
-          <div className="mt-6 flex flex-wrap items-baseline justify-between gap-3 text-sm leading-6">
-            <p>También diseñamos tableros para seguir el presupuesto y los proyectos de tu organización.</p>
-            <NextLink href="/contact?interest=demo-observatorio&from=/" prefetch={false} className={styles.link}>Solicitar una demostración</NextLink>
-          </div>
-        </Container>
+      <Relieve>
+        <Heading as="h1" size="display">
+          Soluciones para decidir mejor
+        </Heading>
+        <p>
+          Ayudamos a gobiernos y empresas a decidir dónde invertir y a medir los resultados de sus proyectos.
+        </p>
+        <div>
+          <Button href="/products" analyticsEvent="cta_click" analyticsTarget="home:tools">
+            Conoce nuestras herramientas
+          </Button>
+          <NextLink href="/contact?interest=reunion&from=/" prefetch={false} data-analytics-event="cta_click" data-analytics-target="home:meeting">
+            Solicitar una reunión
+          </NextLink>
+        </div>
+      </Relieve>
+      <section className="noam-cover-width pb-16 pt-5 md:pb-24 md:pt-8">
+        <h2 className="mb-1 text-[clamp(30px,2.6vw,40px)] font-semibold tracking-[-.048em] text-ink md:mb-5">DataPerú</h2>
+        <div className="grid divide-y divide-border md:grid-cols-2 md:gap-x-8 md:divide-y-0 lg:grid-cols-4">
+          {exploreLinks.map((link) => (
+            <NextLink key={link.href} href={link.href} data-analytics-event="cta_click" data-analytics-target={link.href} className="group py-4 md:py-2">
+              <h3 className={`${styles.link} text-[clamp(16px,1.26vw,19px)] font-semibold leading-6 tracking-tight`}>{link.title}</h3>
+              <p className="mt-1.5 text-[15px] leading-6 text-muted">{link.description}</p>
+            </NextLink>
+          ))}
+        </div>
+        <div className="mt-6 flex flex-wrap items-baseline justify-between gap-3 text-sm leading-6">
+          <p>También diseñamos tableros para seguir el presupuesto y los proyectos de tu organización.</p>
+          <NextLink href="/contact?interest=demo-observatorio&from=/" prefetch={false} className={styles.link}>Solicitar una demostración</NextLink>
+        </div>
       </section>
 
       <Section className="border-y border-border bg-[#ded9cc]">

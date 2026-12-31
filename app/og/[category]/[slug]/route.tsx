@@ -232,7 +232,7 @@ export async function GET(_request: Request, context: { params: Promise<{ catego
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 18, letterSpacing: "0.18em", textTransform: "uppercase" }}>
           {/* ImageResponse renders the SVG directly, outside the browser. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`data:image/svg+xml;base64,${logo}`} width={121} height={28} alt="NOAM" />
+          <img src={`data:image/svg+xml;base64,${logo}`} width={97.15} height={28} alt="Noam" />
           <span style={{ color: card.accent, fontFamily: "monospace", fontSize: 15 }}>{card.code}</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", marginTop: "auto", maxWidth: 940 }}>

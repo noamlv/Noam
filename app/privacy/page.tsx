@@ -45,7 +45,7 @@ const sections = [
   },
   {
     title: "Cookies y medición",
-    body: "Cuando está activa, la medición propia nos permite contar páginas vistas, clics en llamadas a la acción, descargas, envíos del formulario y, cuando existe, el dominio de referencia. Esta medición no instala cookies, no crea perfiles entre sesiones y no conserva direcciones IP ni identificadores de dispositivo. Respetamos las señales Do Not Track y Global Privacy Control. No utilizamos analítica publicitaria de terceros. El navegador puede recordar el territorio que elegiste y la siguiente imagen de portada. Puedes borrar estas preferencias desde los datos del sitio en tu navegador."
+    body: "Cuando está activa, la medición propia nos permite contar páginas vistas, clics en llamadas a la acción, descargas, envíos del formulario y, cuando existe, el dominio de referencia. Esta medición no instala cookies, no crea perfiles entre sesiones y no conserva direcciones IP ni identificadores de dispositivo. Respetamos las señales Do Not Track y Global Privacy Control. No utilizamos analítica publicitaria de terceros. El navegador puede recordar el territorio que elegiste. Puedes borrar estas preferencias desde los datos del sitio en tu navegador."
   }
 ];
 

@@ -1,6 +1,7 @@
-/* NOAM: Ensō Brisa */
+/* Noam · Continua y Ensō Brisa */
 
 :root {
+  --noam-cover-gutter: clamp(20px, 5.15vw, 88px);
   --noam-ink: #1B252E;
   --noam-white: #FFFFFF;
   --noam-bg: #FFFFFF;
@@ -8,8 +9,23 @@
   --noam-muted: #64748B;
   --noam-border: #E2E8F0;
 
-  --noam-font-sans: ui-sans-serif, system-ui, sans-serif;
+  --noam-font-sans: var(--font-sans, Manrope), sans-serif;
   --noam-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (max-width: 1023px) {
+  :root { --noam-cover-gutter: 4vw; }
+}
+
+@media (max-width: 699px) {
+  :root { --noam-cover-gutter: clamp(18px, 5.2vw, 34px); }
+}
+
+.noam-cover-width {
+  width: min(calc(100% - 2 * var(--noam-cover-gutter)), 1280px);
+  max-width: none;
+  padding-inline: 0;
+  margin-inline: auto;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -45,7 +61,7 @@
 }
 
 .noam-brand-nav .noam-logo {
-  height: 15px;
+  height: 22px;
 }
 
 .noam-brand-nav .noam-enso {
@@ -54,7 +70,7 @@
 
 @media (width < 640px) {
   .noam-brand-nav .noam-logo {
-    height: 16px;
+    height: 21px;
   }
 
   .noam-brand-nav .noam-enso {

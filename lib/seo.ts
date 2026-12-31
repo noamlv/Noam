@@ -17,7 +17,9 @@ export function ogImagePath(category: string, slug: string) {
 
 export function buildMetadata({ title, description, path = "/", image = "/og-default.png", type = "website", locale = "es_PE", languages }: MetadataInput): Metadata {
   const canonical = new URL(path, siteConfig.url).toString();
-  const imageUrl = new URL(image, siteConfig.url).toString();
+  const socialImage = new URL(image, siteConfig.url);
+  if (image === "/og-default.png" || image.startsWith("/og/")) socialImage.searchParams.set("v", "continua");
+  const imageUrl = socialImage.toString();
 
   return {
     title,

@@ -20,7 +20,7 @@ export function SiteSearchTrigger({ english = false }: { english?: boolean }) {
   return (
     <>
       <a ref={trigger} href="/buscar" onClick={show} aria-haspopup="dialog" aria-controls={open ? id : undefined}
-        aria-label={english ? "Search NOAM" : "Buscar en NOAM"}
+        aria-label={english ? "Search Noam" : "Buscar en Noam"}
         className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink lg:text-muted transition-colors hover:bg-panel hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust lg:h-10 lg:w-10">
         <Search size={16} strokeWidth={1.6} aria-hidden />
       </a>

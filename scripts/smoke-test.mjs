@@ -308,7 +308,8 @@ assert.ok(publicSectorDirectory.body.includes("Políticas y programas sociales")
 assert.ok(publicSectorDirectory.body.includes("Salud territorial"), "Sector público debe incluir salud territorial");
 assert.ok(publicSectorDirectory.body.includes("Inversión pública y proyectos"), "Sector público debe incluir inversión pública y proyectos");
 
-const englishPage = await expectHtml("/en", "View our analyses");
+const englishPage = await expectHtml("/en", "Explore our tools");
+assert.match(englishPage.body, /<button\b[^>]*hidden[^>]*>Pause motion<\/button>/);
 const englishNav = englishPage.body.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
 assert.match(englishNav, /<a\b(?=[^>]*aria-label="Español")[^>]*href="\/"[^>]*>ES<\/a>/);
 assert.match(englishNav, /href="\/en#about"[^>]*>About us<\/a>/);
@@ -318,7 +319,7 @@ for (const id of ["services", "sectors", "topics", "elections", "evidence", "cou
 assert.doesNotMatch(englishPage.body, /English overview|>Orientador<|>Contáctanos</);
 assert.match(englishPage.body, />Contact us<\/a>/);
 assert.doesNotMatch(englishNav, />(Servicios|Nosotros|EN)<\/a>/);
-assert.ok(englishPage.body.includes('href="#topics"') && englishPage.body.includes('id="topics"'));
+assert.ok(englishPage.body.includes('href="#evidence"') && englishPage.body.includes('id="evidence"'));
 assert.ok(englishPage.body.includes("Peru in data") && englishPage.body.includes("/analisis/apoyo-deportista#datos"));
 assert.ok(englishPage.body.includes('lang="en"'), "La portada internacional debe declarar su idioma");
 assert.ok(englishPage.body.includes('hrefLang="en"'), "La portada internacional debe publicar su alternante EN");
@@ -365,12 +366,12 @@ assert.ok(companiesPage.body.includes('"@type":"Service"'), "Empresas debe decla
 
 const visualHome = await expectHtml("/", "Soluciones para decidir mejor");
 assert.match(visualHome.body, /Ayudamos a gobiernos y empresas a decidir dónde invertir y a medir los resultados de sus proyectos\./);
-assert.match(visualHome.body, /href="\/dataperu\/analisis"[^>]*>Consulta nuestros análisis<\/a>/);
+assert.match(visualHome.body, /href="\/products"[^>]*>Conoce nuestras herramientas<\/a>/);
 const spanishNav = visualHome.body.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
 assert.match(spanishNav, /<a\b(?=[^>]*aria-label="English")[^>]*href="\/en"[^>]*>EN<\/a>/);
 assert.match(spanishNav, /href="\/about"[^>]*>Nosotros<\/a>/);
 assert.doesNotMatch(visualHome.body, /Gobierno · Datos · IA|header:contact|home:hero-contact|Conversar sobre un problema|Ver análisis por tema/);
-assert.match(visualHome.body, /aria-haspopup="dialog"[^>]*aria-label="Buscar en NOAM"/, "La cabecera debe ofrecer la búsqueda flotante");
+assert.match(visualHome.body, /aria-haspopup="dialog"[^>]*aria-label="Buscar en Noam"/, "La cabecera debe ofrecer la búsqueda flotante");
 assert.ok(!visualHome.body.includes("territory:municipality:"), "El índice no se debe serializar con la portada");
 assert.match(spanishNav, /<details\b[\s\S]*?>English<\/a>/);
 assert.ok(visualHome.body.includes('href="/mapa-del-sitio"') && visualHome.body.includes('href="/newsletter"'));
@@ -386,8 +387,15 @@ assert.ok(!indexEntries.some(({ href }) => /^\/(admin|portal|api)(\/|$)/.test(hr
 for (const href of ["/mapa-del-sitio", "/cv", "/analisis/apoyo-deportista", "/muestras/diagnostico-agenda-territorial", "/dataperu/departamentos/06", "/dataperu/municipios/150122"]) {
   assert.ok(indexEntries.some((entry) => entry.href === href), `El índice debe cubrir ${href}`);
 }
-assert.match(visualHome.body, /<img\b[^>]*\balt="Vista aérea de una ciudad amazónica[^"]*"/, "La portada estática debe mostrar la primera imagen con texto alternativo");
-assert.ok(!visualHome.body.includes("Amazonía | Conectividad y servicios"), "La imagen principal no debe mostrar lemas superpuestos");
+assert.match(visualHome.body, /<canvas\b[^>]*aria-hidden="true"/, "Relieve es decorativo");
+assert.match(visualHome.body, /<button\b[^>]*hidden[^>]*>Pausar movimiento<\/button>/);
+assert.match(visualHome.body, /<a\b(?=[^>]*data-analytics-target="home:tools")[^>]*href="\/products"/);
+assert.match(visualHome.body, /<a\b(?=[^>]*data-analytics-target="home:meeting")[^>]*href="\/contact\?interest=reunion&amp;from=\/"/);
+assert.ok(spanishNav.includes("/wordmark.svg?v=continua#wordmark") && spanishNav.includes("/noam-enso.svg#enso"));
+assert.match(await (await get("/wordmark.svg")).text(), /viewBox="0 0 5177 1492"/);
+for (const path of ["/relieve.webp", "/relieve-movil.webp"]) {
+  assert.match((await get(path)).headers.get("content-type") ?? "", /^image\/webp/);
+}
 assert.doesNotMatch(visualHome.body, /Imagen ilustrativa|La preferencia se guarda solo en este navegador/);
 assert.ok(visualHome.body.includes("navigator:toggle"), "El Orientador debe medir aperturas cuando la analítica esté disponible");
 assert.ok(visualHome.body.includes('"@type":"WebSite"'), "La portada debe identificar el sitio en datos estructurados");
@@ -922,7 +930,7 @@ assert.equal((briefRssBody.match(/<item>/g) ?? []).length, 1, "El RSS no debe in
 const manifest = await get("/manifest.webmanifest");
 assert.equal(manifest.status, 200);
 const manifestBody = await manifest.json();
-assert.equal(manifestBody.short_name, "NOAM");
+assert.equal(manifestBody.short_name, "Noam");
 assert.equal(manifestBody.start_url, "/");
 
 const article = await expectHtml("/insights/mapa-riesgos-territoriales-inversion", "Cómo preparar un mapa de riesgos territoriales");

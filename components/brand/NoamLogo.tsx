@@ -19,13 +19,13 @@ export function NoamLogo({ variant = "wordmark", className = "", ...props }: Noa
   return (
     <svg
       role="img"
-      aria-label="NOAM"
+      aria-label="Noam"
       focusable="false"
-      viewBox={icon ? "0 0 56 56" : "0 0 242 56"}
+      viewBox={icon ? "0 0 56 56" : "0 0 5177 1492"}
       className={`${icon ? "noam-enso" : "noam-logo"} ${className}`.trim()}
       {...props}
     >
-      <use href={icon ? "/wordmark.svg#enso" : "/wordmark.svg#wordmark"} />
+      <use href={icon ? "/noam-enso.svg#enso" : "/wordmark.svg?v=continua#wordmark"} />
     </svg>
   );
 }

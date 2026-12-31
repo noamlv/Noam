@@ -9,6 +9,9 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["var(--font-sans)", "sans-serif"]
+      },
       colors: {
         canvas: "var(--color-canvas)",
         panel: "var(--color-panel)",

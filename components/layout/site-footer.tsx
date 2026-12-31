@@ -83,7 +83,7 @@ export function SiteFooter() {
 
         <div className="flex flex-col gap-5 pt-7 text-xs text-white/65 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-3">
-            <NextLink href={english ? "/en" : "/"} aria-label={english ? "NOAM, home" : "NOAM, inicio"} className="inline-flex min-h-11 items-center">
+            <NextLink href={english ? "/en" : "/"} aria-label={english ? "Noam, home" : "Noam, inicio"} className="inline-flex min-h-11 items-center">
               <NoamLogo className="noam-logo--footer" aria-hidden="true" />
             </NextLink>
             <span>© 2026 - 2027 · Lima, {english ? "Peru" : "Perú"}</span>

@@ -1,5 +1,5 @@
 export const siteConfig = {
-  name: "NOAM",
+  name: "Noam",
   legalName: "NOAM.PE",
   description:
     "Consultora de inteligencia pública y territorial. Estudios, sistemas de decisión e IA para gobiernos, empresas y organizaciones.",
