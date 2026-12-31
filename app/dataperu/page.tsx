@@ -10,7 +10,7 @@ import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "DataPerú",
-  description: "Consulta datos de municipios, inversión pública, agua, saneamiento y educación en el Perú. Cada publicación indica sus fuentes, periodo y límites.",
+  description: "Consulta datos de seguridad, deporte, municipios, inversión pública, agua, saneamiento y educación en el Perú.",
   path: "/dataperu"
 });
 
@@ -18,7 +18,7 @@ const decisionPaths = [
   {
     icon: FileChartColumn,
     title: "Análisis por tema",
-    description: "Compara cifras de residuos, planificación territorial, discapacidad y deporte.",
+    description: "Compara cifras de seguridad, deporte, residuos, planificación territorial y discapacidad.",
     href: "/dataperu/analisis",
     action: "Elegir un tema"
   },
@@ -46,6 +46,8 @@ const decisionPaths = [
 ];
 
 const modules = [
+  { icon: ShieldAlert, title: "Seguridad en el Perú", description: "Compara denuncias, victimización, personal policial y gasto en seguridad por región.", href: "/dataperu/seguridad" },
+  { icon: FileChartColumn, title: "Deporte en el Perú", description: "Compara instalaciones municipales, participación en campañas del IPD y resultados internacionales.", href: "/dataperu/deporte" },
   { icon: Droplets, title: "Agua y saneamiento", description: `Cobertura por red pública en ${formatMetric(waterSanitationSummary.districts)} distritos según los Censos Nacionales 2025.`, href: "/dataperu/agua-saneamiento" },
   { icon: GraduationCap, title: "Educación", description: `Matrícula en educación básica regular (EBR) por nivel, ámbito y tipo de gestión en ${formatMetric(educationSummary.districts)} distritos según el Minedu.`, href: "/dataperu/educacion" },
   { icon: MapPinned, title: "Mapa de gestión e inversión", description: "Compara cinco indicadores en un mapa con límites departamentales referenciales.", href: "/dataperu/mapa" },

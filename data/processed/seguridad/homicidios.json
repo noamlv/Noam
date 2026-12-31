@@ -1,0 +1,170 @@
+[
+  {
+    "id": "3-5",
+    "title": "Víctimas de homicidio",
+    "period": "Perú, del 1 de enero al 30 de noviembre de 2026. Registros preliminares de la PNP.",
+    "summary": "La PNP registró 2 312 víctimas de homicidio, una tasa acumulada de 6,7 por cada 100 000 habitantes. De ellas, 1 802 murieron por arma de fuego (77,9 %).",
+    "charts": [
+      {
+        "title": "Víctimas de homicidio por mes en 2026",
+        "kind": "line",
+        "unit": "víctimas",
+        "labels": ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Set", "Oct", "Nov"],
+        "series": [
+          {"name": "Víctimas", "values": [219, 202, 243, 196, 217, 202, 194, 199, 181, 208, 251]}
+        ]
+      },
+      {
+        "title": "Víctimas según el medio utilizado, enero a noviembre de 2026",
+        "kind": "bars",
+        "unit": "víctimas",
+        "labels": ["Arma de fuego", "Arma blanca", "Objeto contundente", "Otros"],
+        "series": [
+          {"name": "Víctimas", "values": [1802, 233, 48, 229]}
+        ]
+      },
+      {
+        "title": "Víctimas por arma de fuego y arma blanca por mes en 2026",
+        "kind": "line",
+        "unit": "víctimas",
+        "labels": ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Set", "Oct", "Nov"],
+        "series": [
+          {"name": "Arma de fuego", "values": [168, 162, 186, 155, 166, 169, 153, 148, 134, 174, 187]},
+          {"name": "Arma blanca", "values": [26, 19, 27, 16, 22, 17, 17, 23, 24, 12, 30]}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3-6",
+    "title": "Incidencia delictiva: denuncias y víctimas",
+    "period": "Perú, enero a noviembre de cada año de 2021 a 2026, según fecha de ocurrencia del hecho. Corte del SIDPOL al 30 de noviembre de 2026.",
+    "summary": "De enero a noviembre de 2026 se contabilizaron 785 866 denuncias, un 4,1 % menos que en los mismos meses de 2025. Las denuncias consignaron 717 534 víctimas, un 3,1 % menos.",
+    "charts": [
+      {
+        "title": "Denuncias de enero a noviembre de cada año",
+        "kind": "line",
+        "unit": "denuncias",
+        "labels": ["2021", "2022", "2023", "2024", "2025", "2026"],
+        "series": [
+          {"name": "Denuncias", "values": [680672, 794898, 947425, 926253, 819065, 785866]}
+        ]
+      },
+      {
+        "title": "Tasa de denuncias de enero a noviembre de cada año",
+        "kind": "line",
+        "unit": "denuncias por cada 100.000 habitantes",
+        "labels": ["2021", "2022", "2023", "2024", "2025", "2026"],
+        "series": [
+          {"name": "Tasa nacional", "values": [2060, 2380, 2809, 2721, 2384, 2267]}
+        ]
+      },
+      {
+        "title": "Víctimas registradas en denuncias de enero a noviembre de cada año",
+        "kind": "line",
+        "unit": "víctimas",
+        "labels": ["2021", "2022", "2023", "2024", "2025", "2026"],
+        "series": [
+          {"name": "Víctimas", "values": [635707, 729703, 866888, 838156, 740378, 717534]}
+        ]
+      },
+      {
+        "title": "Denuncias por mes de ocurrencia del hecho",
+        "kind": "line",
+        "unit": "denuncias",
+        "labels": ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Set", "Oct", "Nov"],
+        "series": [
+          {"name": "2025", "values": [78424, 74332, 82182, 75829, null, 71986, 73000, 72742, 71544, 73750, 71488]},
+          {"name": "2026", "values": [72021, 69306, 77643, 72683, 74996, 67923, 71139, 71668, 71386, null, 63448]}
+        ]
+      },
+      {
+        "title": "Los diez subtipos más denunciados de enero a noviembre de 2026",
+        "kind": "bars",
+        "unit": "denuncias",
+        "labels": ["Violencia contra la mujer y grupos vulnerables", "Hurto", "Peligro común", "Lesiones", "Robo", "Delitos informáticos contra el patrimonio", "Estafa", "Faltas contra las personas", "Violación de la libertad sexual", "Extorsión"],
+        "series": [
+          {"name": "Denuncias", "values": [198924, 163345, 58855, 48212, 45471, 40956, 33685, 27161, 20433, 19526]}
+        ]
+      },
+      {
+        "title": "Aumento de denuncias entre los diez subtipos más frecuentes, enero a noviembre de 2026 frente a 2025",
+        "kind": "bars",
+        "unit": "%",
+        "labels": ["Delitos informáticos contra el patrimonio", "Lesiones"],
+        "series": [
+          {"name": "Aumento", "values": [36, 5.4]}
+        ]
+      },
+      {
+        "title": "Reducción de denuncias entre los diez subtipos más frecuentes, enero a noviembre de 2026 frente a 2025",
+        "kind": "bars",
+        "unit": "%",
+        "labels": ["Extorsión", "Peligro común", "Robo", "Faltas contra las personas", "Estafa", "Violación de la libertad sexual", "Hurto", "Violencia contra la mujer y grupos vulnerables"],
+        "series": [
+          {"name": "Reducción", "values": [22.2, 17, 13.9, 11.9, 8.9, 8.1, 2, 1.6]}
+        ]
+      },
+      {
+        "title": "Denuncias por delitos patrimoniales de enero a noviembre. Una denuncia puede incluir varios subtipos",
+        "kind": "line",
+        "unit": "denuncias",
+        "labels": ["2021", "2022", "2023", "2024", "2025", "2026"],
+        "series": [
+          {"name": "Total de denuncias patrimoniales", "values": [230076, 309347, 439013, 415777, 328754, 303868]}
+        ]
+      },
+      {
+        "title": "Denuncias por hurto y robo de enero a noviembre",
+        "kind": "line",
+        "unit": "denuncias",
+        "labels": ["2021", "2022", "2023", "2024", "2025", "2026"],
+        "series": [
+          {"name": "Hurto", "values": [120241, 153729, 210167, 205026, 166598, 163345]},
+          {"name": "Robo", "values": [53304, 72675, 128947, 99777, 52816, 45471]}
+        ]
+      },
+      {
+        "title": "Denuncias por estafa y extorsión de enero a noviembre",
+        "kind": "line",
+        "unit": "denuncias",
+        "labels": ["2021", "2022", "2023", "2024", "2025", "2026"],
+        "series": [
+          {"name": "Estafa", "values": [18750, 24679, 31018, 37073, 36970, 33685]},
+          {"name": "Extorsión", "values": [3958, 14309, 20592, 19916, 25111, 19526]}
+        ]
+      },
+      {
+        "title": "Denuncias por daños, receptación y otros delitos patrimoniales de enero a noviembre",
+        "kind": "line",
+        "unit": "denuncias",
+        "labels": ["2021", "2022", "2023", "2024", "2025", "2026"],
+        "series": [
+          {"name": "Daños", "values": [6648, 8254, 9795, 10713, 10740, 11076]},
+          {"name": "Receptación", "values": [5549, 12641, 12962, 17461, 10794, 6552]},
+          {"name": "Otros", "values": [22697, 24436, 27224, 27734, 27645, 26045]}
+        ]
+      },
+      {
+        "title": "Delitos patrimoniales por día de ocurrencia: madrugada y mañana, enero a noviembre de 2026",
+        "kind": "bars",
+        "unit": "denuncias",
+        "labels": ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"],
+        "series": [
+          {"name": "Madrugada", "values": [8315, 6256, 6685, 7228, 7670, 9390, 11900]},
+          {"name": "Mañana", "values": [11344, 10840, 11525, 11626, 11572, 11221, 9804]}
+        ]
+      },
+      {
+        "title": "Delitos patrimoniales por día de ocurrencia: tarde y noche, enero a noviembre de 2026",
+        "kind": "bars",
+        "unit": "denuncias",
+        "labels": ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"],
+        "series": [
+          {"name": "Tarde", "values": [12342, 12613, 13163, 13250, 13612, 13727, 9702]},
+          {"name": "Noche", "values": [10384, 11360, 11518, 11917, 12792, 12435, 9677]}
+        ]
+      }
+    ]
+  }
+]

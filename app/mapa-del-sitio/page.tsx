@@ -1,4 +1,5 @@
 import NextLink from "next/link";
+import { securityPath } from "@/lib/seguridad-topics";
 import { Container, Heading, Section } from "@/components/ui";
 import { analysisLibrary } from "@/lib/analysis-library";
 import { courses } from "@/lib/courses";
@@ -16,6 +17,8 @@ const sections: { title: string; links: string[][] }[] = [
     title: "Análisis por tema",
     links: [
       ["/dataperu/analisis", "Análisis de DataPerú"],
+      [securityPath, "Seguridad en el Perú"],
+      ["/dataperu/deporte", "Deporte en el Perú"],
       ...analysisLibrary.map(item => [`/analisis/${item.slug}`, item.title])
     ]
   },

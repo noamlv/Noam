@@ -77,6 +77,7 @@ export default async function SectorPage({ params }: SectorPageProps) {
               <Eyebrow className="text-[#d9a48f]">{topic.kicker}</Eyebrow>
               <Heading as="h1" size="display" className="max-w-[13ch] text-white">{topic.title}</Heading>
               <p className="mt-7 max-w-2xl text-base leading-8 text-white/66">{topic.description}</p>
+              {slug === "seguridad-ciudadana" && <NextLink href="/dataperu/seguridad" className="mt-6 inline-block underline underline-offset-4">Ver denuncias y seguridad por región</NextLink>}
             </div>
             <div className="border-l border-white/15 pl-6">
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#d9a48f]">Pregunta de decisión</p>

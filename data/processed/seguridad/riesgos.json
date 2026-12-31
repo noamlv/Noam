@@ -1,0 +1,89 @@
+[
+  {
+    "id": "2-1",
+    "title": "Factores de riesgo y victimización en Apurímac",
+    "period": "Apurímac, 2019 a 2025.",
+    "summary": "La victimización bajó del 26,2 % en 2024 al 24,5 % en 2025, una diferencia de 1,7 puntos porcentuales. En 2025, Apurímac registró el mayor porcentaje de violencia psicológica contra la mujer entre las 26 regiones comparadas (48 %).",
+    "charts": [
+      {
+        "title": "Victimización en Apurímac",
+        "kind": "line",
+        "unit": "%",
+        "labels": ["2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+        "series": [
+          {"name": "Victimización", "values": [26.7, 24.7, 15.6, 23.8, 20.3, 26.2, 24.5]}
+        ]
+      },
+      {
+        "title": "Ejecución del presupuesto del programa 030 en Apurímac",
+        "kind": "line",
+        "unit": "proporción de 0 a 1",
+        "labels": ["2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+        "series": [
+          {"name": "Ejecución presupuestal del PP 030", "values": [0.7, 0.7, 0.8, 0.8, 0.8, 0.9, 0.9]}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "7-0",
+    "title": "Conflictos sociales en el Perú",
+    "period": "Perú, corte a enero de 2025. Todas las regiones y situaciones.",
+    "summary": "De los 374 conflictos sociales registrados, 319 estaban latentes (85,3 %), es decir, aún no se manifestaban. La minería fue la actividad con más conflictos: 112, casi 3 de cada 10.",
+    "charts": [
+      {
+        "title": "Nivel de riesgo",
+        "kind": "bars",
+        "unit": "conflictos",
+        "labels": ["Bajo", "Medio", "Alto"],
+        "series": [
+          {"name": "Conflictos sociales", "values": [152, 214, 8]}
+        ]
+      },
+      {
+        "title": "Estado del conflicto",
+        "kind": "bars",
+        "unit": "conflictos",
+        "labels": ["Latente", "Diálogo", "Controversia", "Escalamiento", "Crisis"],
+        "series": [
+          {"name": "Conflictos sociales", "values": [319, 22, 19, 9, 5]}
+        ]
+      },
+      {
+        "title": "A quién se dirige la demanda",
+        "kind": "bars",
+        "unit": "conflictos",
+        "labels": ["Gobierno nacional", "Empresa privada", "Gobierno regional", "Gobierno local", "Otros"],
+        "series": [
+          {"name": "Conflictos sociales", "values": [140, 132, 72, 21, 9]}
+        ]
+      },
+      {
+        "title": "Tipo de demanda",
+        "kind": "bars",
+        "unit": "conflictos",
+        "labels": [
+          "Gestión pública nacional", "Socioambiental", "Responsabilidad social",
+          "Gestión pública regional", "Ambiental", "Territorial", "Asuntos laborales",
+          "Gestión pública local", "Otros asuntos"
+        ],
+        "series": [
+          {"name": "Conflictos sociales", "values": [84, 78, 52, 45, 34, 29, 17, 7, 28]}
+        ]
+      },
+      {
+        "title": "Actividad vinculada al conflicto",
+        "kind": "bars",
+        "unit": "conflictos",
+        "labels": [
+          "Minería", "Hidrocarburos", "AG territorial", "AG nacional", "AG transporte",
+          "AG regional", "Minería informal", "Energéticos", "AG educación", "AG agropecuario",
+          "AG local", "Agroindustrial", "AG salud", "Otras actividades"
+        ],
+        "series": [
+          {"name": "Conflictos sociales", "values": [112, 37, 29, 26, 20, 18, 13, 10, 9, 8, 7, 5, 5, 75]}
+        ]
+      }
+    ]
+  }
+]

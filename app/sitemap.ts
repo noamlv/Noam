@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { securityPath, securityTopics } from "@/lib/seguridad-topics";
 import { CONTENT_TYPES } from "@/types/content";
 import { getAllContent } from "@/lib/content";
 import { getManagedPlatformCatalog } from "@/lib/platform-products";
@@ -31,6 +32,9 @@ const staticRoutes = [
   "/brief",
   "/dataperu",
   "/dataperu/analisis",
+  "/dataperu/deporte",
+  securityPath,
+  ...securityTopics.map(topic => securityPath + "/" + topic.slug),
   "/dataperu/agua-saneamiento",
   "/dataperu/educacion",
   "/dataperu/agendas-territoriales",

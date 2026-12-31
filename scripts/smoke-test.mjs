@@ -68,6 +68,9 @@ assert.match(new URL(courseLinks[0][1]).searchParams.get("text"), /precios y hor
 
 const publicPages = [
   ["/dataperu/analisis", "Análisis por tema"],
+  ["/dataperu/deporte", "Medallas internacionales"],
+  ["/dataperu/seguridad", "Seguridad en el Perú"],
+  ["/dataperu/seguridad/denuncias", "Denuncias por delito"],
   ["/barometro-ciudadano", "Barómetro ciudadano"],
   ["/analisis", "Explora los análisis por tema"],
   ["/analisis/residuos-municipales", "Generación de residuos municipales"],
@@ -201,6 +204,11 @@ for (const slug of ["residuos-municipales", "planes-territoriales", "registro-di
   assert.ok((await csv.text()).includes('"Filas faltantes en el ámbito"'));
 }
 const dataPeruHome = await expectHtml("/dataperu", "Ejecución del presupuesto municipal en 2025");
+const sports = await expectHtml("/dataperu/deporte", "Beneficiarios por federación en 2025");
+assert.match(sports.body, /Participación por sexo y edad/);
+assert.match(sports.body, /href="https:\/\/www\.gob\.pe\/38473-/);
+assert.doesNotMatch(sports.body, /href="[^"]+\.pdf[?#"]/i);
+assert.ok(sports.body.includes('href="/analisis/apoyo-deportista#datos"'));
 assert.doesNotMatch(dataPeruHome.body, /Índice ilustrativo|Vista de demostración/);
 assert.ok(dataPeruHome.body.includes('href="/contact?interest=demo-observatorio&amp;from=/dataperu"'));
 const dataPeruAnalyses = await expectHtml("/dataperu/analisis", "Residuos municipales");

@@ -17,8 +17,15 @@ import { sectorTopics } from "@/lib/dataperu-sectors";
 import { planometroAxes, planometroParties } from "@/lib/planometro";
 import { departmentResearch } from "@/lib/department-research";
 import { publicSearchPages } from "@/lib/public-search-pages";
+import { securityPath, securityTopics } from "@/lib/seguridad-topics";
 
 const curatedEntries: SearchEntry[] = [
+  { id: "product:dataperu-security", title: "Seguridad en el Perú", description: "Compara denuncias por región, victimización, recursos policiales y presupuesto municipal.", href: securityPath, kind: "product", label: "DataPerú", topic: "gobierno", keywords: ["seguridad ciudadana", "MININTER", "PNP", "delitos", "SIDPOL", "Observatorio"] },
+  ...securityTopics.map(({ title, slug, description }): SearchEntry => ({
+    id: "security:" + slug, title, description, href: securityPath + "/" + slug, kind: "product",
+    label: "DataPerú · Seguridad", topic: "gobierno", keywords: ["seguridad ciudadana", "MININTER", "PNP", slug]
+  })),
+  { id: "product:dataperu-sport", title: "Deporte en el Perú", description: "Medallas, apoyo al deportista por federación, instalaciones municipales y participación por sexo y edad.", href: "/dataperu/deporte", kind: "product", label: "DataPerú", topic: "gobierno", keywords: ["deporte", "IPD", "medallas", "estadios", "piscinas", "infraestructura deportiva", "losas", "PAD", "maratonistas", "federaciones", "participación deportiva"] },
   { id: "product:dataperu-analysis", title: "DataPerú: análisis por tema", description: "Páginas con datos, gráficos y fuentes de residuos, planeamiento, discapacidad y deporte. Consulta y filtra los datos en cada página.", href: "/dataperu/analisis", kind: "product", label: "Análisis de DataPerú", topic: "gobierno", featured: true, keywords: ["análisis", "dashboard", "gráficos", "residuos", "discapacidad", "deporte", "planeamiento"] },
   { id: "product:citizen-barometer", title: "Barómetro ciudadano", description: "Análisis de encuestas y opinión pública. Consulta el estudio de IMASEN de enero de 2026, sus resultados y metodología.", href: "/barometro-ciudadano", kind: "product", label: "Encuestas analizadas", topic: "gobierno", featured: true, keywords: ["encuestas", "opinión pública", "barómetro", "IMASEN"] },
   { id: "study:panorama", title: "Panorama municipal del Perú 2025", description: "Estudio insignia sobre 1,891 municipalidades, capacidades, recursos e inversión.", href: "/dataperu/panorama-municipal-2025", kind: "evidence", label: "Estudio insignia", topic: "gobierno", featured: true, keywords: ["municipalidades", "gobierno local", "RENAMU", "MEF", "Perú"], date: "2026-07-16" },

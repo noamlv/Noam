@@ -1,0 +1,286 @@
+[
+  {
+    "id": "6-1",
+    "title": "Operativos y resultados policiales",
+    "period": "Perú, enero de 2025 a noviembre de 2026. Cifras actualizadas al 7 de diciembre de 2026, sujetas a revisión.",
+    "summary": "De enero a noviembre de 2026, la PNP realizó 1 179 128 operativos, un 13,4 % más que en los mismos meses de 2025. En ese periodo, el número de detenidos pasó de 337 693 a 315 999, una caída del 6,4 %.",
+    "charts": [
+      {
+        "title": "Operativos policiales por mes",
+        "kind": "line",
+        "unit": "operativos",
+        "labels": ["Ene 2025", "Feb 2025", "Mar 2025", "Abr 2025", "May 2025", "Jun 2025", "Jul 2025", "Ago 2025", "Set 2025", "Oct 2025", "Nov 2025", "Dic 2025", "Ene 2026", "Feb 2026", "Mar 2026", "Abr 2026", "May 2026", "Jun 2026", "Jul 2026", "Ago 2026", "Set 2026", "Oct 2026", "Nov 2026"],
+        "series": [
+          {
+            "name": "Operativos",
+            "values": [86911, 87903, 100164, 98962, 99420, 95781, 99710, 96353, 91657, 89577, 93228, 84095, 93368, 91254, 106182, 96327, 108765, 101335, 110201, 126677, 128684, 112378, 103957]
+          }
+        ]
+      },
+      {
+        "title": "Operativos por unidad policial, enero a noviembre de 2026",
+        "kind": "bars",
+        "unit": "operativos",
+        "labels": ["Regiones policiales", "Frente policial del VRAEM", "Dirección Nacional de Investigación Criminal", "Dirección Nacional de Orden y Seguridad"],
+        "series": [
+          {
+            "name": "Operativos",
+            "values": [1013307, 28620, 46781, 90420]
+          }
+        ]
+      },
+      {
+        "title": "Operativos de las regiones policiales, enero a noviembre de 2026",
+        "kind": "bars",
+        "unit": "operativos",
+        "labels": ["Amazonas", "Áncash", "Apurímac", "Arequipa", "Ayacucho", "Cajamarca", "Callao", "Cusco", "Huancavelica", "Huánuco", "Ica", "Junín", "La Libertad", "Lambayeque", "Lima", "Lima Norte", "Lima Sur", "Loreto", "Madre de Dios", "Moquegua", "Pasco", "Piura", "Puno", "San Martín", "Tacna", "Tumbes", "Ucayali"],
+        "series": [
+          {
+            "name": "Operativos",
+            "values": [63004, 83267, 17532, 49542, 10012, 60366, 35609, 80372, 19795, 43606, 52238, 34824, 10451, 60270, 83225, 13916, 24213, 12153, 11716, 19122, 24560, 88627, 12756, 40578, 32735, 17284, 11534]
+          }
+        ]
+      },
+      {
+        "title": "Detenidos por la PNP de enero a noviembre",
+        "kind": "bars",
+        "unit": "detenidos",
+        "labels": ["Peruanos por diversos delitos", "Extranjeros por diversos delitos", "Personas con requisitoria"],
+        "series": [
+          {
+            "name": "2025",
+            "values": [252072, 14111, 71510]
+          },
+          {
+            "name": "2026",
+            "values": [233832, 12570, 69597]
+          }
+        ]
+      },
+      {
+        "title": "Grupos criminales desarticulados de enero a noviembre",
+        "kind": "bars",
+        "unit": "grupos",
+        "labels": ["Bandas criminales", "Organizaciones criminales"],
+        "series": [
+          {
+            "name": "2025",
+            "values": [12615, 212]
+          },
+          {
+            "name": "2026",
+            "values": [12664, 203]
+          }
+        ]
+      },
+      {
+        "title": "Armas incautadas de enero a noviembre",
+        "kind": "bars",
+        "unit": "armas",
+        "labels": ["Armas blancas", "Armas de fuego"],
+        "series": [
+          {
+            "name": "2025",
+            "values": [5969, 6644]
+          },
+          {
+            "name": "2026",
+            "values": [6079, 6690]
+          }
+        ]
+      },
+      {
+        "title": "Drogas decomisadas al por menor de enero a noviembre",
+        "kind": "bars",
+        "unit": "envoltorios",
+        "labels": ["Clorhidrato de cocaína", "Marihuana", "Pasta básica de cocaína"],
+        "series": [
+          {
+            "name": "2025",
+            "values": [67926, 176922, 2178829]
+          },
+          {
+            "name": "2026",
+            "values": [52075, 129493, 2020442]
+          }
+        ]
+      },
+      {
+        "title": "Drogas decomisadas al por mayor de enero a noviembre (kilos redondeados)",
+        "kind": "bars",
+        "unit": "kg",
+        "labels": ["Clorhidrato de cocaína", "Marihuana", "Pasta básica de cocaína"],
+        "series": [
+          {
+            "name": "2025",
+            "values": [32469, 123884, 14127]
+          },
+          {
+            "name": "2026",
+            "values": [18549, 99956, 5198]
+          }
+        ]
+      },
+      {
+        "title": "Valor de las incautaciones de enero a noviembre",
+        "kind": "bars",
+        "unit": "S/",
+        "labels": ["Valor del contrabando", "Dinero incautado"],
+        "series": [
+          {
+            "name": "2025",
+            "values": [444803475, 14420618]
+          },
+          {
+            "name": "2026",
+            "values": [563436554, 58506967]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "6-3",
+    "title": "Personal policial por región y función",
+    "period": "Perú, noviembre de 2026. Actualización: 1 de diciembre de 2026. Las cifras regionales excluyen al personal en reubicación y las tasas usan la población proyectada para 2025.",
+    "summary": "Por cada 100 000 habitantes había 396 policías en el país, de los cuales 154 estaban en comisarías básicas o especializadas. La tasa de personal en estas comisarías iba de 92 en Lima Metropolitana a 318 en Tumbes.",
+    "charts": [
+      {
+        "title": "Personal policial por cada 100 000 habitantes",
+        "kind": "bars",
+        "unit": "efectivos por 100 000 habitantes",
+        "labels": ["Amazonas", "Áncash", "Apurímac", "Arequipa", "Ayacucho", "Cajamarca", "Cusco", "Huancavelica", "Huánuco", "Ica", "Junín", "La Libertad", "Lambayeque", "Lima Metropolitana", "Loreto", "Madre de Dios", "Moquegua", "Pasco", "Piura", "Callao", "Puno", "Región Lima", "San Martín", "Tacna", "Tumbes", "Ucayali"],
+        "series": [
+          {
+            "name": "Toda la PNP",
+            "values": [392, 397, 575, 392, 426, 282, 482, 510, 483, 316, 444, 263, 407, 445, 279, 519, 472, 414, 257, 393, 384, 301, 441, 575, 662, 321]
+          },
+          {
+            "name": "En comisarías básicas y especializadas",
+            "values": [253, 221, 306, 194, 183, 163, 239, 317, 194, 154, 196, 122, 190, 92, 111, 172, 226, 261, 141, 159, 183, 145, 223, 210, 318, 129]
+          }
+        ]
+      },
+      {
+        "title": "Personal policial asignado por región",
+        "kind": "bars",
+        "unit": "efectivos",
+        "labels": ["Amazonas", "Áncash", "Apurímac", "Arequipa", "Ayacucho", "Cajamarca", "Cusco", "Huancavelica", "Huánuco", "Ica", "Junín", "La Libertad", "Lambayeque", "Lima Metropolitana", "Loreto", "Madre de Dios", "Moquegua", "Pasco", "Piura", "Callao", "Puno", "Región Lima", "San Martín", "Tacna", "Tumbes", "Ucayali"],
+        "series": [
+          {
+            "name": "Toda la PNP",
+            "values": [1685, 4797, 2433, 6493, 2849, 4066, 6821, 1631, 3557, 3497, 6149, 5743, 5635, 47013, 2988, 1086, 966, 1083, 5635, 4907, 4575, 3154, 4257, 2346, 1811, 2130]
+          },
+          {
+            "name": "En comisarías básicas y especializadas",
+            "values": [1090, 2670, 1294, 3214, 1224, 2352, 3382, 1014, 1433, 1706, 2709, 2658, 2621, 9738, 1190, 360, 462, 682, 3098, 1983, 2183, 1521, 2156, 856, 871, 856]
+          }
+        ]
+      },
+      {
+        "title": "Porcentaje de mujeres entre el personal policial de cada región",
+        "kind": "bars",
+        "unit": "%",
+        "labels": ["Amazonas", "Áncash", "Apurímac", "Arequipa", "Ayacucho", "Cajamarca", "Cusco", "Huancavelica", "Huánuco", "Ica", "Junín", "La Libertad", "Lambayeque", "Lima Metropolitana", "Loreto", "Madre de Dios", "Moquegua", "Pasco", "Piura", "Callao", "Puno", "Región Lima", "San Martín", "Tacna", "Tumbes", "Ucayali"],
+        "series": [
+          {
+            "name": "Toda la PNP",
+            "values": [11.3, 15.9, 13.4, 21.2, 11.6, 14, 14.3, 9.9, 13.7, 13.6, 22.2, 12.8, 18.1, 22.3, 13.3, 4.2, 18.5, 7.8, 14.1, 16.4, 13.3, 6.6, 10.2, 20.9, 9.7, 11.9]
+          },
+          {
+            "name": "En comisarías básicas y especializadas",
+            "values": [9.4, 11, 9.8, 20, 6.1, 10.7, 12.7, 7.9, 11.3, 10.3, 18.5, 8.3, 14.3, 12.9, 11.8, 3.3, 13.4, 7.5, 10.7, 9.8, 11.1, 5.9, 8.1, 18.7, 9.2, 9]
+          }
+        ]
+      },
+      {
+        "title": "Personal policial según función en el país",
+        "kind": "bars",
+        "unit": "efectivos",
+        "labels": ["Operativa", "Administrativa", "Sin función definida"],
+        "series": [
+          {
+            "name": "Toda la PNP",
+            "values": [108974, 26280, 2054]
+          },
+          {
+            "name": "En comisarías básicas y especializadas",
+            "values": [47776, 5303, 244]
+          }
+        ]
+      },
+      {
+        "title": "Personal policial con idiomas registrados por grupo de lenguas",
+        "kind": "bars",
+        "unit": "efectivos",
+        "labels": ["Lenguas originarias", "Idiomas extranjeros"],
+        "series": [
+          {
+            "name": "Personal policial",
+            "values": [255, 7695]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "6-4",
+    "title": "Composición del personal de la PNP",
+    "period": "Perú, total nacional de la PNP sin filtros geográficos. Información actualizada al 1 de diciembre de 2026.",
+    "summary": "La PNP registró 137 308 efectivos, de los cuales 23 742 eran mujeres (17,3 %). Las comisarías básicas y especializadas reunían a 53 323 efectivos, el 38,8 % del total.",
+    "charts": [
+      {
+        "title": "Personal policial por tipo de dependencia",
+        "kind": "bars",
+        "unit": "efectivos",
+        "labels": ["Comisarías básicas", "Comisarías especializadas", "Departamentos de investigación criminal (DEPINCRI)", "Otras dependencias"],
+        "series": [
+          {
+            "name": "Personal policial",
+            "values": [50490, 2833, 6996, 76989]
+          }
+        ]
+      },
+      {
+        "title": "Personal policial por sexo",
+        "kind": "bars",
+        "unit": "efectivos",
+        "labels": ["Hombres", "Mujeres"],
+        "series": [
+          {
+            "name": "Personal policial",
+            "values": [113566, 23742]
+          }
+        ]
+      },
+      {
+        "title": "Oficiales y suboficiales por condición y sexo",
+        "kind": "bars",
+        "unit": "efectivos",
+        "labels": ["Oficiales de armas", "Oficiales de servicios", "Suboficiales de armas", "Suboficiales de servicios"],
+        "series": [
+          {
+            "name": "Hombres",
+            "values": [6318, 1232, 105014, 1001]
+          },
+          {
+            "name": "Mujeres",
+            "values": [960, 1745, 20105, 932]
+          }
+        ]
+      },
+      {
+        "title": "Personal con estudios superiores adicionales, según nivel alcanzado",
+        "kind": "bars",
+        "unit": "efectivos",
+        "labels": ["Bachiller", "Título profesional", "Maestría", "Doctorado"],
+        "series": [
+          {
+            "name": "Personal con estudios adicionales",
+            "values": [1292, 6660, 1744, 176]
+          }
+        ]
+      }
+    ]
+  }
+]

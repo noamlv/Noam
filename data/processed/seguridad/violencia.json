@@ -1,0 +1,426 @@
+[
+  {
+    "id": "3-0",
+    "title": "Denuncias de violencia contra la mujer y los integrantes del grupo familiar",
+    "period": "Perú, del 1 de enero de 2019 al 30 de noviembre de 2026, según la fecha de los hechos.",
+    "summary": "La Policía contabilizó 198 924 denuncias por hechos ocurridos de enero a noviembre de 2026, un 1,6 % menos que en los mismos meses de 2025. El 81,06 % incluyó violencia psicológica y el 49,60 % violencia física; una denuncia puede incluir varias modalidades.",
+    "charts": [
+      {
+        "title": "Denuncias por hechos ocurridos de enero a noviembre",
+        "kind": "bars",
+        "unit": "denuncias",
+        "labels": ["Ene-nov 2025", "Ene-nov 2026"],
+        "series": [
+          {
+            "name": "Perú",
+            "values": [202244, 198924]
+          }
+        ]
+      },
+      {
+        "title": "Denuncias por mes de ocurrencia, enero de 2025 a noviembre de 2026",
+        "kind": "line",
+        "unit": "denuncias",
+        "labels": ["Ene 2025", "Feb 2025", "Mar 2025", "Abr 2025", "May 2025", "Jun 2025", "Jul 2025", "Ago 2025", "Sep 2025", "Oct 2025", "Nov 2025", "Dic 2025", "Ene 2026", "Feb 2026", "Mar 2026", "Abr 2026", "May 2026", "Jun 2026", "Jul 2026", "Ago 2026", "Sep 2026", "Oct 2026", "Nov 2026"],
+        "series": [
+          {
+            "name": "Perú",
+            "values": [20955, 19294, 21098, 18773, 17635, 17341, 16751, 17321, 17347, 17451, 18278, 17360, 19189, 18114, 20208, 18210, 18702, 17368, 17659, 17872, 17310, 18112, 16180]
+          }
+        ]
+      },
+      {
+        "title": "Denuncias por ámbito territorial, enero a noviembre de 2026",
+        "kind": "bars",
+        "unit": "denuncias",
+        "labels": ["Lima Metropolitana", "Arequipa", "Cusco", "Callao", "Lambayeque", "Ica", "Piura", "La Libertad", "Junín", "Áncash", "Región Lima", "Cajamarca", "San Martín", "Huánuco", "Ayacucho", "Puno", "Loreto", "Apurímac", "Tacna", "Amazonas", "Ucayali", "Moquegua", "Tumbes", "Madre de Dios", "Huancavelica", "Pasco"],
+        "series": [
+          {
+            "name": "Denuncias",
+            "values": [69176, 12911, 9721, 9252, 9109, 8527, 8442, 7885, 7789, 7625, 7032, 4943, 4210, 4185, 4078, 3534, 3502, 3310, 3164, 1917, 1862, 1762, 1699, 1510, 931, 848]
+          }
+        ]
+      },
+      {
+        "title": "Modalidades que figuran en las denuncias, enero a noviembre de 2026",
+        "kind": "bars",
+        "unit": "denuncias",
+        "labels": ["Psicológica", "Física", "Económica o patrimonial", "Sexual", "Otras"],
+        "series": [
+          {
+            "name": "Denuncias por modalidad",
+            "values": [161245, 98668, 9606, 2223, 358]
+          }
+        ]
+      },
+      {
+        "title": "Denuncias por año completo",
+        "kind": "line",
+        "unit": "denuncias",
+        "labels": ["2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+        "series": [
+          {
+            "name": "Perú",
+            "values": [296994, 250398, 258110, 247479, 256307, 244086, 219604]
+          }
+        ]
+      },
+      {
+        "title": "Violencia psicológica y física por año completo",
+        "kind": "line",
+        "unit": "denuncias",
+        "labels": ["2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+        "series": [
+          {
+            "name": "Psicológica",
+            "values": [145278, 185207, 200792, 195119, 206102, 198161, 178808]
+          },
+          {
+            "name": "Física",
+            "values": [156286, 123827, 127869, 124676, 127517, 121177, 107358]
+          }
+        ]
+      },
+      {
+        "title": "Otras modalidades de violencia por año completo",
+        "kind": "line",
+        "unit": "denuncias",
+        "labels": ["2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+        "series": [
+          {
+            "name": "Económica o patrimonial",
+            "values": [8498, 8473, 9657, 9888, 10598, 10651, 10028]
+          },
+          {
+            "name": "Sexual",
+            "values": [1212, 1311, 1467, 2152, 3038, 2901, 2567]
+          },
+          {
+            "name": "Otras",
+            "values": [511, 144, 173, 326, 308, 309, 304]
+          }
+        ]
+      },
+      {
+        "title": "Denuncias por mes de ocurrencia, 2022 a 2024",
+        "kind": "line",
+        "unit": "denuncias",
+        "labels": ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
+        "series": [
+          {
+            "name": "2022",
+            "values": [22141, 20973, 23812, 21553, 21638, 19545, 20108, 19679, 19277, 19954, 19738, 19061]
+          },
+          {
+            "name": "2023",
+            "values": [20722, 20721, 22810, 22951, 22052, 20352, 21457, 21004, 20624, 21815, 20708, 21091]
+          },
+          {
+            "name": "2024",
+            "values": [22420, 22248, 22353, 20789, 19557, 19253, 18896, 19155, 19553, 19271, 19537, 21054]
+          }
+        ]
+      },
+      {
+        "title": "Denuncias por mes de ocurrencia, 2019 a 2021",
+        "kind": "line",
+        "unit": "denuncias",
+        "labels": ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
+        "series": [
+          {
+            "name": "2019",
+            "values": [27154, 24717, 27366, 24536, 24535, 24404, 23073, 22638, 23651, 23770, 24925, 26225]
+          },
+          {
+            "name": "2020",
+            "values": [30913, 29221, 21116, 8608, 12423, 15547, 18275, 19539, 21407, 24333, 24789, 24227]
+          },
+          {
+            "name": "2021",
+            "values": [24797, 20770, 23006, 20096, 20849, 20030, 21023, 21692, 20587, 21994, 21543, 21723]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3-1",
+    "title": "Central Única de Denuncias: comunicaciones y delitos informáticos",
+    "period": "Perú, del 1 de enero al 31 de octubre de 2026. Comunicaciones de todos los temas y denuncias admitidas por delitos informáticos.",
+    "summary": "La Central recibió 69 100 comunicaciones de todos los temas, 37 578 de ellas por la línea 1818. Admitió 2 109 denuncias por delitos informáticos y octubre fue el mes con más denuncias de ese tipo (344).",
+    "charts": [
+      {
+        "title": "Comunicaciones recibidas por canal, todos los temas",
+        "kind": "bars",
+        "unit": "comunicaciones",
+        "labels": ["Línea 1818", "Portal web", "Correo electrónico", "Aplicación y otros"],
+        "series": [
+          {
+            "name": "Comunicaciones",
+            "values": [37578, 30280, 723, 519]
+          }
+        ]
+      },
+      {
+        "title": "Denuncias admitidas por delitos informáticos, por mes",
+        "kind": "line",
+        "unit": "denuncias",
+        "labels": ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct"],
+        "series": [
+          {
+            "name": "Delitos informáticos",
+            "values": [138, 119, 138, 196, 208, 198, 207, 257, 304, 344]
+          }
+        ]
+      },
+      {
+        "title": "Delitos informáticos por canal de recepción",
+        "kind": "bars",
+        "unit": "denuncias",
+        "labels": ["Portal web", "Línea 1818", "Correo, aplicación y otros"],
+        "series": [
+          {
+            "name": "Denuncias admitidas",
+            "values": [1141, 816, 152]
+          }
+        ]
+      },
+      {
+        "title": "Delitos informáticos por subtema",
+        "kind": "bars",
+        "unit": "denuncias",
+        "labels": ["Delitos informáticos", "Préstamos informáticos extorsivos", "Pornografía infantil"],
+        "series": [
+          {
+            "name": "Denuncias admitidas",
+            "values": [1208, 827, 74]
+          }
+        ]
+      },
+      {
+        "title": "Delitos informáticos por ámbito territorial",
+        "kind": "bars",
+        "unit": "denuncias",
+        "labels": ["Lima Metropolitana", "Callao", "Arequipa", "La Libertad", "Piura", "Junín", "Lambayeque", "Ica", "Cusco", "Áncash", "Región Lima", "Cajamarca", "San Martín", "Puno", "Huánuco", "Loreto", "Ayacucho", "Ucayali", "Tacna", "Otras regiones y sin dato"],
+        "series": [
+          {
+            "name": "Denuncias admitidas",
+            "values": [1203, 103, 101, 87, 87, 71, 60, 49, 46, 39, 31, 30, 30, 28, 26, 21, 18, 18, 14, 47]
+          }
+        ]
+      },
+      {
+        "title": "Delitos informáticos por sexo de quien denuncia",
+        "kind": "bars",
+        "unit": "denuncias",
+        "labels": ["Femenino", "Masculino", "Sin precisar"],
+        "series": [
+          {
+            "name": "Denuncias admitidas",
+            "values": [1082, 951, 76]
+          }
+        ]
+      },
+      {
+        "title": "Delitos informáticos por día de recepción",
+        "kind": "bars",
+        "unit": "denuncias",
+        "labels": ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"],
+        "series": [
+          {
+            "name": "Denuncias admitidas",
+            "values": [334, 370, 361, 329, 291, 259, 165]
+          }
+        ]
+      },
+      {
+        "title": "Delitos informáticos por hora de recepción",
+        "kind": "bars",
+        "unit": "denuncias",
+        "labels": ["00:00 a 03:59", "04:00 a 07:59", "08:00 a 11:59", "12:00 a 15:59", "16:00 a 19:59", "20:00 a 23:59"],
+        "series": [
+          {
+            "name": "Denuncias admitidas",
+            "values": [102, 58, 564, 571, 482, 332]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3-2",
+    "title": "Tasas de denuncias de violencia contra la mujer y el grupo familiar",
+    "period": "Perú, corte al 30 de noviembre de 2026. Tasas anuales hasta 2025 y modalidades de enero a noviembre de 2026.",
+    "summary": "En 2025, la tasa nacional fue de 63,9 denuncias por cada 10 000 habitantes y las tasas más altas se registraron en Apurímac (96,9) y Arequipa (92,0). La tasa nacional de enero a noviembre de 2026 fue de 57,4 y no es comparable con un año completo.",
+    "charts": [
+      {
+        "title": "Tasa nacional de denuncias por año completo",
+        "kind": "line",
+        "unit": "denuncias por 10 000 habitantes",
+        "labels": ["2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+        "series": [
+          {
+            "name": "Perú",
+            "values": [92.4, 76.7, 78.1, 74.1, 76, 71.7, 63.9]
+          }
+        ]
+      },
+      {
+        "title": "Tasas anuales por ámbito territorial, 2024 y 2025",
+        "kind": "bars",
+        "unit": "denuncias por 10 000 habitantes",
+        "labels": ["Apurímac", "Arequipa", "Moquegua", "Cusco", "Ica", "Tacna", "Callao", "Lambayeque", "Lima Metropolitana", "Madre de Dios", "Región Lima", "Tumbes", "Junín", "Áncash", "Ayacucho", "Huánuco", "Amazonas", "San Martín", "Piura", "La Libertad", "Cajamarca", "Pasco", "Puno", "Loreto", "Huancavelica", "Ucayali"],
+        "series": [
+          {
+            "name": "2024",
+            "values": [103.8, 109.6, 112.7, 89.2, 83.3, 88.7, 82.3, 77.6, 78.5, 98.2, 77.8, 69.5, 71.7, 80.8, 72.4, 67, 63.3, 62.9, 52, 48.2, 48.3, 42.7, 49.7, 40.6, 41, 40.4]
+          },
+          {
+            "name": "2025",
+            "values": [96.9, 92, 82.9, 82.7, 81.3, 81.2, 75.9, 73.7, 72.7, 72.1, 71.3, 68.2, 65.9, 65.5, 65.2, 61.3, 51, 50.8, 43.1, 39.9, 39.8, 38.8, 37.5, 36.4, 36.3, 29.4]
+          }
+        ]
+      },
+      {
+        "title": "Tasa anual de denuncias en Lima Metropolitana",
+        "kind": "line",
+        "unit": "denuncias por 10 000 habitantes",
+        "labels": ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+        "series": [
+          {
+            "name": "Lima Metropolitana",
+            "values": [89.4, 99.7, 80.3, 78.6, 78.6, 82.8, 78.5, 72.7]
+          }
+        ]
+      },
+      {
+        "title": "Modalidades en Lima Metropolitana, enero a noviembre de 2026 (pueden coincidir)",
+        "kind": "bars",
+        "unit": "%",
+        "labels": ["Psicológica", "Física", "Económica", "Sexual", "Otras"],
+        "series": [
+          {
+            "name": "Porcentaje de denuncias",
+            "values": [79.2, 42.9, 7.5, 0.8, 0.3]
+          }
+        ]
+      },
+      {
+        "title": "Violencia psicológica y física en las diez provincias con más denuncias, enero a noviembre de 2026",
+        "kind": "bars",
+        "unit": "denuncias",
+        "labels": ["Lima Metropolitana", "Arequipa", "Callao", "Chiclayo", "Trujillo", "Piura", "Huancayo", "Cusco", "Ica", "Santa"],
+        "series": [
+          {
+            "name": "Psicológica",
+            "values": [54763, 7909, 6515, 6197, 4512, 4128, 3317, 3044, 3330, 3700]
+          },
+          {
+            "name": "Física",
+            "values": [29689, 4940, 3705, 3589, 2667, 2471, 2414, 2186, 1954, 1698]
+          }
+        ]
+      },
+      {
+        "title": "Tasas anuales por ámbito territorial, 2022 y 2023",
+        "kind": "bars",
+        "unit": "denuncias por 10 000 habitantes",
+        "labels": ["Apurímac", "Arequipa", "Moquegua", "Cusco", "Ica", "Tacna", "Callao", "Lambayeque", "Lima Metropolitana", "Madre de Dios", "Región Lima", "Tumbes", "Junín", "Áncash", "Ayacucho", "Huánuco", "Amazonas", "San Martín", "Piura", "La Libertad", "Cajamarca", "Pasco", "Puno", "Loreto", "Huancavelica", "Ucayali"],
+        "series": [
+          {
+            "name": "2022",
+            "values": [114, 116, 123, 89, 85, 104, 80, 85, 79, 124, 72, 79, 81, 82, 72, 74, 63, 64, 60, 52, 45, 55, 53, 39, 42, 49]
+          },
+          {
+            "name": "2023",
+            "values": [105, 122, 131, 93, 88, 92, 85, 87, 83, 101, 82, 85, 84, 83, 71, 71, 69, 64, 57, 56, 49, 49, 42, 39, 41, 43]
+          }
+        ]
+      },
+      {
+        "title": "Tasas anuales por ámbito territorial, 2020 y 2021",
+        "kind": "bars",
+        "unit": "denuncias por 10 000 habitantes",
+        "labels": ["Apurímac", "Arequipa", "Moquegua", "Cusco", "Ica", "Tacna", "Callao", "Lambayeque", "Lima Metropolitana", "Madre de Dios", "Región Lima", "Tumbes", "Junín", "Áncash", "Ayacucho", "Huánuco", "Amazonas", "San Martín", "Piura", "La Libertad", "Cajamarca", "Pasco", "Puno", "Loreto", "Huancavelica", "Ucayali"],
+        "series": [
+          {
+            "name": "2020",
+            "values": [125, 129, 113, 87, 97, 112, 88, 80, 80, 148, 85, 83, 90, 84, 78, 77, 60, 59, 63, 52, 47, 61, 52, 36, 34, 48]
+          },
+          {
+            "name": "2021",
+            "values": [126, 123, 128, 89, 93, 106, 90, 89, 79, 145, 84, 84, 87, 87, 80, 80, 64, 70, 68, 52, 50, 65, 63, 40, 44, 58]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3-3",
+    "title": "Víctimas de feminicidio",
+    "period": "Perú, 2015 a 2024. Desgloses nacionales de 2024.",
+    "summary": "En 2024 hubo 154 víctimas de feminicidio, la cifra anual más alta de 2015 a 2024. Fueron 8 víctimas más que en 2023, un aumento del 5,5 %.",
+    "charts": [
+      {
+        "title": "Víctimas de feminicidio por año",
+        "kind": "line",
+        "unit": "víctimas",
+        "labels": ["2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024"],
+        "series": [
+          {
+            "name": "Perú",
+            "values": [84, 106, 131, 150, 148, 137, 141, 147, 146, 154]
+          }
+        ]
+      },
+      {
+        "title": "Variación del número de víctimas frente al año anterior",
+        "kind": "line",
+        "unit": "%",
+        "labels": ["2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024"],
+        "series": [
+          {
+            "name": "Variación anual",
+            "values": [26.2, 23.6, 14.5, -1.3, -7.4, 2.9, 4.3, -0.7, 5.5]
+          }
+        ]
+      },
+      {
+        "title": "Tasa nacional de feminicidio en regiones con al menos 100 000 mujeres",
+        "kind": "line",
+        "unit": "por 100 000 habitantes",
+        "labels": ["2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024"],
+        "series": [
+          {
+            "name": "Tasa nacional",
+            "values": [0.5, 0.7, 0.8, 0.9, 0.9, 0.8, 0.8, 0.9, 0.9, 0.9]
+          }
+        ]
+      },
+      {
+        "title": "Víctimas por grupo de edad en 2024",
+        "kind": "bars",
+        "unit": "víctimas",
+        "labels": ["Menores de 30 años", "30 a 44 años", "45 años o más"],
+        "series": [
+          {
+            "name": "Víctimas",
+            "values": [70, 50, 34]
+          }
+        ]
+      },
+      {
+        "title": "Víctimas por medio utilizado en 2024",
+        "kind": "bars",
+        "unit": "víctimas",
+        "labels": ["Arma blanca", "Estrangulamiento, asfixia o ahogamiento", "Arma de fuego", "Objeto contundente", "Agresión física", "Otros medios o sin precisar"],
+        "series": [
+          {
+            "name": "Víctimas",
+            "values": [42, 41, 14, 14, 12, 31]
+          }
+        ]
+      }
+    ]
+  }
+]
