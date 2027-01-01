@@ -2,36 +2,62 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { X } from "lucide-react";
+import { ArrowUpRight, Minus, Plus, SlidersHorizontal, X } from "lucide-react";
 import { decodeConsent, type Consent } from "@/lib/consent";
 import { clearPreferences, privacyOptOut, saveConsent, useConsentValue } from "./browser-consent";
 
 const copy = {
   es: {
     label: "Cookies", settings: "Preferencias de cookies", accept: "Aceptar todas", reject: "Solo necesarias",
-    customize: "Personalizar", save: "Guardar preferencias", close: "Cerrar sin guardar", privacy: "Privacidad",
-    intro: "Con tu permiso, recordamos tu departamento y medimos cómo usas la web.",
-    simple: "Con tu permiso, recordamos tu departamento en este navegador.",
-    life: "Guardamos tu elección durante 180 días.",
-    necessary: "Necesarias", always: "Siempre activas", preference: "Preferencias", prefs: "Recordar el departamento que elijas en este navegador.",
-    analytics: "Medición", detail: "Contar visitas, clics, descargas y solicitudes de contacto y suscripción. Registramos el dominio de origen, sin incluir tu correo ni tus mensajes.",
-    note: "Puedes cambiar tu elección al pie de la página. La suscripción al newsletter se autoriza por separado.",
-    optOut: "Tu navegador ha solicitado que no midamos tus visitas."
+    more: "Más información y opciones", save: "Guardar cambios", close: "Cerrar sin guardar", privacy: "Política de privacidad",
+    simple: "Si aceptas, recordaremos tus preferencias para la próxima visita.",
+    intro: "Si aceptas, recordaremos tus preferencias y mediremos qué contenidos se consultan más.",
+    note: "Tú eliges qué permitir. Puedes cambiarlo al pie de la página.",
+    optOut: "La medición está desactivada por la configuración de tu navegador.",
+    always: "Siempre activas",
+    necessary: {
+      title: "Necesarias",
+      summary: "Guardan tu elección durante 180 días.",
+      detail: "Al elegir, Noam guarda tus permisos en la cookie noam_consent de este navegador. Así evitamos preguntarte en cada visita, incluso si rechazas las opciones adicionales."
+    },
+    preferences: {
+      title: "Personalización",
+      summary: "Recuerda el departamento que elijas en DataPerú o en el orientador.",
+      detail: "Guardamos el código que seleccionas en el almacenamiento local de este navegador (noam_territory). No usamos el GPS. Borramos esta preferencia si la desactivas o si vuelves al sitio sin un permiso vigente."
+    },
+    analytics: {
+      title: "Medición",
+      summary: "Nos ayuda a mejorar el menú, el buscador y las herramientas que más se usan.",
+      detail: "Noam registra la página, la fecha y el dominio de origen. Contamos clics, búsquedas con y sin resultados, descargas y solicitudes de contacto o suscripción. Los informes de uso excluyen lo que escribes en el buscador, tu correo y tus mensajes. No creamos perfiles publicitarios."
+    }
   },
   en: {
     label: "Cookies", settings: "Cookie settings", accept: "Accept all", reject: "Necessary only",
-    customize: "Customize", save: "Save settings", close: "Close without saving", privacy: "Privacy (Spanish)",
-    intro: "With your permission, we remember your region and measure how you use the site.",
-    simple: "With your permission, we remember your region in this browser.",
-    life: "We save your choice for 180 days.",
-    necessary: "Necessary", always: "Always on", preference: "Preferences", prefs: "Remember the region you choose in this browser.",
-    analytics: "Measurement", detail: "Count visits, clicks, downloads, enquiries and newsletter requests. We record the referring domain, without your email or messages.",
-    note: "You can change your choice in the footer. Newsletter signup is separate.",
-    optOut: "Your browser has requested that we do not track your visits."
+    more: "More information and options", save: "Save changes", close: "Close without saving", privacy: "Privacy policy (Spanish)",
+    simple: "If you accept, we’ll remember your preferences for your next visit.",
+    intro: "If you accept, we’ll remember your preferences and measure which content is most popular.",
+    note: "Choose what to allow. You can change your choices in the footer.",
+    optOut: "Your browser settings have disabled measurement.",
+    always: "Always on",
+    necessary: {
+      title: "Necessary",
+      summary: "Save your choice for 180 days.",
+      detail: "When you choose, Noam saves your permissions in the noam_consent cookie in this browser. This keeps us from asking on every visit, even if you decline optional features."
+    },
+    preferences: {
+      title: "Personalization",
+      summary: "Remembers the region you select in DataPerú or in the site guide.",
+      detail: "We store the code you select in this browser’s local storage (noam_territory). We don’t use GPS. We clear this setting if you turn it off or return without valid permission."
+    },
+    analytics: {
+      title: "Measurement",
+      summary: "Helps us improve navigation, search and the most frequently used tools.",
+      detail: "Noam records the page, time and referring domain. We count clicks, searches with and without results, downloads, enquiries and newsletter requests. Usage reports exclude search terms, email addresses and messages. We don’t create advertising profiles."
+    }
   }
 };
 
-const pill = "inline-flex min-h-11 flex-1 items-center justify-center rounded-full border border-ink/60 bg-white px-2 py-2 text-center text-[13px] font-medium leading-tight text-ink hover:bg-panel sm:min-w-[9rem] sm:px-4 sm:text-sm";
+const pill = "inline-flex min-h-11 min-w-0 flex-1 items-center justify-center rounded-full border border-[#77817b] bg-white px-2 py-2 text-center text-[13px] font-medium leading-tight text-ink hover:bg-panel sm:px-3 sm:text-sm";
 const none = { preferences: false, analytics: false };
 
 export function CookieSettings({ measurement }: { measurement: boolean }) {
@@ -68,25 +94,31 @@ export function CookieSettings({ measurement }: { measurement: boolean }) {
   if (internal) return null;
   function customize() {
     setDraft(current ?? none);
-    dialog.current?.showModal();
+    const panel = dialog.current;
+    if (!panel) return;
+    panel.querySelectorAll("details").forEach(row => { row.open = false; });
+    panel.showModal();
+    panel.scrollTop = 0;
   }
   function apply(choice: Consent) {
     saveConsent({ ...choice, analytics: canMeasure && choice.analytics });
     dialog.current?.close();
   }
-  const privacy = <a className="font-medium underline underline-offset-4" href="/privacy" hrefLang="es">{t.privacy}</a>;
   return (
     <>
       <button type="button" onClick={customize} aria-haspopup="dialog" className="min-h-11 hover:text-white">{t.settings}</button>
       {value !== null && !current && (
         <aside ref={notice} aria-label={t.label} data-cookie-notice
-          className="fixed inset-x-0 bottom-0 z-[55] max-h-[64dvh] overflow-auto border-t border-border bg-white pb-[env(safe-area-inset-bottom)] text-left text-ink shadow-[0_-4px_24px_#14211d0a]">
-          <div className="noam-cover-width flex flex-col gap-x-7 gap-y-2 py-4 lg:flex-row lg:items-center lg:justify-between">
-            <p className="max-w-[67ch] text-sm leading-[1.55]">
-              <strong className="mr-1 font-semibold">{t.label}.</strong> {canMeasure ? t.intro : t.simple} {t.life} {privacy}
-            </p>
-            <div className="flex flex-wrap items-center gap-2 lg:shrink-0">
-              <button type="button" onClick={customize} aria-haspopup="dialog" className="min-h-11 text-[13px] font-medium underline underline-offset-4 max-[479px]:basis-full max-[479px]:text-left sm:mr-3 sm:text-sm">{t.customize}</button>
+          className="fixed inset-x-0 bottom-0 z-[55] max-h-[65dvh] overflow-auto border-t border-border bg-white pb-[env(safe-area-inset-bottom)] text-left text-ink shadow-[0_-4px_24px_#14211d08] [&:has(+dialog[open])]:opacity-0">
+          <div className="noam-cover-width flex flex-col gap-x-7 gap-y-2 py-3.5 lg:flex-row lg:items-center lg:justify-between">
+            <div className="text-sm leading-[1.55]">
+              <strong className="mr-1 font-semibold">{t.label}.</strong> {canMeasure ? t.intro : t.simple}{" "}
+              <button type="button" onClick={customize} aria-haspopup="dialog"
+                className="inline-flex min-h-8 items-center gap-1.5 font-medium underline underline-offset-4 hover:text-rust sm:ml-1">
+                <SlidersHorizontal size={15} strokeWidth={1.7} aria-hidden />{t.more}
+              </button>
+            </div>
+            <div className="flex gap-2 lg:min-w-[19rem] lg:shrink-0">
               <button type="button" className={pill} onClick={() => apply(none)}>{t.reject}</button>
               <button type="button" className={pill} onClick={() => apply({ preferences: true, analytics: true })}>{t.accept}</button>
             </div>
@@ -94,32 +126,47 @@ export function CookieSettings({ measurement }: { measurement: boolean }) {
         </aside>
       )}
       <dialog ref={dialog} data-cookie-settings aria-labelledby={id}
-        className="fixed inset-x-0 bottom-0 top-auto m-0 max-h-[92dvh] w-full max-w-none overflow-auto overscroll-contain rounded-t-3xl bg-white p-0 text-left text-ink shadow-visual backdrop:bg-ink/35 sm:inset-0 sm:m-auto sm:max-w-lg sm:rounded-3xl">
-        <div className="px-6 pt-5 sm:px-8">
+        className="fixed inset-x-0 bottom-0 top-auto m-0 max-h-[94dvh] w-full max-w-none overflow-auto overscroll-contain rounded-t-3xl bg-white p-0 text-left text-ink shadow-visual backdrop:bg-[#09171266] sm:inset-0 sm:m-auto sm:max-w-[35rem] sm:rounded-3xl">
+        <div className="px-5 pt-4 sm:px-8 sm:pt-6">
           <div className="flex items-center justify-between gap-2">
-            <h2 id={id} className="text-2xl font-semibold tracking-tight">{t.settings}</h2>
-            <button type="button" aria-label={t.close} onClick={() => dialog.current?.close()} className="-mr-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-panel"><X size={19} aria-hidden /></button>
+            <h2 id={id} className="text-[1.35rem] font-semibold leading-tight tracking-[-.04em] sm:text-[1.625rem]">{t.settings}</h2>
+            <button type="button" aria-label={t.close} onClick={() => dialog.current?.close()} className="-mr-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-panel"><X size={20} aria-hidden /></button>
           </div>
-          <p className="mb-5 mt-2 text-sm leading-relaxed text-muted">{t.note} {privacy}</p>
-          <div className="border-t border-border py-4 text-sm">
-            <div className="flex flex-wrap justify-between gap-2"><strong className="text-base font-semibold">{t.necessary}</strong><span className="text-muted">{t.always}</span></div>
-            <p className="mt-1 text-muted">{t.life}</p>
-          </div>
-          {(["preferences","analytics"] as const).map(key => {
+          <p className="mb-4 mt-1 text-sm leading-relaxed text-muted">{t.note}</p>
+          {(["necessary", "preferences", "analytics"] as const).map(key => {
             if (key === "analytics" && !measurement) return null;
-            if (key === "analytics" && !canMeasure) return <p key={key} className="border-t border-border py-4 text-sm text-muted">{t.optOut}</p>;
-            return <label key={key} className="flex cursor-pointer items-center justify-between gap-5 border-t border-border py-4">
-              <span><strong className="text-base font-semibold">{key === "analytics" ? t.analytics : t.preference}</strong>
-                <span className="mt-1 block text-sm leading-relaxed text-muted">{key === "analytics" ? t.detail : t.prefs}</span>
-              </span>
-              <input type="checkbox" className="h-5 w-5 shrink-0 accent-ink" checked={draft[key]}
-                onChange={event => setDraft({ ...draft, [key]: event.target.checked })} />
-            </label>;
+            if (key === "analytics" && !canMeasure) return <p key={key} className="border-t border-border pt-4 text-sm leading-relaxed text-muted">{t.optOut}</p>;
+            const item = t[key];
+            return (
+              <div key={key} className="relative border-t border-border py-3.5">
+                <details className="group">
+                  <summary className="cursor-pointer list-none rounded-sm [&::-webkit-details-marker]:hidden">
+                    <span className="flex min-h-7 items-center gap-2 pr-16 text-base font-semibold tracking-[-.02em]">
+                      {item.title}
+                      <Plus size={15} aria-hidden className="group-open:hidden" />
+                      <Minus size={15} aria-hidden className="hidden group-open:block" />
+                    </span>
+                    <span id={id + key} className="mt-0.5 block text-sm leading-relaxed text-muted">{item.summary}</span>
+                  </summary>
+                  <p className="mt-3 rounded-xl bg-panel p-4 text-sm leading-relaxed text-ink">{item.detail}</p>
+                </details>
+                {key === "necessary"
+                  ? <span className="absolute right-0 top-[1.15rem] text-xs font-medium text-muted">{t.always}</span>
+                  : <label className="absolute -right-1 top-1.5 flex h-11 w-12 cursor-pointer items-center justify-center">
+                      <input type="checkbox" role="switch" aria-label={item.title} aria-describedby={id + key}
+                        className="peer sr-only" checked={draft[key]}
+                        onChange={event => setDraft({ ...draft, [key]: event.target.checked })} />
+                      <span aria-hidden className="h-[23px] w-10 rounded-full border border-[#717c75] bg-white after:ml-[3px] after:mt-[3px] after:block after:h-[15px] after:w-[15px] after:rounded-full after:bg-muted peer-checked:bg-ink peer-checked:after:translate-x-[17px] peer-checked:after:bg-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-rust" />
+                    </label>}
+              </div>
+            );
           })}
+          <a className="mb-3 inline-flex min-h-10 items-center gap-1 text-sm font-medium underline underline-offset-4 hover:text-rust"
+            href="/privacy#cookies" hrefLang="es" target="_blank" rel="noreferrer">{t.privacy}<ArrowUpRight size={15} aria-hidden /></a>
         </div>
-        <div className="sticky bottom-0 flex flex-col gap-2 border-t border-border bg-white px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 sm:flex-row sm:px-8">
+        <div className="sticky bottom-0 flex gap-2 border-t border-border bg-white px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 sm:px-8">
           <button type="button" className={pill} onClick={() => apply(none)}>{t.reject}</button>
-          <button type="button" className="min-h-11 flex-1 rounded-full bg-ink px-3 text-sm font-medium text-white hover:bg-[#2b4138]" onClick={() => apply(draft)}>{t.save}</button>
+          <button type="button" className="min-h-11 min-w-0 flex-1 rounded-full bg-ink px-2 py-2 text-[13px] font-medium leading-tight text-white hover:bg-[#2b4138] sm:text-sm" onClick={() => apply(draft)}>{t.save}</button>
         </div>
       </dialog>
     </>

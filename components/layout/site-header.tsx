@@ -47,6 +47,8 @@ export function SiteHeader() {
       <NextLink
         href={english ? item.hrefEn : item.href}
         hrefLang={english ? "en" : "es"}
+        data-analytics-event={full ? "cta_click" : undefined}
+        data-analytics-target={full ? `menu:section:${item.href.slice(1)}` : undefined}
         aria-current={pathname === item.href ? "page" : undefined}
         className={full
           ? "block min-h-11 w-fit py-1 text-[clamp(1.75rem,4.6vw,4.375rem)] font-medium leading-[1.12] tracking-[-0.052em] hover:text-rust focus-visible:text-rust"
@@ -68,7 +70,7 @@ export function SiteHeader() {
           <ul className="mr-4 hidden items-center gap-5 lg:flex xl:mr-6 xl:gap-7">{links(false)}</ul>
           <div className="hidden lg:block"><LanguageSwitch compact /></div>
           <SiteSearchTrigger english={english} />
-          <button ref={trigger} type="button" aria-label={label} aria-controls={id} aria-haspopup="dialog"
+          <button ref={trigger} type="button" data-analytics-event="cta_click" data-analytics-target="menu:open" aria-label={label} aria-controls={id} aria-haspopup="dialog"
             className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-panel"
             onClick={() => { const el = menu.current; if (el && !el.open) { el.showModal(); el.scrollTop = 0; } }}>
             <PanelRight size={18} strokeWidth={1.6} aria-hidden />
@@ -96,6 +98,7 @@ export function SiteHeader() {
           <div className="max-w-md border-t border-border pt-6 md:mt-3 md:w-full md:justify-self-end">
             <h2 className="mb-3 text-sm font-semibold text-muted">{english ? "Products" : "Productos"}</h2>
             {tools.map(([href, es, en]) => <NextLink key={href} href={href} prefetch={false} hrefLang="es"
+              data-analytics-event="cta_click" data-analytics-target={`menu:product:${href.slice(1)}`}
               className="flex min-h-12 items-center justify-between gap-6 text-lg font-medium tracking-tight hover:text-rust lg:text-2xl">
               {english ? en : es}<ArrowUpRight aria-hidden className="h-5 w-5 shrink-0" strokeWidth={1.5} />
             </NextLink>)}

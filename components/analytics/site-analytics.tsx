@@ -11,12 +11,11 @@ function sendEvent(event: AnalyticsEventInput) {
   if (privacyOptOut() || !isAnalyticsAllowed(consentValue())) return;
   const body = JSON.stringify(event);
 
-  if (navigator.sendBeacon) {
-    navigator.sendBeacon("/api/events", new Blob([body], { type: "application/json" }));
-    return;
-  }
-
-  void fetch("/api/events", { method: "POST", body, headers: { "Content-Type": "application/json" }, keepalive: true });
+  // The default same-origin Referer can contain form context or query strings.
+  void fetch("/api/events", {
+    method: "POST", body, headers: { "Content-Type": "application/json" },
+    keepalive: true, referrerPolicy: "no-referrer"
+  }).catch(() => { /* Navigation must work offline or with a content blocker. */ });
 }
 
 export function SiteAnalytics() {
@@ -77,8 +76,17 @@ export function SiteAnalytics() {
       }
     };
 
+    // A submitted search is one action. Only its outcome travels to the event endpoint.
+    const countMatches = () => sendEvent({ eventName: "cta_click", path: pathname, target: "search:matches" });
+    const countEmpty = () => sendEvent({ eventName: "cta_click", path: pathname, target: "search:empty" });
+    document.addEventListener("noam:search:matches", countMatches);
+    document.addEventListener("noam:search:empty", countEmpty);
     document.addEventListener("click", trackClick, { capture: true });
-    return () => document.removeEventListener("click", trackClick, { capture: true });
+    return () => {
+      document.removeEventListener("noam:search:matches", countMatches);
+      document.removeEventListener("noam:search:empty", countEmpty);
+      document.removeEventListener("click", trackClick, { capture: true });
+    };
   }, [enabled, pathname]);
 
   return null;

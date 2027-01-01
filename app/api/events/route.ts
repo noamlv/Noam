@@ -3,6 +3,7 @@ import { CONSENT_COOKIE, isAnalyticsAllowed } from "@/lib/consent";
 import { recordAnalyticsEvent } from "@/lib/analytics";
 import { analyticsEventSchema } from "@/lib/analytics-validation";
 import { allowRequest } from "@/lib/rate-limit";
+import { runtimeCapabilities } from "@/lib/runtime-capabilities";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +23,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Evento inválido" }, { status: 400 });
   }
 
-  if (!isAnalyticsAllowed(request.cookies.get(CONSENT_COOKIE)?.value, request.headers)) {
+  if (!runtimeCapabilities.analytics || !isAnalyticsAllowed(request.cookies.get(CONSENT_COOKIE)?.value, request.headers)) {
     return new NextResponse(null, { status: 204 });
   }
   try {

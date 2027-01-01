@@ -2,6 +2,7 @@ import { ExternalLink, LockKeyhole } from "lucide-react";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Container, Eyebrow, Heading, Section } from "@/components/ui";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import { runtimeCapabilities } from "@/lib/runtime-capabilities";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata = buildMetadata({
@@ -44,8 +45,16 @@ const sections = [
     body: "Aplicamos controles proporcionales como HTTPS, encabezados de seguridad, acceso restringido al panel, validación de entradas y copias de respaldo cuando la infraestructura esté en producción. Ningún sistema es infalible; documentaremos y atenderemos incidentes conforme a las obligaciones aplicables."
   },
   {
-    title: "Cookies y medición",
-    body: "Guardamos tu elección de cookies durante 180 días. Si aceptas las preferencias, este navegador recuerda tu departamento. Si autorizas la medición cuando esté disponible, contamos las visitas, los clics en las herramientas, las descargas, los clics de contacto y las solicitudes de consulta y suscripción. Solo registramos el dominio de origen, no la dirección completa. La medición no incluye tu correo ni tus mensajes. Aceptar cookies no te suscribe al newsletter. Respetamos las señales Do Not Track y Global Privacy Control. Puedes cambiar tu elección en «Preferencias de cookies», al pie de la página."
+    id: "cookies",
+    title: "Cookies y almacenamiento local",
+    body: [
+      "Guardamos tu elección en una cookie de Noam (noam_consent) durante 180 días. Puedes navegar con «Solo necesarias». Esta elección no te suscribe al newsletter.",
+      "Si activas la personalización, el navegador recuerda el código del departamento que elijas en DataPerú o en el orientador (noam_territory). Lo borramos al desactivarla o cuando vuelves al sitio sin un permiso vigente.",
+      runtimeCapabilities.analytics
+        ? "Si autorizas la medición, Noam registra la fecha, las rutas públicas que visitas y el dominio de origen. Una ruta puede indicar el territorio consultado. Contamos el uso del menú, búsquedas con y sin resultados, clics en herramientas y canales de contacto, descargas, consultas por tipo de servicio y solicitudes de suscripción. Así decidimos qué contenidos y funciones mejorar. Los eventos de uso excluyen el texto del buscador, tu correo y tus mensajes. Respetamos Do Not Track y Global Privacy Control."
+        : "La medición opcional del uso del sitio está desactivada. Aceptar la personalización no autoriza mediciones futuras.",
+      "Para cambiar o retirar un permiso, abre «Preferencias de cookies» al pie de cualquier página pública y guarda tu elección. También puedes elegir «Solo necesarias» para desactivar todas las opciones."
+    ]
   }
 ];
 
@@ -57,7 +66,7 @@ export default function PrivacyPage() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[1fr_0.42fr] lg:items-end">
             <div><Eyebrow className="text-rust">Privacidad</Eyebrow><Heading as="h1" size="display" className="max-w-[13ch]">Cómo tratamos tus datos personales</Heading></div>
-            <div className="border-l border-border pl-6"><LockKeyhole className="h-5 w-5 text-rust" aria-hidden /><p className="mt-4 text-sm leading-7 text-ink/68">Última actualización: 30 de diciembre de 2026.</p></div>
+            <div className="border-l border-border pl-6"><LockKeyhole className="h-5 w-5 text-rust" aria-hidden /><p className="mt-4 text-sm leading-7 text-ink/68">Última actualización: 1 de enero de 2027.</p></div>
           </div>
         </Container>
       </Section>
@@ -77,10 +86,14 @@ export default function PrivacyPage() {
             <div><Eyebrow>Tratamiento</Eyebrow><Heading size="xl">Qué debes saber antes de escribirnos</Heading><p className="mt-5 text-sm leading-7 text-ink/65">Este aviso se actualizará cuando cambien las finalidades, proveedores o infraestructura de producción.</p></div>
             <div className="divide-y divide-border border-y border-border">
               {sections.map((section, index) => (
-                <article key={section.title} className="grid gap-4 py-7 sm:grid-cols-[42px_0.42fr_1fr]">
+                <article key={section.title} id={section.id} className="grid scroll-mt-24 gap-4 py-7 sm:grid-cols-[42px_0.42fr_1fr]">
                   <span className="font-mono text-[10px] text-rust">{String(index + 1).padStart(2, "0")}</span>
                   <h2 className="text-lg font-medium leading-6 tracking-[-0.02em] text-ink">{section.title}</h2>
-                  <p className="text-sm leading-7 text-ink/66">{section.body}</p>
+                  <div className="space-y-4 text-sm leading-7 text-muted">
+                    {(Array.isArray(section.body) ? section.body : [section.body]).map(paragraph => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
                 </article>
               ))}
             </div>

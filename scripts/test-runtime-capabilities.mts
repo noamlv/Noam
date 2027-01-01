@@ -8,7 +8,7 @@ assert.deepEqual(evaluateRuntimeCapabilities({ NODE_ENV: "production" }), {
 });
 
 assert.deepEqual(evaluateRuntimeCapabilities({ NODE_ENV: "production", DATABASE_URL: "postgres://db/noam" }), {
-  analytics: true,
+  analytics: false,
   leadIntake: true,
   newsletter: false
 });
@@ -19,15 +19,21 @@ assert.deepEqual(evaluateRuntimeCapabilities({
   RESEND_API_KEY: "re_example",
   LEAD_NOTIFY_FROM: "NOAM <contacto@noam.pe>"
 }), {
-  analytics: true,
+  analytics: false,
   leadIntake: true,
   newsletter: true
 });
 
 assert.deepEqual(evaluateRuntimeCapabilities({ NODE_ENV: "development" }), {
-  analytics: true,
+  analytics: false,
   leadIntake: true,
   newsletter: true
 });
+
+const enabled = { NOAM_ANALYTICS_ENABLED: "true" };
+assert.equal(evaluateRuntimeCapabilities({ ...enabled, NODE_ENV: "production" }).analytics, false);
+assert.equal(evaluateRuntimeCapabilities({ ...enabled, NODE_ENV: "production", DATABASE_URL: "postgres://db/noam" }).analytics, true);
+assert.equal(evaluateRuntimeCapabilities({ ...enabled, NODE_ENV: "development" }).analytics, true);
+assert.equal(evaluateRuntimeCapabilities({ DATABASE_URL: "postgres://db/noam", NOAM_ANALYTICS_ENABLED: "false" }).analytics, false);
 
 console.log("Runtime capabilities OK");

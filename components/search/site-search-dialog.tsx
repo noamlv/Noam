@@ -4,6 +4,8 @@ import { ArrowUp, X } from "lucide-react";
 import NextLink from "next/link";
 import { NoamLogo } from "@/components/brand/NoamLogo";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { consentValue, privacyOptOut } from "@/components/analytics/browser-consent";
+import { isAnalyticsAllowed } from "@/lib/consent";
 import { isPublicSearchPath, normalizeSearchText, searchEntries, type SearchEntry } from "@/lib/search-core";
 
 let indexRequest: Promise<SearchEntry[]> | undefined;
@@ -44,7 +46,9 @@ export function SiteSearchDialog({ id, onClose, english }: { id: string; onClose
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [draft, setDraft] = useState("");
-  const [query, setQuery] = useState("");
+  const [submission, setSubmission] = useState({ query: "" });
+  const { query } = submission;
+  const pendingMeasurement = useRef(false);
   const [suggestion, setSuggestion] = useState(0);
   const [index, setIndex] = useState<SearchEntry[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -92,10 +96,18 @@ export function SiteSearchDialog({ id, onClose, english }: { id: string; onClose
   const readableResults = hasQuery && Boolean(index);
   const close = () => dialog.current?.close();
 
+  // One submitted search, even when the same phrase is sent twice. Ignore edits and loading errors.
+  useEffect(() => {
+    if (!readableResults || !pendingMeasurement.current) return;
+    pendingMeasurement.current = false;
+    document.dispatchEvent(new Event(results.length ? "noam:search:matches" : "noam:search:empty"));
+  }, [submission, readableResults, results.length]);
+
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!canSubmit) return;
-    setQuery(draft.trim());
+    pendingMeasurement.current = isAnalyticsAllowed(consentValue()) && !privacyOptOut();
+    setSubmission({ query: draft.trim() });
     setDraft("");
     setVisible(PAGE_SIZE);
     setFailed(false);
@@ -162,7 +174,9 @@ export function SiteSearchDialog({ id, onClose, english }: { id: string; onClose
                 <ul className="mt-2 divide-y divide-border">
                   {results.slice(0, visible).map((entry) => (
                     <li key={entry.id} lang={entry.href === "/en" ? "en" : "es"}>
-                      <NextLink href={entry.href} prefetch={false} onClick={(event) => { if (!(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) close(); }}
+                      <NextLink href={entry.href} prefetch={false}
+                        data-analytics-event="cta_click" data-analytics-target="search:result"
+                        onClick={(event) => { if (!(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) close(); }}
                         className="group block py-5 transition-colors focus-visible:outline-rust sm:py-6">
                         <span className="min-w-0">
                           <span className="flex flex-wrap items-baseline gap-x-3 text-xs font-medium text-muted">{entry.label}

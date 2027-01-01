@@ -1,6 +1,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { getDb } from "@/lib/db";
+import { interestOptions } from "@/lib/lead-options";
+import { runtimeCapabilities } from "@/lib/runtime-capabilities";
 import { summarizeAnalyticsEvents } from "@/lib/analytics-summary";
 import type { AnalyticsEvent, AnalyticsEventInput, AnalyticsSummary } from "@/types/analytics";
 
@@ -28,10 +30,15 @@ async function readLocalEvents(): Promise<AnalyticsEvent[]> {
 }
 
 export async function recordAnalyticsEvent(input: AnalyticsEventInput) {
+  // Forms can record events without going through /api/events.
+  if (!runtimeCapabilities.analytics) return false;
+  const target = input.eventName === "lead_submit"
+    ? interestOptions.find(option => option.value === input.target)?.value
+    : input.target;
   const event: AnalyticsEvent = {
     ...input,
     path: input.path.split(/[?#]/, 1)[0].slice(0, 300) || "/",
-    target: input.target?.slice(0, 300),
+    target: target?.slice(0, 300),
     referrer: input.referrer?.slice(0, 180),
     id: crypto.randomUUID(),
     createdAt: new Date().toISOString()

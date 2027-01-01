@@ -50,8 +50,8 @@ export function TerritoryEntry() {
         {selected && (
           <NextLink
             href={`/dataperu/departamentos/${selected.code}`}
-            data-analytics-event="product_open"
-            data-analytics-target={`home:territory:${selected.code}`}
+            data-analytics-event="cta_click"
+            data-analytics-target="home:territory:open"
             className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-white transition-all hover:-translate-y-px hover:bg-[#20372f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust"
           >
             Explorar {selected.name}
