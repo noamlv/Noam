@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ResourceDetail } from "@/components/content/resource-detail";
 import { JsonLd } from "@/components/seo/json-ld";
-import { getAllSlugs, getContentBySlug } from "@/lib/content";
+import { getAllContent, getContentBySlug } from "@/lib/content";
 import { breadcrumbJsonLd, buildMetadata, datasetJsonLd, ogImagePath } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
@@ -11,8 +11,8 @@ interface IndicatorPageProps {
 }
 
 export async function generateStaticParams() {
-  const slugs = await getAllSlugs("indicators");
-  return slugs.map((slug) => ({ slug }));
+  const items = await getAllContent("indicators");
+  return items.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: IndicatorPageProps): Promise<Metadata> {

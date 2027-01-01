@@ -1,6 +1,7 @@
 "use server";
 
-import { headers } from "next/headers";
+import { CONSENT_COOKIE, isAnalyticsAllowed, isPublicPath } from "@/lib/consent";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { recordAnalyticsEvent } from "@/lib/analytics";
 import { allowRequest } from "@/lib/rate-limit";
@@ -45,7 +46,12 @@ export async function subscribeNewsletterAction(formData: FormData) {
     console.error("La solicitud quedó guardada, pero el correo de confirmación falló.", error);
   }
 
-  await recordAnalyticsEvent({ eventName: "newsletter_signup", path: parsed.data.sourcePath, target: parsed.data.interests.join(",") }).catch(() => false);
+  if (isAnalyticsAllowed((await cookies()).get(CONSENT_COOKIE)?.value, requestHeaders)) {
+    const path = parsed.data.sourcePath;
+    await recordAnalyticsEvent({
+      eventName: "newsletter_signup", path: isPublicPath(path) ? path : "/newsletter"
+    }).catch(() => false);
+  }
   redirect("/newsletter/check-email");
 }
 

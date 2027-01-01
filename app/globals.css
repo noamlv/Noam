@@ -1,3 +1,9 @@
+@media (max-width: 639px) {
+  body:has([data-cookie-notice]) [data-orientador]:not(:has([role="dialog"])) { display: none; }
+}
+
+html:has(dialog[data-site-menu][open]), html:has(dialog[data-cookie-settings][open]) { overflow: hidden; }
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

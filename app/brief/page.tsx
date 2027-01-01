@@ -8,8 +8,8 @@ import { briefEditions, getLatestBriefEdition } from "@/lib/brief";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Brief NOAM",
-  description: "Lecturas breves, verificables y accionables sobre gestión pública, territorio, elecciones, datos e IA aplicada.",
+  title: "Newsletter de Noam",
+  description: "Consulta las notas y herramientas de las ediciones anteriores del newsletter de Noam.",
   path: "/brief"
 });
 
@@ -20,30 +20,30 @@ export default function BriefArchivePage() {
 
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd([{ name: "Inicio", path: "/" }, { name: "Brief NOAM", path: "/brief" }])} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Inicio", path: "/" }, { name: "Newsletter de Noam", path: "/brief" }])} />
 
       <section className="overflow-hidden bg-[#15211d] pb-16 pt-14 text-white md:pb-24 md:pt-20">
         <Container>
           <div className="grid gap-14 lg:grid-cols-[0.82fr_1.18fr] lg:items-end lg:gap-20">
             <div>
-              <Eyebrow className="reveal text-[#d9a48f]">Publicaciones de NOAM</Eyebrow>
-              <Heading as="h1" size="display" className="reveal reveal-delay-1 max-w-[10ch] text-white">Brief NOAM: datos y análisis</Heading>
-              <p className="reveal reveal-delay-2 mt-7 max-w-xl text-base leading-8 text-white/64">Datos, métodos y preguntas convertidos en una lectura breve. Cada edición muestra fuentes, límites y un siguiente paso posible.</p>
-              <div className="reveal reveal-delay-3 mt-8 flex flex-wrap gap-3"><Button href={`/brief/${latest.slug}`} variant="secondary" className="rounded-full border-white bg-white text-ink">Leer la última edición</Button><Button href="/newsletter" variant="ghost" className="!text-white/65 hover:!text-white">Recibir por email</Button></div>
+              <Eyebrow className="reveal text-[#d9a48f]">Publicaciones</Eyebrow>
+              <Heading as="h1" size="display" className="reveal reveal-delay-1 max-w-[14ch] text-white">Ediciones del newsletter</Heading>
+              <p className="reveal reveal-delay-2 mt-7 max-w-xl text-base leading-8 text-white/64">Una nota sobre el Perú y una herramienta que puedes usar en tu trabajo.</p>
+              <div className="reveal reveal-delay-3 mt-8 flex flex-wrap gap-3"><Button href={`/brief/${latest.slug}`} variant="secondary" className="rounded-full border-white bg-white text-ink">Leer la última edición</Button><Button href="/newsletter" variant="ghost" className="!text-white/65 hover:!text-white">Suscribirme</Button></div>
             </div>
             <BriefSignalGrid signals={latest.signals} compact />
           </div>
         </Container>
       </section>
 
-      <section className="border-b border-border"><Container><div className="flex flex-col gap-4 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between"><p>{briefEditions.length} edición publicada · Cadencia basada en relevancia, como máximo semanal.</p><NextLink href="/brief/rss.xml" className="inline-flex items-center gap-2 font-medium text-ink transition-colors hover:text-rust"><Rss className="h-3.5 w-3.5" aria-hidden /> RSS del Brief</NextLink></div></Container></section>
+      <section className="border-b border-border"><Container><div className="flex flex-col gap-4 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between"><p>{briefEditions.length} {briefEditions.length === 1 ? "edición publicada" : "ediciones publicadas"}</p><NextLink href="/brief/rss.xml" className="inline-flex items-center gap-2 font-medium text-ink transition-colors hover:text-rust"><Rss className="h-3.5 w-3.5" aria-hidden /> RSS</NextLink></div></Container></section>
 
       <Section>
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.34fr_1fr] lg:gap-20">
-            <div><Eyebrow>Última edición</Eyebrow><Heading size="xl">Lee la última edición</Heading><p className="mt-5 text-sm leading-7 text-ink/65">Cada edición reúne un análisis, sus fuentes y preguntas para profundizar.</p></div>
+            <div><Heading size="xl">Última edición</Heading></div>
             <NextLink href={`/brief/${latest.slug}`} className="group grid overflow-hidden rounded-[1.25rem] border border-border bg-panel transition-all hover:-translate-y-0.5 hover:border-border-strong hover:shadow-subtle md:grid-cols-[0.72fr_1fr]">
-              <div className="flex min-h-[330px] flex-col bg-[#ded9cc] p-7 md:p-9"><div className="flex items-center justify-between font-mono text-[10px] text-rust"><span>BRIEF {latest.issue}</span><span>{formatDate(latest.date)}</span></div><p className="mt-auto max-w-[9ch] text-5xl font-medium leading-[0.95] tracking-[-0.065em] text-ink">{latest.signals[0].value}</p><p className="mt-4 max-w-xs text-xs leading-5 text-ink/55">Diferencia entre medianas de personal reportado provincial y distrital.</p></div>
+              <div className="flex min-h-[330px] flex-col bg-[#ded9cc] p-7 md:p-9"><div className="flex items-center justify-between font-mono text-[10px] text-rust"><span>EDICIÓN {latest.issue}</span><span>{formatDate(latest.date)}</span></div><p className="mt-auto max-w-[9ch] text-5xl font-medium leading-[0.95] tracking-[-0.065em] text-ink">{latest.signals[0].value}</p><p className="mt-4 max-w-xs text-xs leading-5 text-ink/55">Diferencia entre medianas de personal reportado provincial y distrital.</p></div>
               <div className="flex min-h-[330px] flex-col p-7 md:p-9"><p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-muted">Gestión pública · {latest.readingTime}</p><h2 className="mt-8 max-w-xl text-3xl font-medium leading-[1.05] tracking-[-0.045em] text-ink md:text-4xl">{latest.title}</h2><p className="mt-5 max-w-xl text-sm leading-7 text-ink/62">{latest.description}</p><span className="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-medium text-rust">Abrir edición</span></div>
             </NextLink>
           </div>
@@ -57,7 +57,7 @@ export default function BriefArchivePage() {
       </Section>
 
       <Section>
-        <Container><div className="grid gap-10 lg:grid-cols-[0.4fr_1fr] lg:gap-20"><div><Heading size="xl">Recibe el Brief por correo</Heading><p className="mt-5 text-sm leading-7 text-ink/65">Enviamos como máximo una edición por semana.</p></div><NewsletterSignup sourcePath="/brief" /></div></Container>
+        <Container><div className="grid gap-10 lg:grid-cols-[0.4fr_1fr] lg:gap-20"><div><Heading size="xl">Sé parte de nuestra comunidad</Heading><p className="mt-5 text-sm leading-7 text-ink/65">Enviamos como máximo una edición por semana.</p></div><NewsletterSignup sourcePath="/brief" /></div></Container>
       </Section>
     </>
   );

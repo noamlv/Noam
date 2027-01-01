@@ -10,7 +10,7 @@ import { siteConfig } from "@/lib/site-config";
 
 export const metadata = buildMetadata({
   title: "Solutions for better decisions",
-  description: "NOAM develops research, decision systems and responsible AI for governments, companies and organizations operating across Peru.",
+  description: "Noam develops research, decision systems and responsible AI for governments, companies and organizations operating across Peru.",
   path: "/en",
   locale: "en_US",
   languages: { es: siteConfig.url, en: `${siteConfig.url}/en` }
@@ -123,12 +123,12 @@ export default function EnglishLandingPage() {
 
       <Section id="about" className="scroll-mt-16">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[0.42fr_1fr] lg:gap-20"><div><Eyebrow>How we work</Eyebrow><Heading size="xl">About us</Heading><p className="mt-5 max-w-sm leading-7 text-ink/75">NOAM is a research and data consultancy based in Lima, Peru. We work with governments, companies and nonprofits.</p></div><ol className="divide-y divide-border border-y border-border">{method.map(([number, title, text]) => <li key={number} className="grid gap-4 py-6 sm:grid-cols-[46px_0.4fr_1fr]"><span className="font-mono text-[10px] text-rust">{number}</span><h2 className="text-lg font-medium text-ink">{title}</h2><p className="text-sm leading-6 text-ink/65">{text}</p></li>)}</ol></div>
+          <div className="grid gap-10 lg:grid-cols-[0.42fr_1fr] lg:gap-20"><div><Eyebrow>How we work</Eyebrow><Heading size="xl">About us</Heading><p className="mt-5 max-w-sm leading-7 text-ink/75">Noam is a research and data consultancy based in Lima, Peru. We work with governments, companies and nonprofits.</p></div><ol className="divide-y divide-border border-y border-border">{method.map(([number, title, text]) => <li key={number} className="grid gap-4 py-6 sm:grid-cols-[46px_0.4fr_1fr]"><span className="font-mono text-[10px] text-rust">{number}</span><h2 className="text-lg font-medium text-ink">{title}</h2><p className="text-sm leading-6 text-ink/65">{text}</p></li>)}</ol></div>
         </Container>
       </Section>
 
       <Section className="border-y border-border bg-[#ded9cc]">
-        <Container><div className="grid gap-10 lg:grid-cols-[0.42fr_1fr] lg:items-end lg:gap-20"><div><Eyebrow>Our standard</Eyebrow><Heading size="xl">Sources and methods</Heading></div><div><p className="max-w-2xl text-base leading-8 text-ink/68">Sources, transformations, assumptions and limitations should be visible. We distinguish observed data, derived indicators, estimates and editorial demonstrations, and we do not invent clients, results or testimonials.</p><div className="mt-7 flex flex-wrap gap-3"><Button href="/transparency" variant="secondary">Transparency policy in Spanish</Button><Button href="mailto:contacto@noam.pe?subject=International%20inquiry%20for%20NOAM" variant="ghost" className="gap-2">Contact NOAM</Button></div></div></div></Container>
+        <Container><div className="grid gap-10 lg:grid-cols-[0.42fr_1fr] lg:items-end lg:gap-20"><div><Eyebrow>Our standard</Eyebrow><Heading size="xl">Sources and methods</Heading></div><div><p className="max-w-2xl text-base leading-8 text-ink/68">Sources, transformations, assumptions and limitations should be visible. We distinguish observed data, derived indicators, estimates and editorial demonstrations, and we do not invent clients, results or testimonials.</p><div className="mt-7 flex flex-wrap gap-3"><Button href="/transparency" variant="secondary">Transparency policy in Spanish</Button><Button href="mailto:contacto@noam.pe?subject=International%20inquiry%20for%20NOAM" variant="ghost" className="gap-2">Contact Noam</Button></div></div></div></Container>
       </Section>
     </div>
   );

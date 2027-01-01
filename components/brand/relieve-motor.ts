@@ -1,11 +1,9 @@
-// Noam Studio · Relieve v1. Terreno sintético, sin datos geográficos.
-export function montarRelieve(canvas: HTMLCanvasElement, control: HTMLButtonElement, english: boolean) {
+// Noam Studio · Relieve v2. Terreno sintético, sin datos geográficos.
+export function montarRelieve(canvas: HTMLCanvasElement) {
     const hero = canvas.parentElement!;
     const ctx = canvas.getContext('webgl2', { alpha: true, antialias: true });
     if (!ctx) return;
     const gl = ctx;
-    const play = english ? 'Enable motion' : 'Activar movimiento';
-    const pause = english ? 'Pause motion' : 'Pausar movimiento';
     const pref = window.matchMedia('(prefers-reduced-motion: reduce)');
     const signaler = new AbortController();
     const options = { signal: signaler.signal };
@@ -16,7 +14,6 @@ export function montarRelieve(canvas: HTMLCanvasElement, control: HTMLButtonElem
         failed = true;
         destroy();
         remove();
-        control.hidden = true;
         canvas.style.opacity = '0';
     }
     function initialize() {
@@ -32,8 +29,7 @@ export function montarRelieve(canvas: HTMLCanvasElement, control: HTMLButtonElem
                 return;
             }
         }
-        control.hidden = false;
-        control.textContent = frozen ? play : pause;
+        if (frozen) canvas.style.opacity = '0';
         wake();
     }
     function boot() {
@@ -148,20 +144,21 @@ export function montarRelieve(canvas: HTMLCanvasElement, control: HTMLButtonElem
         gl.vertexAttribPointer(attr, 3, gl.FLOAT, false, 0, 0);
         gl.enable(gl.DEPTH_TEST);
         let mx = .72, my = .54, x = .72, y = .54, visible = false, last = 0, clock = 0, progress = 0;
+        // Una sola entrada breve. Después se dibuja únicamente ante interacción.
+        const start = performance.now();
+        let until = start + 3600;
         function draw(now: number) {
             frame = 0;
-            if (failed || !visible || document.hidden || signaler.signal.aborted)
+            if (frozen || failed || !visible || document.hidden || signaler.signal.aborted)
                 return;
-            if (!frozen) {
-                if (now - last < 32) {
-                    wake();
-                    return;
-                }
-                clock += Math.min(now - last, 66) * .001;
-                x += (mx - x) * .115;
-                y += (my - y) * .115;
-                progress = Math.min(1, Math.max(0, scrollY / Math.max(hero.offsetHeight, 1)));
+            if (now - last < 32) {
+                wake();
+                return;
             }
+            clock = Math.min(3.6, (now - start) * .001);
+            x += (mx - x) * .115;
+            y += (my - y) * .115;
+            progress = Math.min(1, Math.max(0, scrollY / Math.max(hero.offsetHeight, 1)));
             last = now;
             gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
             gl.uniform2f(S, canvas.width, canvas.height);
@@ -170,11 +167,10 @@ export function montarRelieve(canvas: HTMLCanvasElement, control: HTMLButtonElem
             gl.uniform1f(T, clock);
             gl.drawElements(gl.TRIANGLES, B.length, gl.UNSIGNED_INT, 0);
             canvas.style.opacity = '1';
-            if (!frozen)
-                wake();
+            if (now < until) wake();
         }
         wake = () => {
-            if (!failed && !frame && visible && !document.hidden && !signaler.signal.aborted)
+            if (!frozen && !failed && !frame && visible && !document.hidden && !signaler.signal.aborted)
                 frame = requestAnimationFrame(draw);
         };
         function resize() {
@@ -199,13 +195,15 @@ export function montarRelieve(canvas: HTMLCanvasElement, control: HTMLButtonElem
             const rect = canvas.getBoundingClientRect();
             mx = (e.clientX - rect.left) / rect.width;
             my = 1 - (e.clientY - rect.top) / rect.height;
+            until = Math.max(until, performance.now() + 420);
+            wake();
         }, options);
         document.addEventListener('visibilitychange', wake, options);
+        window.addEventListener('scroll', wake, { ...options, passive: true });
         resize();
     }
     canvas.addEventListener('webglcontextlost', stop, options);
     pref.addEventListener('change', () => { frozen = pref.matches; initialize(); }, options);
-    control.addEventListener('click', () => { frozen = !frozen; initialize(); }, options);
     initialize();
-    return () => { remove(); destroy(); control.hidden = true; canvas.style.opacity = '0'; };
+    return () => { remove(); destroy(); canvas.style.opacity = '0'; };
 }

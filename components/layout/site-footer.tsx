@@ -1,5 +1,6 @@
 "use client";
 
+import { CookieSettings } from "@/components/analytics/cookie-settings";
 import { usePathname } from "next/navigation";
 import NextLink from "next/link";
 import { NoamLogo } from "@/components/brand/NoamLogo";
@@ -24,7 +25,7 @@ const policies = [
   { label: "Términos", labelEn: "Terms", href: "/terms" }
 ];
 
-export function SiteFooter() {
+export function SiteFooter({ measurement }: { measurement: boolean }) {
   const pathname = usePathname();
   const english = pathname === "/en";
   const hasSignup = /^\/(newsletter|brief|evidence)(\/|$)/.test(pathname);
@@ -35,19 +36,19 @@ export function SiteFooter() {
 
   return (
     <footer lang={english ? "en" : "es"} className="mt-24 bg-[var(--noam-ink)] text-white print:hidden">
-      <Container className="pb-24 pt-12 md:pt-16">
+      <Container className="pb-[max(6rem,calc(var(--notice-height,0px)+1rem))] pt-12 md:pt-16">
         {!hasSignup && <div className="flex flex-col gap-6 border-b border-white/15 pb-10 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="text-2xl font-medium tracking-tight md:text-3xl">
-              {english ? "The NOAM Brief" : "Recibe el Brief NOAM"}
+              {english ? "Join our community" : "Sé parte de nuestra comunidad"}
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-6 text-white/70">
-              {english ? "Research and data on Peru, delivered in Spanish." : "Análisis y datos sobre el Perú en tu correo, como máximo una vez por semana."}
+              {english ? "Get a short analysis of Peru and a practical tool in Spanish, at most once a week." : "Recibe un análisis sobre el Perú y una herramienta práctica. Como máximo, un correo por semana."}
             </p>
           </div>
-          <NextLink href="/newsletter" hrefLang="es" prefetch={false} data-analytics-event="cta_click" data-analytics-target="footer:brief"
+          <NextLink href="/newsletter" hrefLang="es" prefetch={false} data-analytics-event="cta_click" data-analytics-target="footer:newsletter"
             className="inline-flex min-h-11 w-fit items-center rounded-full bg-white px-6 text-sm font-medium text-ink transition-colors hover:bg-white/90">
-            {english ? "Subscribe (Spanish)" : "Quiero recibirlo"}
+            {english ? "Subscribe (Spanish)" : "Quiero suscribirme"}
           </NextLink>
         </div>}
 
@@ -60,7 +61,7 @@ export function SiteFooter() {
             </NextLink>
             <a href={`mailto:${siteConfig.email}`} data-analytics-event="cta_click" data-analytics-target="footer:email"
               className="mt-5 block w-fit text-sm text-white/75 hover:text-white">{siteConfig.email}</a>
-            <WhatsAppLink context="un servicio de NOAM" analyticsTarget="footer:whatsapp" className="mt-3 flex w-fit items-center gap-2 text-sm text-white/75 hover:text-white">
+            <WhatsAppLink context="un servicio de Noam" analyticsTarget="footer:whatsapp" className="mt-3 flex w-fit items-center gap-2 text-sm text-white/75 hover:text-white">
               {siteConfig.phone}
             </WhatsAppLink>
           </div>
@@ -82,16 +83,17 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-col gap-5 pt-7 text-xs text-white/65 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-0">
             <NextLink href={english ? "/en" : "/"} aria-label={english ? "Noam, home" : "Noam, inicio"} className="inline-flex min-h-11 items-center">
               <NoamLogo className="noam-logo--footer" aria-hidden="true" />
             </NextLink>
-            <span>© 2026 - 2027 · Lima, {english ? "Peru" : "Perú"}</span>
+            <span>© 2026–2027 · Lima, {english ? "Peru" : "Perú"}</span>
           </div>
-          <div className="flex flex-wrap gap-x-5 gap-y-4">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <a href={siteConfig.social.linkedin} target="_blank" rel="noreferrer" className="hover:text-white">LinkedIn</a>
             <a href={siteConfig.social.github} target="_blank" rel="noreferrer" className="hover:text-white">GitHub</a>
             <LanguageSwitch />
+            <CookieSettings measurement={measurement} />
             {policies.map(item => (
               <NextLink key={item.href} href={item.href} hrefLang="es" prefetch={false} className="hover:text-white">
                 {english ? item.labelEn : item.label}

@@ -1,6 +1,7 @@
 "use server";
 
-import { headers } from "next/headers";
+import { CONSENT_COOKIE, isAnalyticsAllowed, isPublicPath } from "@/lib/consent";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { recordAnalyticsEvent } from "@/lib/analytics";
 import { createLead } from "@/lib/leads";
@@ -46,10 +47,11 @@ export async function submitLead(formData: FormData) {
     console.error("No se pudo persistir una consulta desde el formulario.", error);
     redirect(`/contact?interest=${encodeURIComponent(interest)}&error=unavailable`);
   }
-  await recordAnalyticsEvent({
-    eventName: "lead_submit",
-    path: parsed.data.originPath ?? "/contact",
-    target: parsed.data.interest
-  }).catch(() => false);
+  if (isAnalyticsAllowed((await cookies()).get(CONSENT_COOKIE)?.value, requestHeaders)) {
+    const path = parsed.data.originPath;
+    await recordAnalyticsEvent({
+      eventName: "lead_submit", path: path && isPublicPath(path) ? path : "/contact", target: parsed.data.interest
+    }).catch(() => false);
+  }
   redirect("/contact/thank-you");
 }

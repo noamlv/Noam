@@ -1,7 +1,24 @@
 import assert from "node:assert/strict";
+import { decodeConsent, encodeConsent, isAnalyticsAllowed, isPublicPath } from "../lib/consent.ts";
 import { summarizeAnalyticsEvents } from "../lib/analytics-summary.ts";
 import type { AnalyticsEvent } from "../types/analytics.ts";
 
+for (const analytics of [true, false]) {
+  for (const preferences of [true, false]) {
+    const cookie = encodeConsent({ preferences, analytics });
+    assert.deepEqual(decodeConsent(cookie), { preferences, analytics });
+    assert.equal(isAnalyticsAllowed(cookie), analytics);
+    assert.equal(isAnalyticsAllowed(cookie, new Headers({ "sec-gpc": "1" })), false);
+    assert.equal(isAnalyticsAllowed(cookie, new Headers({ dnt: "1" })), false);
+  }
+}
+for (const value of [undefined, "", "v0-11", "v1-1", "v1-1x", "true"]) {
+  assert.equal(isAnalyticsAllowed(value), false);
+}
+for (const path of ["/api/leads", "/admin", "/portal/login", "/?q=texto", "//otro", "/a#b", "/buscar", "/newsletter/confirm", "/newsletter/unsubscribe", "/newsletter/check-email", "/contact/thank-you"]) {
+  assert.equal(isPublicPath(path), false);
+}
+assert.ok(isPublicPath("/dataperu/municipios/080105"));
 const now = +new Date("2026-07-17T12:00:00.000Z");
 const events: AnalyticsEvent[] = [
   { id: "1", eventName: "page_view", path: "/services", referrer: "https://google.com/search?q=noam", createdAt: "2026-07-16T12:00:00.000Z" },

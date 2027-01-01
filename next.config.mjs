@@ -46,6 +46,7 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: "/indicators/ficha-capacidad-municipal", destination: "/dataperu/municipios", permanent: true },
       ...["/jne-2026", "/jne-2026/", "/jne-2026/index.html", "/jne2026/index.html"].map((source) => ({
         source,
         destination: "/jne2026",

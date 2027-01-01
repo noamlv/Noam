@@ -8,7 +8,7 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Mapa del sitio",
-  description: "Encuentra análisis del Perú, perfiles municipales, estudios, cursos y servicios de NOAM.",
+  description: "Encuentra análisis del Perú, perfiles municipales, estudios, cursos y servicios de Noam.",
   path: "/mapa-del-sitio"
 });
 
@@ -50,8 +50,8 @@ const sections: { title: string; links: string[][] }[] = [
       ["/products", "Productos"],
       ["/toolkits", "Guías y plantillas"],
       ["/resources", "Recursos y datos abiertos"],
-      ["/brief", "Ediciones del Brief NOAM"],
-      ["/newsletter", "Recibir el boletín"]
+      ["/brief", "Ediciones del newsletter"],
+      ["/newsletter", "Suscribirse al newsletter"]
     ]
   },
   {
@@ -74,7 +74,7 @@ const sections: { title: string; links: string[][] }[] = [
     ]
   },
   {
-    title: "NOAM",
+    title: "Noam",
     links: [
       ["/", "Inicio"],
       ["/about", "Nosotros"],

@@ -12,8 +12,8 @@ import { breadcrumbJsonLd, buildMetadata, personJsonLd } from "@/lib/seo";
 export const revalidate = 86400;
 
 export const metadata = buildMetadata({
-  title: "Sobre NOAM | Dirección y principios",
-  description: "Conoce los servicios, la forma de trabajo y la trayectoria de quien dirige NOAM.",
+  title: "Sobre Noam | Dirección y principios",
+  description: "Conoce los servicios, la forma de trabajo y la trayectoria de quien dirige Noam.",
   path: "/about"
 });
 
@@ -31,15 +31,15 @@ export default function AboutPage() {
 
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd([{ name: "Inicio", path: "/" }, { name: "NOAM", path: "/about" }])} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Inicio", path: "/" }, { name: "Noam", path: "/about" }])} />
       <JsonLd data={personJsonLd()} />
 
       <Section className="pb-16 pt-14 md:pb-24 md:pt-20">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[1fr_0.42fr] lg:items-end">
             <div>
-              <Eyebrow className="text-rust">NOAM</Eyebrow>
-              <Heading as="h1" size="display" className="max-w-[15ch]">Conoce NOAM</Heading>
+              <Eyebrow className="text-rust">Nosotros</Eyebrow>
+              <Heading as="h1" size="display" className="max-w-[15ch]">Conoce Noam</Heading>
             </div>
             <p className="text-sm leading-7 text-ink/68 md:text-base">Realizamos estudios y desarrollamos herramientas de datos para gobiernos y empresas. Trabajamos desde el Perú, con atención a las necesidades de cada organización.</p>
           </div>
@@ -89,7 +89,7 @@ export default function AboutPage() {
                   </div>
                 )}
               </div>
-              <p className="mt-4 max-w-sm text-xs leading-5 text-ink/52">Conoce la trayectoria de Noam López, fundador y director de NOAM.</p>
+              <p className="mt-4 max-w-sm text-xs leading-5 text-ink/52">Conoce la trayectoria de Noam López, fundador y director de Noam.</p>
             </div>
 
             <div className="lg:pt-10">

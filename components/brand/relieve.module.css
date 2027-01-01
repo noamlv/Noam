@@ -25,7 +25,7 @@
   min-height: clamp(560px, 47vw, 740px);
   display: flex;
   align-items: center;
-  padding-block: 56px 86px;
+  padding-block: 64px;
 }
 .copy {
   min-width: 0;
@@ -81,23 +81,6 @@
 .copy a:first-child:hover { background: #f6decc }
 .copy a:last-child:hover { color: #f5ba9a }
 .hero :is(a,button):focus-visible { outline: 3px solid #ffcb98; outline-offset: 4px }
-.motion {
-  position: absolute;
-  bottom: 18px;
-  left: 0;
-  padding: 0 16px;
-  min-height: 44px;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  background: #0a201ee6;
-  border: 1px solid #ffffff80;
-  border-radius: 24px;
-  font: inherit;
-  font-size: 13px;
-  color: white;
-  cursor: pointer;
-}
-.motion[hidden] { display:none }
 @media (max-width:1023px) {
   .frame { min-height: 510px }
   .copy h1 { font-size: 8vw }
@@ -113,7 +96,6 @@
   .copy a { font-size: clamp(13px,3.43vw,15px) }
   .copy a:first-child { padding-inline: 12px }
   .copy > div { column-gap: 12px }
-  .motion { bottom: 16px; max-width: calc(100% - 144px); padding-inline: 11px; font-size: 12px }
 }
 @media (max-width:439px) {
   .copy a { font-size: 13px }
@@ -122,12 +104,11 @@
 }
 @media (max-width:379px) {
   .copy a { width: 100% }
-  .motion { bottom: 78px; max-width: 100% }
-  .frame { min-height: 640px; padding-bottom: 170px }
+  .frame { min-height: 640px; padding-bottom: 130px }
 }
 @media print {
   .hero { background: white }
-  .motion,.terrain,.hero::after { display: none }
+  .terrain,.hero::after { display: none }
   .copy h1,.copy p,.copy a,.copy a:first-child { color: #14211d }
   .frame { min-height: auto; padding-block: 22px }
 }

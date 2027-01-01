@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { type AssistantAnswer, answerNavigatorQuestion, buildAssistantEmailUrl, refineNavigatorAnswer } from "@/lib/assistant-routing";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { readPreference, savePreference } from "@/components/analytics/browser-consent";
 import { peruTerritories } from "@/lib/peru-territories";
 
 type Audience = "public" | "company" | "knowledge";
@@ -75,7 +76,7 @@ export function NoamNavigator() {
   const [answer, setAnswer] = useState<AssistantAnswer | "unknown" | null>(null);
 
   useEffect(() => {
-    const stored = window.localStorage.getItem("noam_territory");
+    const stored = readPreference("noam_territory");
     if (peruTerritories.some((territory) => territory.code === stored)) setTerritoryCode(stored ?? "");
   }, []);
 
@@ -140,7 +141,7 @@ export function NoamNavigator() {
   if (pathname === "/en") return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 print:hidden sm:bottom-5 sm:right-5">
+    <div className="fixed bottom-4 right-4 z-50 print:hidden sm:bottom-5 sm:right-5" data-orientador>
       {open ? (
         <section
           role="dialog"
@@ -197,7 +198,7 @@ export function NoamNavigator() {
                     <NextLink href={answer.proof.href} onClick={() => setOpen(false)} data-analytics-event="cta_click" data-analytics-target="navigator:answer:proof" className="flex min-h-10 items-center justify-between gap-3 rounded-sm border border-border px-3 text-xs text-ink/72 hover:border-rust/45"><span><span className="block text-[9px] uppercase tracking-[0.12em] text-rust">{answer.proof.kind}</span>{answer.proof.label}</span></NextLink>
                     {answerTerritory ? <NextLink href={`/dataperu/departamentos/${answerTerritory.code}`} onClick={() => setOpen(false)} data-analytics-event="cta_click" data-analytics-target={`navigator:answer:territory:${answerTerritory.code}`} className="flex min-h-10 items-center justify-between gap-3 rounded-sm border border-border px-3 text-xs text-ink/72 hover:border-rust/45">Ver datos de {answerTerritory.name}</NextLink> : null}
                   </div>
-                  <NextLink href={answerContactHref} onClick={() => setOpen(false)} data-analytics-event="cta_click" data-analytics-target="navigator:answer:contact" className="mt-5 inline-flex text-xs font-medium text-rust hover:text-ink">Consultar con NOAM</NextLink>
+                  <NextLink href={answerContactHref} onClick={() => setOpen(false)} data-analytics-event="cta_click" data-analytics-target="navigator:answer:contact" className="mt-5 inline-flex text-xs font-medium text-rust hover:text-ink">Consultar con Noam</NextLink>
                   <a href={buildAssistantEmailUrl(askedQuestion, answer, pathname, submittedFollowUp)} data-analytics-event="cta_click" data-analytics-target="navigator:answer:email" className="mt-3 inline-flex text-xs font-medium text-ink/68 hover:text-rust">Enviar esta consulta por correo</a>
                 </>
               )}
@@ -256,7 +257,7 @@ export function NoamNavigator() {
           {!answer && (need === "territory" || need === "electoral") ? (
             <label className="mt-5 block text-xs font-medium text-white/72">
               3. Territorio de interés, si ya lo sabes
-              <select value={territoryCode} onChange={(event) => { setTerritoryCode(event.target.value); if (event.target.value) window.localStorage.setItem("noam_territory", event.target.value); }} className="mt-3 min-h-12 w-full rounded-sm border border-white/14 bg-[#1b2d27] px-4 text-sm text-white outline-none focus:border-[#d9a48f]">
+              <select value={territoryCode} onChange={(event) => { setTerritoryCode(event.target.value); savePreference("noam_territory", event.target.value); }} className="mt-3 min-h-12 w-full rounded-sm border border-white/14 bg-[#1b2d27] px-4 text-sm text-white outline-none focus:border-[#d9a48f]">
                 <option value="">Todo el Perú</option>
                 {peruTerritories.map((territory) => <option key={territory.code} value={territory.code}>{territory.name}</option>)}
               </select>
@@ -275,7 +276,7 @@ export function NoamNavigator() {
                 <span><span className="block text-[9px] uppercase tracking-[0.12em] text-rust">{needProof[need as Need].kind}</span>{needProof[need as Need].label}</span>
               </NextLink>
               <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 border-t border-border pt-4 text-xs">
-                <NextLink href={contactHref} onClick={() => setOpen(false)} data-analytics-event="cta_click" data-analytics-target={`navigator:contact:${need}`} className="font-medium text-ink hover:text-rust">Conversar con NOAM</NextLink>
+                <NextLink href={contactHref} onClick={() => setOpen(false)} data-analytics-event="cta_click" data-analytics-target={`navigator:contact:${need}`} className="font-medium text-ink hover:text-rust">Conversar con Noam</NextLink>
                 <a href={buildWhatsAppUrl(pathname, `una consulta sobre ${result.title.toLowerCase()}`)} target="_blank" rel="noreferrer" data-analytics-event="cta_click" data-analytics-target={`navigator:whatsapp:${need}`} className="text-ink/58 hover:text-ink">Hablar por WhatsApp</a>
               </div>
             </div>
@@ -296,11 +297,11 @@ export function NoamNavigator() {
         data-analytics-event="cta_click"
         data-analytics-target="navigator:toggle"
         aria-expanded={open}
-        aria-controls="noam-navigator-dialog"
-        className="ml-auto inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-[#15211d] px-4 text-sm font-medium text-white shadow-visual transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#20372f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust"
+        aria-label={open ? "Cerrar orientador" : "Abrir orientador"}
+        aria-controls={open ? "noam-navigator-dialog" : undefined}
+        className="ml-auto flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-[#15211d] text-sm font-medium text-white shadow-visual transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#20372f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust"
       >
-        <MessageCircle className="h-4 w-4" aria-hidden />
-        <span>Orientador</span>
+        {open ? <X size={21} aria-hidden /> : <MessageCircle size={22} strokeWidth={1.7} aria-hidden />}
       </button>
     </div>
   );

@@ -12,7 +12,7 @@ import { getLatestBriefEdition } from "@/lib/brief";
 
 export const metadata = buildMetadata({
   title: "Evidencia",
-  description: "Estudios y guías de NOAM sobre gestión pública, inversión e inteligencia artificial. Consulta los datos, las fuentes y ejemplos de proyectos en el Perú.",
+  description: "Estudios y guías de Noam sobre gestión pública, inversión e inteligencia artificial. Consulta los datos, las fuentes y ejemplos de proyectos en el Perú.",
   path: "/evidence"
 });
 
@@ -28,7 +28,7 @@ export default async function EvidencePage() {
       <Section className="pb-14 pt-14 md:pb-20 md:pt-20">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[1fr_0.42fr] lg:items-end">
-            <div><Eyebrow className="reveal text-rust">Biblioteca NOAM</Eyebrow><Heading as="h1" size="display" className="reveal reveal-delay-1 max-w-[14ch]">Análisis, datos y guías</Heading></div>
+            <div><Eyebrow className="reveal text-rust">Biblioteca</Eyebrow><Heading as="h1" size="display" className="reveal reveal-delay-1 max-w-[14ch]">Análisis, datos y guías</Heading></div>
             <div className="reveal reveal-delay-2"><p className="text-sm leading-7 text-ink/68 md:text-base">Busca cifras para sustentar una propuesta, revisa cómo se hizo un estudio o usa una guía para preparar el tuyo.</p><p className="mt-5 font-mono text-xs text-rust">{all.length} recursos publicados</p></div>
           </div>
           <form action="/buscar" method="get" role="search" className="mt-12 grid gap-3 rounded-[1.25rem] border border-ink/15 bg-panel p-4 shadow-subtle sm:grid-cols-[1fr_auto] sm:items-center md:p-5">
@@ -99,7 +99,7 @@ export default async function EvidencePage() {
       </Section>
 
       <Section>
-        <Container><div className="grid gap-10 lg:grid-cols-[0.42fr_1fr] lg:gap-20"><div><Heading size="xl">Brief NOAM</Heading><p className="mt-5 text-sm leading-7 text-ink/65">Análisis breves sobre gestión pública, elecciones y uso de IA.</p><Button href="/brief" variant="ghost" className="mt-6 justify-start gap-2">Ver ediciones anteriores</Button></div><div><NextLink href={`/brief/${latestBrief.slug}`} className="group mb-5 block rounded-[1.25rem] border border-border bg-[#15211d] p-7 text-white transition-all hover:-translate-y-0.5 hover:shadow-subtle"><span className="font-mono text-[10px] text-[#d9a48f]">EDICIÓN {latestBrief.issue} · {latestBrief.readingTime}</span><h2 className="mt-7 max-w-2xl text-2xl font-medium tracking-[-0.035em] md:text-3xl">{latestBrief.title}</h2><p className="mt-4 max-w-2xl text-sm leading-6 text-white/55">{latestBrief.description}</p><span className="mt-7 inline-flex items-center gap-2 text-xs text-white/75">Leer edición</span></NextLink><NewsletterSignup sourcePath="/evidence" /></div></div></Container>
+        <Container><div className="grid gap-10 lg:grid-cols-[0.42fr_1fr] lg:gap-20"><div><Heading size="xl">Sé parte de nuestra comunidad</Heading><p className="mt-5 text-sm leading-7 text-ink/65">Una nota breve y una herramienta para tu trabajo.</p><Button href="/brief" variant="ghost" className="mt-6 justify-start gap-2">Ver ediciones anteriores</Button></div><div><NextLink href={`/brief/${latestBrief.slug}`} className="group mb-5 block rounded-[1.25rem] border border-border bg-[#15211d] p-7 text-white transition-all hover:-translate-y-0.5 hover:shadow-subtle"><span className="font-mono text-[10px] text-[#d9a48f]">EDICIÓN {latestBrief.issue} · {latestBrief.readingTime}</span><h2 className="mt-7 max-w-2xl text-2xl font-medium tracking-[-0.035em] md:text-3xl">{latestBrief.title}</h2><p className="mt-4 max-w-2xl text-sm leading-6 text-white/55">{latestBrief.description}</p><span className="mt-7 inline-flex items-center gap-2 text-xs text-white/75">Leer edición</span></NextLink><NewsletterSignup sourcePath="/evidence" /></div></div></Container>
       </Section>
 
       <Section className="pb-0">

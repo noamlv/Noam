@@ -1,7 +1,11 @@
 import { createHash, randomBytes } from "node:crypto";
-import { getDb } from "./db.ts";
+import { hasOutboundEmailConfig } from "./env.ts";
+import { runtimeCapabilities } from "./runtime-capabilities.ts";
+import { getDb, hasDatabase } from "./db.ts";
 import type { NewsletterAudienceSummary, NewsletterInterest, NewsletterSubscriber, NewsletterStatus } from "../types/newsletter.ts";
 import type { NewsletterSubscriptionInput } from "./newsletter-validation.ts";
+
+export const newsletterConfigured = runtimeCapabilities.newsletter && hasDatabase() && hasOutboundEmailConfig();
 
 type SubscriberRow = {
   id: string;

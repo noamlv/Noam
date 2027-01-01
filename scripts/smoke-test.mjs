@@ -112,9 +112,9 @@ const publicPages = [
   ["/dataperu/mapa", "Explora los datos en el mapa"],
   ["/products/ai-governance-lab", "Evalúa un posible uso de inteligencia artificial"],
   ["/resources", "Datos, métodos y herramientas para trabajar mejor"],
-  ["/newsletter", "Recibe las publicaciones de NOAM"],
+  ["/newsletter", "Sé parte de nuestra comunidad"],
   ["/mapa-del-sitio", "Mapa del sitio"],
-  ["/newsletter/check-email", "Si la dirección requiere confirmación"],
+  ["/newsletter/check-email", "Revisa tu correo"],
   ["/newsletter/confirm?status=invalid", "El enlace no es válido o ya fue utilizado"],
   ["/newsletter/unsubscribe?status=invalid", "El enlace no es válido o la baja ya fue procesada"],
   ["/dataperu/municipios", "Perfiles municipales"],
@@ -167,11 +167,11 @@ const publicPages = [
   ["/muestras/linea-base-evaluacion-programa", "Línea de base y evaluación de un programa"],
   ["/muestras/transferencia-gestion-100-dias", "Diagnóstico de transferencia y agenda de 100 días"],
   ["/muestras/diagnostico-desempeno-servicio-publico", "Diagnóstico de acceso y desempeño de un servicio público"],
-  ["/about", "Conoce NOAM"],
+  ["/about", "Conoce Noam"],
   ["/cv", "Noam López Villanes"],
   ["/privacy", "Cómo tratamos tus datos personales"],
   ["/terms", "Condiciones de uso del sitio"],
-  ["/transparency", "Fuentes, métodos y límites de NOAM"],
+  ["/transparency", "Fuentes, métodos y límites de Noam"],
   ["/en", "Solutions for better decisions"],
   ["/buscar", "Busca datos, análisis y servicios"],
   ["/admin/login", "Acceso interno"]
@@ -309,9 +309,9 @@ assert.ok(publicSectorDirectory.body.includes("Salud territorial"), "Sector púb
 assert.ok(publicSectorDirectory.body.includes("Inversión pública y proyectos"), "Sector público debe incluir inversión pública y proyectos");
 
 const englishPage = await expectHtml("/en", "Explore our tools");
-assert.match(englishPage.body, /<button\b[^>]*hidden[^>]*>Pause motion<\/button>/);
+assert.doesNotMatch(englishPage.body, /Pause motion/);
 const englishNav = englishPage.body.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
-assert.match(englishNav, /<a\b(?=[^>]*aria-label="Español")[^>]*href="\/"[^>]*>ES<\/a>/);
+assert.match(englishNav, /aria-label="Language, English"[\s\S]*?href="\/"[^>]*>Español<\/a>/);
 assert.match(englishNav, /href="\/en#about"[^>]*>About us<\/a>/);
 for (const id of ["services", "sectors", "topics", "elections", "evidence", "courses", "about"]) {
   assert.ok(englishNav.includes('href="/en#' + id + '"') && englishPage.body.includes('id="' + id + '"'));
@@ -355,7 +355,7 @@ await expectHtml("/buscar?q=transferencia+gestion+100+dias", "Transferencia de g
 await expectHtml("/buscar?q=consulta-sin-coincidencia-xyz", "No encontramos una coincidencia precisa");
 await expectHtml("/resources?type=dataset&product=planometro-electoral", "Planómetro 2026: organizaciones");
 await expectHtml("/buscar?q=limites+departamentales&type=evidence", "Límites departamentales referenciales");
-await expectHtml("/buscar?q=boletin", "Brief NOAM");
+await expectHtml("/buscar?q=boletin", "Newsletter de Noam");
 await expectHtml("/buscar?q=150101&type=territory", "Lima, Lima: perfil municipal");
 await expectHtml("/buscar?q=gobierno+regional+de+Cusco&type=territory", "Cusco: perfil departamental");
 const mirafloresSearch = await expectHtml("/buscar?q=municipalidad+distrital+de+Miraflores&type=territory", "Miraflores, Lima: perfil municipal");
@@ -368,27 +368,33 @@ const visualHome = await expectHtml("/", "Soluciones para decidir mejor");
 assert.match(visualHome.body, /Ayudamos a gobiernos y empresas a decidir dónde invertir y a medir los resultados de sus proyectos\./);
 assert.match(visualHome.body, /href="\/products"[^>]*>Conoce nuestras herramientas<\/a>/);
 const spanishNav = visualHome.body.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
-assert.match(spanishNav, /<a\b(?=[^>]*aria-label="English")[^>]*href="\/en"[^>]*>EN<\/a>/);
+assert.match(spanishNav, /aria-label="Idioma, Español"[\s\S]*?href="\/en"[^>]*>English<\/a>/);
+assert.ok(visualHome.body.includes("data-site-menu") && visualHome.body.includes("Preferencias de cookies"));
 assert.match(spanishNav, /href="\/about"[^>]*>Nosotros<\/a>/);
 assert.doesNotMatch(visualHome.body, /Gobierno · Datos · IA|header:contact|home:hero-contact|Conversar sobre un problema|Ver análisis por tema/);
 assert.match(visualHome.body, /aria-haspopup="dialog"[^>]*aria-label="Buscar en Noam"/, "La cabecera debe ofrecer la búsqueda flotante");
 assert.ok(!visualHome.body.includes("territory:municipality:"), "El índice no se debe serializar con la portada");
 assert.match(spanishNav, /<details\b[\s\S]*?>English<\/a>/);
 assert.ok(visualHome.body.includes('href="/mapa-del-sitio"') && visualHome.body.includes('href="/newsletter"'));
-const newsletterPage = await expectHtml("/newsletter", "Recibe las publicaciones de NOAM");
+const newsletterPage = await expectHtml("/newsletter", "Sé parte de nuestra comunidad");
 assert.match(newsletterPage.body, /name="consent"|mailto:[^"]+\?subject=Suscripci%C3%B3n[^"]+body=/);
 const publicIndex = await get("/buscar/indice.json");
 assert.equal(publicIndex.status, 200);
 assert.match(publicIndex.headers.get("x-robots-tag") ?? "", /noindex/);
 assert.doesNotMatch(publicIndex.headers.get("cache-control") ?? "", /private|no-store/);
 const indexEntries = await publicIndex.json();
+const retiredIndicator = "/indicators/ficha-capacidad-municipal";
+assert.ok(!indexEntries.some(({ href }) => href === retiredIndicator));
+const retiredResponse = await get(retiredIndicator);
+assert.equal(retiredResponse.status, 308);
+assert.equal(new URL(retiredResponse.headers.get("location"), baseUrl).pathname, "/dataperu/municipios");
 assert.equal(indexEntries.length, new Set(indexEntries.map((entry) => entry.href)).size, "El índice debe evitar URLs duplicadas");
 assert.ok(!indexEntries.some(({ href }) => /^\/(admin|portal|api)(\/|$)/.test(href)), "El índice solo debe mostrar rutas públicas");
 for (const href of ["/mapa-del-sitio", "/cv", "/analisis/apoyo-deportista", "/muestras/diagnostico-agenda-territorial", "/dataperu/departamentos/06", "/dataperu/municipios/150122"]) {
   assert.ok(indexEntries.some((entry) => entry.href === href), `El índice debe cubrir ${href}`);
 }
 assert.match(visualHome.body, /<canvas\b[^>]*aria-hidden="true"/, "Relieve es decorativo");
-assert.match(visualHome.body, /<button\b[^>]*hidden[^>]*>Pausar movimiento<\/button>/);
+assert.doesNotMatch(visualHome.body, /Pausar movimiento/);
 assert.match(visualHome.body, /<a\b(?=[^>]*data-analytics-target="home:tools")[^>]*href="\/products"/);
 assert.match(visualHome.body, /<a\b(?=[^>]*data-analytics-target="home:meeting")[^>]*href="\/contact\?interest=reunion&amp;from=\/"/);
 assert.ok(spanishNav.includes("/wordmark.svg?v=continua#wordmark") && spanishNav.includes("/noam-enso.svg#enso"));
@@ -813,6 +819,7 @@ assert.equal(diagnosisTdrBody.trim().split("\n").length, 21, "La plantilla TDR t
 
 const sitemap = await get("/sitemap.xml");
 const sitemapBody = await sitemap.text();
+assert.ok(!sitemapBody.includes(retiredIndicator));
 assert.equal(sitemap.status, 200);
 assert.ok((sitemapBody.match(/<loc>/g) ?? []).length >= 1900, "Sitemap debe incluir los perfiles municipales");
 const sitemapLocations = [...sitemapBody.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
@@ -911,7 +918,7 @@ assert.equal(rss.status, 200);
 assert.match(rss.headers.get("content-type") ?? "", /^application\/rss\+xml/);
 assert.ok((rssBody.match(/<item>/g) ?? []).length >= 10, "RSS debe publicar la biblioteca de estudios");
 
-const briefArchive = await expectHtml("/brief", "Brief NOAM: datos y análisis");
+const briefArchive = await expectHtml("/brief", "Ediciones del newsletter");
 assert.ok(briefArchive.body.includes("municipios-distintos-decisiones-distintas"), "El archivo debe enlazar la edición piloto");
 const briefEdition = await expectHtml("/brief/municipios-distintos-decisiones-distintas", "Municipios distintos exigen decisiones distintas");
 assert.ok(briefEdition.body.includes("Límite de lectura"), "La edición debe publicar límites explícitos");

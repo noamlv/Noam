@@ -76,8 +76,8 @@ const curatedEntries: SearchEntry[] = [
   { id: "guide:public-investment-data", title: "Análisis de inversión pública, presupuesto y proyectos", description: "Guía para priorizar y seguir carteras con avance financiero, físico, contractual, riesgos, hitos y preparación operativa.", href: "/analisis-inversion-publica-proyectos", kind: "solution", label: "Guía sectorial", topic: "gobierno", featured: true, keywords: ["inversión pública", "proyectos de inversión", "obras públicas", "cartera de proyectos", "ejecución presupuestal", "PIA", "PIM", "devengado", "avance físico", "Invierte.pe", "SSI", "SIAF", "SEACE", "InfObras", "OPMI", "UEI", "UF", "restricciones", "municipalidad", "gobierno regional", ] },
   { id: "guide:public-procurement-data", title: "Análisis de contrataciones públicas y proveedores", description: "Guía para analizar demanda, procedimientos, competencia, proveedores, plazos, contratos y oportunidades del mercado público.", href: "/analisis-contrataciones-publicas-proveedores", kind: "solution", label: "Guía de compras públicas", topic: "gobierno", featured: true, keywords: ["contrataciones públicas", "compras públicas", "proveedores del Estado", "mercado público", "SEACE", "OECE", "OSCE", "RNP", "Perú Compras", "procedimientos de selección", "estudio de mercado", "competencia", "concurrencia", "ejecución contractual", "oportunidades de negocio", "abastecimiento", "municipalidad", "gobierno regional", "empresa", ] },
   { id: "evidence:samples", title: "Muestras de entregables", description: "Nueve arquitecturas de entregables para examinar cómo NOAM estructura un encargo.", href: "/muestras", kind: "evidence", label: "Muestras", topic: "gobierno", keywords: ["informe", "dashboard", "entregable", "ejemplo", "diagnóstico de servicio público", "desempeño de servicios"] },
-  { id: "editorial:brief", title: "Brief NOAM", description: "Lecturas breves, verificables y accionables sobre gestión pública, territorio, elecciones, datos e IA aplicada.", href: "/brief", kind: "evidence", label: "Archivo editorial", topic: "gobierno", featured: true, keywords: ["brief", "boletín", "análisis", "decisiones"] },
-  { id: "editorial:newsletter", title: "Recibir el Brief NOAM", description: "Suscripción con preferencias, confirmación de email y baja disponible en cada envío.", href: "/newsletter", kind: "evidence", label: "Suscripción", topic: "gobierno", keywords: ["newsletter", "boletín", "suscripción", "email"] }
+  { id: "editorial:brief", title: "Newsletter de Noam", description: "Consulta las notas y herramientas que enviamos a nuestros lectores.", href: "/brief", kind: "evidence", label: "Archivo editorial", topic: "gobierno", featured: true, keywords: ["brief", "boletín", "análisis", "decisiones"] },
+  { id: "editorial:newsletter", title: "Sé parte de nuestra comunidad", description: "Recibe un análisis y una herramienta por correo, como máximo una vez por semana.", href: "/newsletter", kind: "evidence", label: "Suscripción", topic: "gobierno", keywords: ["newsletter", "boletín", "suscripción", "email"] }
 ];
 
 function topicForSolution(serviceSlug: string, market: string): SearchEntry["topic"] {
@@ -187,7 +187,7 @@ export async function getSearchIndex({ repositoryOnly = false } = {}): Promise<S
     description: edition.description,
     href: `/brief/${edition.slug}`,
     kind: "evidence",
-    label: `Brief ${edition.issue}`,
+    label: `Boletín ${edition.issue}`,
     topic: edition.topic,
     date: edition.date,
     featured: true,

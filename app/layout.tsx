@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     types: {
       "application/rss+xml": [
         { url: "/insights/rss.xml", title: "NOAM Insights" },
-        { url: "/brief/rss.xml", title: "Brief NOAM" }
+        { url: "/brief/rss.xml", title: "Newsletter de Noam" }
       ]
     }
   },
@@ -100,7 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="relative flex min-h-screen flex-col">
           <SiteHeader />
           <main className="flex-1">{children}</main>
-          <SiteFooter />
+          <SiteFooter measurement={runtimeCapabilities.analytics} />
           <NoamNavigator />
         </div>
       </body>

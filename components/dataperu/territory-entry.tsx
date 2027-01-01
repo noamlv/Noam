@@ -2,6 +2,7 @@
 
 import NextLink from "next/link";
 import { useEffect, useState } from "react";
+import { readPreference, savePreference } from "@/components/analytics/browser-consent";
 import { peruTerritories } from "@/lib/peru-territories";
 
 const preferenceKey = "noam_territory";
@@ -10,13 +11,13 @@ export function TerritoryEntry() {
   const [selectedCode, setSelectedCode] = useState("");
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(preferenceKey);
+    const stored = readPreference(preferenceKey);
     if (peruTerritories.some((territory) => territory.code === stored)) setSelectedCode(stored ?? "");
   }, []);
 
   function selectTerritory(code: string) {
     setSelectedCode(code);
-    if (code) window.localStorage.setItem(preferenceKey, code);
+    savePreference(preferenceKey, code);
   }
 
   const selected = peruTerritories.find((territory) => territory.code === selectedCode);

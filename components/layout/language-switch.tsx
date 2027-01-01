@@ -2,23 +2,60 @@
 
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
+import { Check, ChevronDown, Globe2 } from "lucide-react";
+import { useEffect, useId, useRef } from "react";
+
+const languages = [["es", "Español", "/"], ["en", "English", "/en"]] as const;
 
 export function LanguageSwitch({ compact = false, menu = false }: { compact?: boolean; menu?: boolean }) {
-  const english = usePathname() === "/en";
-  const lang = english ? "es" : "en";
-  const label = english ? "Español" : "English";
-
+  const pathname = usePathname();
+  const lang = pathname === "/en" ? "en" : "es";
+  const label = lang === "en" ? "Language" : "Idioma";
+  const ref = useRef<HTMLDetailsElement>(null);
+  const id = useId();
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    element.open = false;
+    const hide = (event: Event) => {
+      if (!element.open || !(event.target instanceof Node) || element.contains(event.target)) return;
+      // WebKit can focus the parent dialog between tapping a link and dispatching its click.
+      if (event.type === "focusin" && event.target.contains(element)) return;
+      element.open = false;
+    };
+    document.addEventListener("pointerdown", hide);
+    document.addEventListener("focusin", hide);
+    return () => {
+      document.removeEventListener("pointerdown", hide);
+      document.removeEventListener("focusin", hide);
+    };
+  }, [pathname]);
   return (
-    <NextLink
-      href={english ? "/" : "/en"}
-      hrefLang={lang}
-      lang={lang}
-      aria-label={label}
-      className={compact
-        ? "inline-flex min-h-11 min-w-11 items-center justify-center text-xs font-semibold tracking-[0.1em] text-muted transition-colors hover:text-ink"
-        : menu ? "block px-3 py-3 text-sm font-medium text-muted hover:text-ink" : "hover:text-white"}
-    >
-      {compact ? lang.toUpperCase() : label}
-    </NextLink>
+    <details ref={ref} className="group relative text-sm"
+      onKeyDown={event => {
+        if (event.key !== "Escape" || !ref.current?.open) return;
+        event.preventDefault();
+        event.stopPropagation();
+        ref.current.open = false;
+        ref.current.querySelector("summary")?.focus();
+      }}>
+      <summary aria-label={label + ", " + (lang === "en" ? "English" : "Español")} aria-controls={id}
+        className="inline-flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center gap-1.5 px-1 font-medium marker:content-none [&::-webkit-details-marker]:hidden">
+        <Globe2 size={16} strokeWidth={1.6} aria-hidden />
+        {compact ? lang.toUpperCase() : lang === "en" ? "English" : "Español"}
+        <ChevronDown size={14} className="group-open:rotate-180" aria-hidden />
+      </summary>
+      <div id={id} className={`absolute z-20 w-44 rounded-2xl border border-border bg-white p-1.5 text-ink shadow-visual ${compact ? "right-0 top-full" : menu ? "bottom-full right-0" : "bottom-full left-1/2 -translate-x-1/2"}`}>
+        {languages.map(([code,name,href]) => code === lang ? (
+          <span className="flex min-h-11 items-center justify-between rounded-xl bg-panel px-3" key={code} lang={code} aria-current="true">
+            {name}<Check aria-hidden size={16}/>
+          </span>
+        ) : <NextLink key={code} href={href} lang={code} hrefLang={code}
+          className="flex min-h-11 items-center rounded-xl px-3 hover:bg-panel"
+          onClick={() => { if (ref.current) ref.current.open = false; }}>
+          {name}
+        </NextLink>)}
+      </div>
+    </details>
   );
 }

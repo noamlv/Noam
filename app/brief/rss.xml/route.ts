@@ -16,7 +16,7 @@ export async function GET() {
     })
     .join("\n");
 
-  const body = `<?xml version="1.0" encoding="UTF-8" ?>\n<rss version="2.0">\n  <channel>\n    <title>${siteConfig.name} · Brief</title>\n    <link>${siteConfig.url}/brief</link>\n    <description>Lecturas breves y verificables para decisiones públicas, territoriales y organizacionales.</description>\n    <language>es-PE</language>${items}\n  </channel>\n</rss>`;
+  const body = `<?xml version="1.0" encoding="UTF-8" ?>\n<rss version="2.0">\n  <channel>\n    <title>Newsletter de Noam</title>\n    <link>${siteConfig.url}/brief</link>\n    <description>Una nota breve sobre el Perú y una herramienta para tu trabajo.</description>\n    <language>es-PE</language>${items}\n  </channel>\n</rss>`;
 
   return new Response(body, { headers: { "Content-Type": "application/rss+xml; charset=utf-8", "Cache-Control": "s-maxage=3600, stale-while-revalidate=86400" } });
 }

@@ -13,7 +13,7 @@ export const metadata = buildMetadata({
 const sections = [
   {
     title: "Datos que recopilamos",
-    body: "Cuando envías una consulta podemos registrar nombre, email, organización, cargo, tipo de organización, territorio, solución de interés, horizonte, rango referencial, mensaje, página de origen y fecha de consentimiento. Al solicitar el Brief NOAM registramos email, nombre opcional, preferencias editoriales, origen, estado y fechas de consentimiento, confirmación o baja. No solicitamos datos sensibles; evita incluirlos en campos abiertos."
+    body: "Cuando envías una consulta podemos registrar nombre, email, organización, cargo, tipo de organización, territorio, solución de interés, horizonte, rango referencial, mensaje, página de origen y fecha de consentimiento. Para el newsletter usamos tu correo y registramos la solicitud, la confirmación y la baja. No solicitamos datos sensibles; evita incluirlos en campos abiertos."
   },
   {
     title: "Para qué los utilizamos",
@@ -24,8 +24,8 @@ const sections = [
     body: "El formulario solicita tu consentimiento antes del envío. Puedes retirarlo para tratamientos futuros escribiendo al correo de contacto, sin afectar el tratamiento realizado previamente. Si una consulta se convierte en relación contractual, determinados datos podrán conservarse para ejecutar el servicio o cumplir obligaciones aplicables."
   },
   {
-    title: "Brief NOAM",
-    body: "Si solicitas el Brief por correo, te pedimos que confirmes tu solicitud respondiendo a nuestro mensaje. Si usas el formulario, recibes un enlace de confirmación. Solo usamos tu dirección y tus preferencias para gestionar el boletín. Puedes cancelar la suscripción respondiendo al correo o usando el enlace de baja cuando esté disponible. Para volver a suscribirte debes solicitarlo y confirmarlo de nuevo."
+    title: "Newsletter",
+    body: "Si solicitas el newsletter por correo, te pedimos que confirmes tu solicitud respondiendo a nuestro mensaje. Si usas el formulario, recibes un enlace de confirmación. Solo usamos tu correo para gestionar la suscripción y enviarte el newsletter. Puedes cancelar la suscripción respondiendo al correo o usando el enlace de baja cuando esté disponible. Para volver a suscribirte debes solicitarlo y confirmarlo de nuevo."
   },
   {
     title: "Proveedores y transferencias",
@@ -45,7 +45,7 @@ const sections = [
   },
   {
     title: "Cookies y medición",
-    body: "Cuando está activa, la medición propia nos permite contar páginas vistas, clics en llamadas a la acción, descargas, envíos del formulario y, cuando existe, el dominio de referencia. Esta medición no instala cookies, no crea perfiles entre sesiones y no conserva direcciones IP ni identificadores de dispositivo. Respetamos las señales Do Not Track y Global Privacy Control. No utilizamos analítica publicitaria de terceros. El navegador puede recordar el territorio que elegiste. Puedes borrar estas preferencias desde los datos del sitio en tu navegador."
+    body: "Guardamos tu elección de cookies durante 180 días. Si aceptas las preferencias, este navegador recuerda tu departamento. Si autorizas la medición cuando esté disponible, contamos las visitas, los clics en las herramientas, las descargas, los clics de contacto y las solicitudes de consulta y suscripción. Solo registramos el dominio de origen, no la dirección completa. La medición no incluye tu correo ni tus mensajes. Aceptar cookies no te suscribe al newsletter. Respetamos las señales Do Not Track y Global Privacy Control. Puedes cambiar tu elección en «Preferencias de cookies», al pie de la página."
   }
 ];
 
@@ -57,7 +57,7 @@ export default function PrivacyPage() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[1fr_0.42fr] lg:items-end">
             <div><Eyebrow className="text-rust">Privacidad</Eyebrow><Heading as="h1" size="display" className="max-w-[13ch]">Cómo tratamos tus datos personales</Heading></div>
-            <div className="border-l border-border pl-6"><LockKeyhole className="h-5 w-5 text-rust" aria-hidden /><p className="mt-4 text-sm leading-7 text-ink/68">Última actualización: 17 de julio de 2026. Este aviso describe el tratamiento de consultas y suscripciones editoriales en NOAM.PE.</p></div>
+            <div className="border-l border-border pl-6"><LockKeyhole className="h-5 w-5 text-rust" aria-hidden /><p className="mt-4 text-sm leading-7 text-ink/68">Última actualización: 30 de diciembre de 2026.</p></div>
           </div>
         </Container>
       </Section>

@@ -1,11 +1,12 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
+import { CONSENT_COOKIE, isAnalyticsAllowed } from "@/lib/consent";
 import { recordAnalyticsEvent } from "@/lib/analytics";
 import { analyticsEventSchema } from "@/lib/analytics-validation";
 import { allowRequest } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   const contentLength = Number(request.headers.get("content-length") ?? 0);
 
   if (contentLength > 2_000) {
@@ -21,8 +22,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Evento inválido" }, { status: 400 });
   }
 
+  if (!isAnalyticsAllowed(request.cookies.get(CONSENT_COOKIE)?.value, request.headers)) {
+    return new NextResponse(null, { status: 204 });
+  }
   try {
-    await recordAnalyticsEvent(parsed.data);
+    if (!await recordAnalyticsEvent(parsed.data)) return new NextResponse(null, { status: 503 });
   } catch {
     return new NextResponse(null, { status: 503 });
   }

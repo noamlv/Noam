@@ -34,13 +34,13 @@ export default async function BriefDetailPage({ params }: BriefPageProps) {
 
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd([{ name: "Inicio", path: "/" }, { name: "Brief NOAM", path: "/brief" }, { name: `Edición ${edition.issue}`, path }])} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Inicio", path: "/" }, { name: "Newsletter", path: "/brief" }, { name: `Edición ${edition.issue}`, path }])} />
       <JsonLd data={articleJsonLd({ title: edition.title, description: edition.description, datePublished: edition.date, url: `${siteConfig.url}${path}`, image: `${siteConfig.url}${ogImagePath("brief", edition.slug)}` })} />
 
       <section className="pb-14 pt-14 md:pb-20 md:pt-20">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.73fr_1.27fr] lg:items-end lg:gap-20">
-            <div className="reveal"><p className="font-mono text-[10px] uppercase tracking-[0.16em] text-rust">Brief NOAM · N.º {edition.issue}</p><p className="mt-4 text-xs text-muted">{formatDate(edition.date)} · {edition.readingTime}</p></div>
+            <div className="reveal"><p className="font-mono text-[10px] uppercase tracking-[0.16em] text-rust">Newsletter · N.º {edition.issue}</p><p className="mt-4 text-xs text-muted">{formatDate(edition.date)} · {edition.readingTime}</p></div>
             <div><Heading as="h1" size="display" className="reveal reveal-delay-1 max-w-[13ch]">{edition.title}</Heading><p className="reveal reveal-delay-2 mt-7 max-w-3xl text-base leading-8 text-ink/68 md:text-lg">{edition.lead}</p><ShareActions title={edition.title} path={path} className="reveal reveal-delay-3 mt-8" /></div>
           </div>
         </Container>
@@ -86,7 +86,7 @@ export default async function BriefDetailPage({ params }: BriefPageProps) {
       </Section>
 
       <Section className="border-y border-border bg-[#15211d] text-white">
-        <Container><div className="grid gap-10 lg:grid-cols-[0.4fr_1fr] lg:gap-20"><div><Eyebrow className="text-[#d9a48f]">Próxima edición</Eyebrow><Heading size="xl" className="text-white">Recibe nuevas ediciones del Brief</Heading><div className="mt-7 flex flex-wrap gap-3"><Button href="/diagnostico" variant="ghost" className="!text-white/75 hover:!text-white">Describir mi consulta</Button><Button href="/contact?interest=brief-noam" variant="secondary" className="rounded-full border-white bg-white text-ink">Conversar con NOAM</Button></div></div><NewsletterSignup sourcePath={path} /></div></Container>
+        <Container><div className="grid gap-10 lg:grid-cols-[0.4fr_1fr] lg:gap-20"><div><Eyebrow className="text-[#d9a48f]">Próxima edición</Eyebrow><Heading size="xl" className="text-white">Sé parte de nuestra comunidad</Heading><div className="mt-7 flex flex-wrap gap-3"><Button href="/diagnostico" variant="ghost" className="!text-white/75 hover:!text-white">Describir mi consulta</Button><Button href="/contact?interest=brief-noam" variant="secondary" className="rounded-full border-white bg-white text-ink">Conversar con Noam</Button></div></div><NewsletterSignup sourcePath={path} /></div></Container>
       </Section>
     </>
   );

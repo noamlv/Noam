@@ -38,8 +38,7 @@ export const catalogue = [
     "Gestión municipal",
     [
       ["/dataperu/panorama-municipal-2025", "Presupuesto municipal", "gasto ejecucion mef 2025"],
-      ["/dataperu/radar", "Radar municipal", "comparar municipios gestión"],
-      ["/indicators/ficha-capacidad-municipal", "Datos y metodología", "capacidad municipal fuentes renamu"]
+      ["/dataperu/radar", "Radar municipal", "comparar municipios gestión"]
     ]
   ],
   [

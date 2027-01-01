@@ -4,12 +4,11 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import type { AnalyticsEventInput } from "@/types/analytics";
 
-function privacyOptOut() {
-  return navigator.doNotTrack === "1" || Boolean((navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl);
-}
+import { isAnalyticsAllowed, isPublicPath } from "@/lib/consent";
+import { consentValue, privacyOptOut, useConsentValue } from "./browser-consent";
 
 function sendEvent(event: AnalyticsEventInput) {
-  if (privacyOptOut()) return;
+  if (privacyOptOut() || !isAnalyticsAllowed(consentValue())) return;
   const body = JSON.stringify(event);
 
   if (navigator.sendBeacon) {
@@ -20,32 +19,34 @@ function sendEvent(event: AnalyticsEventInput) {
   void fetch("/api/events", { method: "POST", body, headers: { "Content-Type": "application/json" }, keepalive: true });
 }
 
-function isPublicPath(pathname: string) {
-  return !pathname.startsWith("/admin") && !pathname.startsWith("/portal") && !pathname.startsWith("/api");
-}
-
 export function SiteAnalytics() {
   const pathname = usePathname();
+  const value = useConsentValue();
+  const enabled = isPublicPath(pathname) && isAnalyticsAllowed(value ?? undefined) && !privacyOptOut();
   const lastPath = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!isPublicPath(pathname)) return;
+    if (!enabled) {
+      lastPath.current = null;
+      return;
+    }
     if (lastPath.current === pathname) return;
+    const first = lastPath.current === null;
     lastPath.current = pathname;
 
     let referrer: string | undefined;
     try {
-      referrer = document.referrer ? new URL(document.referrer).hostname : undefined;
+      referrer = first && document.referrer ? new URL(document.referrer).hostname : undefined;
     } catch {
       referrer = undefined;
     }
 
     sendEvent({ eventName: "page_view", path: pathname, referrer });
-  }, [pathname]);
+  }, [enabled, pathname]);
 
   useEffect(() => {
+    if (!enabled) return;
     const trackClick = (event: MouseEvent) => {
-      if (!isPublicPath(pathname)) return;
       const element = event.target as Element | null;
       const trackedElement = element?.closest("[data-analytics-event]") as HTMLElement | null;
       const link = element?.closest("a[href]") as HTMLAnchorElement | null;
@@ -62,18 +63,23 @@ export function SiteAnalytics() {
       const url = new URL(link.href, window.location.origin);
       const target = explicitTarget ?? (url.origin === window.location.origin ? url.pathname : url.hostname);
 
-      if (explicitEvent) {
+      // Keep the channel, never the message, email address or phone number.
+      if (url.protocol === "mailto:" && explicitTarget !== "newsletter:request") {
+        sendEvent({ eventName: "cta_click", path: pathname, target: "contact:email" });
+      } else if (url.hostname === "wa.me" || url.hostname === "api.whatsapp.com") {
+        sendEvent({ eventName: "cta_click", path: pathname, target: "contact:whatsapp" });
+      } else if (url.origin === window.location.origin && url.pathname === "/contact") {
+        sendEvent({ eventName: "cta_click", path: pathname, target: "contact:form" });
+      } else if (explicitEvent) {
         sendEvent({ eventName: explicitEvent, path: pathname, target });
       } else if (url.origin === window.location.origin && url.pathname.startsWith("/downloads/")) {
         sendEvent({ eventName: "resource_download", path: pathname, target: url.pathname });
-      } else if (url.origin === window.location.origin && url.pathname === "/contact") {
-        sendEvent({ eventName: "cta_click", path: pathname, target: url.pathname });
       }
     };
 
     document.addEventListener("click", trackClick, { capture: true });
     return () => document.removeEventListener("click", trackClick, { capture: true });
-  }, [pathname]);
+  }, [enabled, pathname]);
 
   return null;
 }

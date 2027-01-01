@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { CONSENT_COOKIE, isAnalyticsAllowed, isPublicPath } from "@/lib/consent";
+import { NextResponse, type NextRequest } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { recordAnalyticsEvent } from "@/lib/analytics";
 import { createLead, getLeads, LeadStorageUnavailableError } from "@/lib/leads";
@@ -21,7 +22,7 @@ export async function GET() {
   }
 }
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   const contentLength = Number(request.headers.get("content-length") ?? 0);
 
   if (contentLength > 20_000) {
@@ -46,7 +47,12 @@ export async function POST(request: Request) {
 
   try {
     const lead = await createLead(parsed.data);
-    await recordAnalyticsEvent({ eventName: "lead_submit", path: parsed.data.originPath ?? "/api/leads", target: parsed.data.interest }).catch(() => false);
+    if (isAnalyticsAllowed(request.cookies.get(CONSENT_COOKIE)?.value, request.headers)) {
+      const path = parsed.data.originPath;
+      await recordAnalyticsEvent({
+        eventName: "lead_submit", path: path && isPublicPath(path) ? path : "/contact", target: parsed.data.interest
+      }).catch(() => false);
+    }
     return NextResponse.json({ lead }, { status: 201 });
   } catch (error) {
     return NextResponse.json(
