@@ -1,3 +1,5 @@
+import { otherLanguages, translatedSections } from "@/lib/site-languages";
+import { catalogPages, siteCatalog } from "@/lib/site-catalog";
 import { getAllContent } from "@/lib/content";
 import { getManagedPlatformCatalog } from "@/lib/platform-products";
 import { getManagedPlatformResources } from "@/lib/platform-resources";
@@ -18,6 +20,21 @@ import { planometroAxes, planometroParties } from "@/lib/planometro";
 import { departmentResearch } from "@/lib/department-research";
 import { publicSearchPages } from "@/lib/public-search-pages";
 import { securityPath, securityTopics } from "@/lib/seguridad-topics";
+
+const localizedEntries = otherLanguages.flatMap(({ id, etiqueta, ruta }) => {
+  const t = siteCatalog(id);
+  const pages = catalogPages(t);
+  const entries = translatedSections.map((section): SearchEntry => ({
+    id: "page:" + id + ":" + section, href: ruta + "/" + section, label: etiqueta,
+    kind: section === "products" ? "product" : section === "services" ? "solution" : "evidence",
+    ...pages[section]
+  }));
+  if (id !== "en") entries.push({
+    id: "home:" + id, href: ruta, label: etiqueta, title: t.h0, description: t.h1,
+    kind: "evidence", keywords: [etiqueta, t.n0, "Noam"]
+  });
+  return entries;
+});
 
 const curatedEntries: SearchEntry[] = [
   { id: "product:dataperu-security", title: "Seguridad en el Perú", description: "Compara denuncias por región, victimización, recursos policiales y presupuesto municipal.", href: securityPath, kind: "product", label: "DataPerú", topic: "gobierno", keywords: ["seguridad ciudadana", "MININTER", "PNP", "delitos", "SIDPOL", "Observatorio"] },
@@ -230,7 +247,7 @@ export async function getSearchIndex({ repositoryOnly = false } = {}): Promise<S
   ];
 
   const unique = new Map<string, SearchEntry>();
-  for (const entry of [...curatedEntries, ...briefEntries, ...contentEntries, ...resourceEntries, ...solutionEntries, ...thematicEntries, ...productEntries, ...sectorEntries, ...departmentEntries, ...municipalityEntries, ...publicSearchPages]) {
+  for (const entry of [...curatedEntries, ...briefEntries, ...contentEntries, ...resourceEntries, ...solutionEntries, ...thematicEntries, ...productEntries, ...sectorEntries, ...departmentEntries, ...municipalityEntries, ...publicSearchPages, ...localizedEntries]) {
     if (!unique.has(entry.href)) unique.set(entry.href, entry);
   }
   return [...unique.values()];

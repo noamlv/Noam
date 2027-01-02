@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { otherLanguages, translatedSections } from "@/lib/site-languages";
 import { securityPath, securityTopics } from "@/lib/seguridad-topics";
 import { CONTENT_TYPES } from "@/types/content";
 import { getAllContent } from "@/lib/content";
@@ -94,7 +95,7 @@ const staticRoutes = [
   ...(talks.length > profilePreviewLimit ? ["/cv/ponencias"] : []),
   "/cursos",
   ...courses.map((course) => course.href),
-  "/en"
+  ...otherLanguages.flatMap(({ ruta }) => [ruta, ...translatedSections.map(section => ruta + "/" + section)])
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

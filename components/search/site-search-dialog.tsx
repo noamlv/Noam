@@ -6,7 +6,8 @@ import { NoamLogo } from "@/components/brand/NoamLogo";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { consentValue, privacyOptOut } from "@/components/analytics/browser-consent";
 import { isAnalyticsAllowed } from "@/lib/consent";
-import { siteLanguage } from "@/lib/site-languages";
+import { siteInterface } from "@/lib/site-interface";
+import { siteLanguage, type SiteLanguage } from "@/lib/site-languages";
 import { isPublicSearchPath, normalizeSearchText, searchEntries, type SearchEntry } from "@/lib/search-core";
 
 let indexRequest: Promise<SearchEntry[]> | undefined;
@@ -41,9 +42,10 @@ const ENGLISH_SUGGESTIONS = [
   "Search for Planómetro"
 ];
 
-export function SiteSearchDialog({ id, onClose, english }: { id: string; onClose: () => void; english: boolean }) {
-  const suggestions = english ? ENGLISH_SUGGESTIONS : SUGGESTIONS;
-  const dateFormat = useMemo(() => new Intl.DateTimeFormat(english ? "en" : "es-PE", { dateStyle: "medium", timeZone: "UTC" }), [english]);
+export function SiteSearchDialog({ id, onClose, language }: { id: string; onClose: () => void; language: SiteLanguage }) {
+  const { t, loading: pending, failed: failure, query: queryLabel } = siteInterface(language);
+  const suggestions = language.id === "en" ? ENGLISH_SUGGESTIONS : language.id === "es" ? SUGGESTIONS : [t.n11, "Cajamarca", "DataPerú", "Cusco", "Planómetro"];
+  const dateFormat = useMemo(() => new Intl.DateTimeFormat(language.idioma, { dateStyle: "medium", timeZone: "UTC" }), [language.idioma]);
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [draft, setDraft] = useState("");
@@ -125,17 +127,17 @@ export function SiteSearchDialog({ id, onClose, english }: { id: string; onClose
       className="fixed inset-0 m-0 h-[100dvh] max-h-none w-full max-w-none overflow-y-auto overscroll-contain border-0 bg-white p-0 text-ink backdrop:bg-white">
       <header className="sticky top-0 z-10 mx-auto flex min-h-16 max-w-[var(--max-width-lg)] items-center justify-between gap-4 bg-white px-5 pt-[env(safe-area-inset-top)] sm:px-10">
         <NoamLogo variant="navigation" />
-        <button type="button" aria-label={english ? "Close search" : "Cerrar búsqueda"} onClick={close}
+        <button type="button" aria-label={t.n31} onClick={close}
           className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-panel hover:text-ink focus-visible:outline-rust">
           <X className="h-5 w-5" aria-hidden />
         </button>
       </header>
 
       <div className="mx-auto max-w-[48rem] px-6 pb-14 pt-[clamp(3rem,8vh,6rem)] sm:px-8 sm:pt-[clamp(4rem,10vh,7rem)]">
-        <h2 id={`${id}-title`} className="sr-only">{english ? "Search Noam" : "Buscar en Noam"}</h2>
+        <h2 id={`${id}-title`} className="sr-only">{t.n11}</h2>
         <form role="search" onSubmit={submit} className="flex min-h-14 items-center gap-3 border-b border-border transition-colors focus-within:border-ink/55 sm:min-h-16">
           <label className="relative min-w-0 flex-1">
-            <span className="sr-only">{english ? "Enter a word or phrase" : "Escribe una palabra o frase"}</span>
+            <span className="sr-only">{t.n11}</span>
             <input ref={input} type="search" enterKeyHint="search" autoComplete="off" maxLength={120}
               value={draft} onChange={(event) => setDraft(event.target.value)}
               className="block w-full appearance-none bg-transparent py-3 text-[clamp(1.12rem,4.8vw,1.75rem)] leading-tight tracking-tight text-ink !outline-none [&::-webkit-search-cancel-button]:hidden" />
@@ -148,7 +150,7 @@ export function SiteSearchDialog({ id, onClose, english }: { id: string; onClose
               ))}
             </span> : null}
           </label>
-          <button type="submit" disabled={!canSubmit} aria-label={english ? "Search" : "Buscar"}
+          <button type="submit" disabled={!canSubmit} aria-label={t.e5}
             className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white focus-visible:outline-rust">
             <span className={`grid h-8 w-8 place-items-center rounded-full transition-colors ${canSubmit ? "bg-accent hover:bg-ink" : "bg-[#9a9d99]"}`}>
               <ArrowUp className="h-4 w-4" aria-hidden />
@@ -157,18 +159,18 @@ export function SiteSearchDialog({ id, onClose, english }: { id: string; onClose
         </form>
 
         {hasQuery ? <section aria-labelledby={`${id}-query`} className="mt-9 sm:mt-10">
-          <p className="text-sm text-muted">{english ? "Your search" : "Tu búsqueda"}</p>
+          <p className="text-sm text-muted">{queryLabel}</p>
           <h3 id={`${id}-query`} className="mt-3 break-words text-2xl font-medium leading-tight tracking-tight sm:text-[1.75rem]">{query}</h3>
           <div className="mt-7 border-t border-border pt-5 sm:mt-9 sm:pt-6" aria-busy={loading}>
             <p role="status" className="text-sm text-muted">
-              {loading ? (english ? "Searching…" : "Buscando…") :
-                failed ? (english ? "Search is unavailable." : "No pudimos cargar la búsqueda.") :
-                results.length ? `${english ? "Results" : "Coincidencias"} (${results.length === MAX_RESULTS ? `${MAX_RESULTS}+` : results.length})` :
-                (english ? "No results. Try another word." : "No encontramos coincidencias. Prueba con otra palabra.")}
+              {loading ? pending :
+                failed ? failure :
+                results.length ? `${t.n33} (${results.length === MAX_RESULTS ? `${MAX_RESULTS}+` : results.length})` :
+                t.n34}
             </p>
             {hasQuery && failed ? <div className="mt-2 flex flex-wrap gap-4 text-sm">
-              <button type="button" onClick={() => { setFailed(false); setAttempt((value) => value + 1); }} className="font-medium text-rust underline underline-offset-4">{english ? "Try again" : "Volver a intentar"}</button>
-              <NextLink href={`/buscar?q=${encodeURIComponent(query.trim())}`} prefetch={false} onClick={close} className="text-ink underline underline-offset-4">{english ? "Open the index" : "Abrir el índice"}</NextLink>
+              <button type="button" onClick={() => { setFailed(false); setAttempt((value) => value + 1); }} className="font-medium text-rust underline underline-offset-4">{t.n36}</button>
+              <NextLink href={`/buscar?q=${encodeURIComponent(query.trim())}`} prefetch={false} onClick={close} className="text-ink underline underline-offset-4">{t.n37}</NextLink>
             </div> : null}
             {readableResults && results.length > 0 ? (
               <>
@@ -180,7 +182,7 @@ export function SiteSearchDialog({ id, onClose, english }: { id: string; onClose
                         onClick={(event) => { if (!(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) close(); }}
                         className="group block py-5 transition-colors focus-visible:outline-rust sm:py-6">
                         <span className="min-w-0">
-                          <span className="flex flex-wrap items-baseline gap-x-3 text-xs font-medium text-muted">{entry.label}
+                          <span className="flex flex-wrap items-baseline gap-x-3 text-xs font-medium text-muted">{entry.label}{language.id !== "es" && siteLanguage(entry.href).id === "es" && <span lang={language.idioma}>{t.n38}</span>}
                             {entry.date && Number.isFinite(Date.parse(entry.date)) ? <time dateTime={entry.date}>{dateFormat.format(new Date(entry.date))}</time> : null}
                           </span>
                           <span className="mt-2 block break-words text-base font-medium leading-snug text-ink group-hover:underline group-hover:underline-offset-4 sm:text-lg">{entry.title}</span>
@@ -191,7 +193,7 @@ export function SiteSearchDialog({ id, onClose, english }: { id: string; onClose
                   ))}
                 </ul>
                 {visible < results.length ? <button type="button" onClick={() => setVisible((count) => count + PAGE_SIZE)}
-                  className="mt-3 min-h-10 rounded-full border border-border px-4 text-sm font-medium text-ink transition-colors hover:bg-panel focus-visible:outline focus-visible:outline-2 focus-visible:outline-rust">{english ? "Show more results" : "Ver más coincidencias"}</button> : null}
+                  className="mt-3 min-h-10 rounded-full border border-border px-4 text-sm font-medium text-ink transition-colors hover:bg-panel focus-visible:outline focus-visible:outline-2 focus-visible:outline-rust">{t.n35}</button> : null}
               </>
             ) : null}
           </div>

@@ -12,7 +12,7 @@
     "variedad": "Collao",
     "ruta": "/qu",
     "idioma": "qu",
-    "disponible": false
+    "disponible": true
   },
   {
     "id": "en",
@@ -26,20 +26,20 @@
     "etiqueta": "Français",
     "ruta": "/fr",
     "idioma": "fr",
-    "disponible": false
+    "disponible": true
   },
   {
     "id": "zh-Hans",
     "etiqueta": "简体中文",
     "ruta": "/zh",
     "idioma": "zh-Hans",
-    "disponible": false
+    "disponible": true
   },
   {
     "id": "ko",
     "etiqueta": "한국어",
     "ruta": "/ko",
     "idioma": "ko",
-    "disponible": false
+    "disponible": true
   }
 ]

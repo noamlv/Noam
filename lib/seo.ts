@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site-config";
+import { alternatesFor } from "@/lib/site-languages";
 
 interface MetadataInput {
   title: string;
@@ -26,7 +27,7 @@ export function buildMetadata({ title, description, path = "/", image = "/og-def
     description,
     alternates: {
       canonical,
-      languages: languages ?? { es: canonical }
+      languages: languages ?? alternatesFor(path) ?? { es: canonical }
     },
     openGraph: {
       type,

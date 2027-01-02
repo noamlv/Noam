@@ -4,6 +4,7 @@ import { NoamNavigator } from "@/components/assistant/noam-navigator";
 import { SiteAnalytics } from "@/components/analytics/site-analytics";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { DocumentLanguage } from "@/components/layout/document-language";
 import { JsonLd } from "@/components/seo/json-ld";
 import { organizationJsonLd, personJsonLd, websiteJsonLd } from "@/lib/seo";
 import { runtimeCapabilities } from "@/lib/runtime-capabilities";
@@ -89,7 +90,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" suppressHydrationWarning>
+    <DocumentLanguage>
       <body className={`${sans.variable} font-sans antialiased`}>
         {runtimeCapabilities.analytics ? <SiteAnalytics /> : null}
         <JsonLd data={organizationJsonLd()} />
@@ -102,6 +103,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <NoamNavigator />
         </div>
       </body>
-    </html>
+    </DocumentLanguage>
   );
 }

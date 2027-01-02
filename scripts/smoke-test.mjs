@@ -308,6 +308,17 @@ assert.ok(publicSectorDirectory.body.includes("Políticas y programas sociales")
 assert.ok(publicSectorDirectory.body.includes("Salud territorial"), "Sector público debe incluir salud territorial");
 assert.ok(publicSectorDirectory.body.includes("Inversión pública y proyectos"), "Sector público debe incluir inversión pública y proyectos");
 
+for (const locale of ["qu", "en", "fr", "zh", "ko"]) {
+  const lang = locale === "zh" ? "zh-Hans" : locale;
+  for (const section of ["", "/about", "/products", "/privacy", "/contact", "/services", "/evidence"]) {
+    const path = "/" + locale + section;
+    const { body } = await expectHtml(path, '<html lang="' + lang + '"');
+    assert.ok(body.includes('rel="canonical" href="https://noam.pe' + path + '"'), path);
+    assert.ok(body.includes('href="/fr' + section + '"') || locale === "fr", path);
+    assert.ok(body.includes("https://www.google.com/preferences/favorites?q=noam.pe"), path);
+    if (section === "/privacy") assert.ok(body.includes('id="cookies"'), path);
+  }
+}
 const englishPage = await expectHtml("/en", "Explore our tools");
 assert.doesNotMatch(englishPage.body, /Pause motion/);
 const englishNav = englishPage.body.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
@@ -319,9 +330,10 @@ function checkLanguagePlacement(body, topNav, selector) {
   assert.match(footer, selector);
   for (const section of [menu, footer]) {
     assert.equal((section.match(/aria-label="(?:Language|Idioma),/g) ?? []).length, 1);
-    assert.doesNotMatch(section, /href="\/(?:qu|fr|zh|ko)"/);
+    for (const locale of ["qu", "fr", "zh", "ko"]) assert.ok(section.includes('href="/' + locale + '"'));
   }
-  assert.doesNotMatch(body, /<link [^>]*hrefLang="(?:qu|fr|zh-Hans|ko)"/i);
+  for (const locale of ["qu", "fr", "zh-Hans", "ko"]) assert.ok(body.includes('hrefLang="' + locale + '"'));
+  assert.ok(footer.includes('href="https://www.google.com/preferences/favorites?q=noam.pe"'));
   assert.match(body, /data-analytics-target="home:highlights:\//);
 }
 assert.match(englishPage.body, /What’s new/);
@@ -916,7 +928,12 @@ assert.ok(sitemapBody.includes("https://noam.pe/newsletter"));
 assert.ok(sitemapBody.includes("https://noam.pe/mapa-del-sitio"));
 assert.ok(sitemapBody.includes("https://noam.pe/brief"));
 assert.ok(sitemapBody.includes("https://noam.pe/brief/municipios-distintos-decisiones-distintas"));
-assert.ok(sitemapBody.includes("https://noam.pe/en"));
+for (const locale of ["qu", "en", "fr", "zh", "ko"]) {
+  for (const suffix of ["", "/services", "/about", "/products", "/contact", "/evidence", "/privacy"]) {
+    const url = "https://noam.pe/" + locale + suffix;
+    assert.equal(sitemapLocations.filter(loc => loc === url).length, 1, url);
+  }
+}
 
 const robots = await get("/robots.txt");
 const robotsBody = await robots.text();

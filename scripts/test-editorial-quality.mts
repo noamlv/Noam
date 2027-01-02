@@ -103,7 +103,7 @@ for (const section of ["What we do", "Who we work for", "Open work", "How we wor
 assert.ok(englishPage.includes('lang="en"'), "/en debe declarar el idioma del contenido");
 assert.ok(englishPage.includes('locale: "en_US"'), "/en debe declarar OpenGraph en inglés");
 
-const homePage = read("app/page.tsx");
+const homePage = read("app/page.tsx") + read("app/home-sections.tsx") + read("content/i18n/es.json");
 assert.doesNotMatch(homePage, /04 OCT 2026|Entender la elección\. Preparar la gestión\./, "La portada no debe presentar la jornada ERM como una convocatoria futura");
 assert.match(homePage, /Agenda de gestión 2026/, "La portada debe orientar hacia la gestión regional y municipal");
 assert.ok(!homePage.includes('/electoral/planometro-2026'), "Planómetro se encuentra en Electoral, no en el especial de gestión de portada");
@@ -113,7 +113,7 @@ assert.match(ermPage, /NOAM publica resultados electorales oficiales/, "El espec
 assert.match(read("components/brand/erm-visual.tsx"), /100 DÍAS/, "El visual del especial debe dar prioridad a la transición");
 
 const sitemap = read("app/sitemap.ts");
-assert.ok(sitemap.includes('"/en"'), "El sitemap debe publicar la portada internacional");
+assert.match(sitemap, /otherLanguages\.flatMap/, "El sitemap debe publicar las versiones del registro de idiomas");
 assert.doesNotMatch(sitemap, /lastModified:\s*new Date\(\)/, "El sitemap no debe declarar como nueva una página sin fecha verificable");
 assert.match(sitemap, /item\.reviewedAt \?\? item\.date/, "El sitemap debe preferir la fecha de revisión editorial");
 

@@ -9,6 +9,8 @@ const entries: SearchEntry[] = [
   { id: "data-government", title: "Plan de acción de gobierno de datos", description: "Diagnóstico, responsables e iniciativas para una entidad pública.", href: "/gobierno-datos", kind: "evidence", label: "Estudio", topic: "gobierno", keywords: ["calidad", "interoperabilidad", "cronograma"] }
 ];
 
+assert.equal(normalizeSearchText("政策 연구"), "政策 연구");
+assert.equal(normalizeSearchText("K’uskiykuna"), "k uskiykuna");
 assert.equal(normalizeSearchText("Inversión pública"), "inversion publica");
 for (const path of ["/", "/dataperu/municipios/150122", "/downloads/data.csv", "/analisis/apoyo-deportista"]) assert.ok(isPublicSearchPath(path), path);
 for (const path of ["//otro.example", "/\\otro.example", "/admin", "/portal/token", "/api/leads", "/buscar", "/x/../portal/token", "/%2F%2Fotro.example", "mailto:nadie@example.com"]) assert.ok(!isPublicSearchPath(path), path);

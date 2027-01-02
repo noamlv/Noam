@@ -40,6 +40,12 @@ pnpm-debug.log*
 # Only reviewed catalog sources belong in the public repository.
 /content/i18n/*.json
 !/content/i18n/es.json
+!/content/i18n/en.json
+!/content/i18n/qu.json
+!/content/i18n/fr.json
+!/content/i18n/zh-Hans.json
+!/content/i18n/ko.json
+!/content/i18n/interface.json
 !/content/i18n/constantes.json
 !/content/i18n/secciones.json
 

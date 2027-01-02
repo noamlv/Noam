@@ -2,68 +2,26 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { siteLanguage } from "@/lib/site-languages";
+import { siteInterface } from "@/lib/site-interface";
+import { translatedPath, siteLanguage } from "@/lib/site-languages";
 import { ArrowUpRight, Minus, Plus, SlidersHorizontal, X } from "lucide-react";
 import { decodeConsent, type Consent } from "@/lib/consent";
 import { clearPreferences, privacyOptOut, saveConsent, useConsentValue } from "./browser-consent";
-
-const copy = {
-  es: {
-    label: "Cookies", settings: "Preferencias de cookies", accept: "Aceptar todas", reject: "Solo necesarias",
-    more: "Más información y opciones", save: "Guardar cambios", close: "Cerrar sin guardar", privacy: "Política de privacidad",
-    simple: "Si aceptas, recordaremos tus preferencias para la próxima visita.",
-    intro: "Si aceptas, recordaremos tus preferencias y mediremos qué contenidos se consultan más.",
-    note: "Tú eliges qué permitir. Puedes cambiarlo al pie de la página.",
-    optOut: "La medición está desactivada por la configuración de tu navegador.",
-    always: "Siempre activas",
-    necessary: {
-      title: "Necesarias",
-      summary: "Guardan tu elección durante 180 días.",
-      detail: "Al elegir, Noam guarda tus permisos en la cookie noam_consent de este navegador. Así evitamos preguntarte en cada visita, incluso si rechazas las opciones adicionales."
-    },
-    preferences: {
-      title: "Personalización",
-      summary: "Recuerda el departamento que elijas en DataPerú o en el orientador.",
-      detail: "Guardamos el código que seleccionas en el almacenamiento local de este navegador (noam_territory). No usamos el GPS. Borramos esta preferencia si la desactivas o si vuelves al sitio sin un permiso vigente."
-    },
-    analytics: {
-      title: "Medición",
-      summary: "Nos ayuda a mejorar el menú, el buscador y las herramientas que más se usan.",
-      detail: "Noam registra la página, la fecha y el dominio de origen. Contamos clics, búsquedas con y sin resultados, descargas y solicitudes de contacto o suscripción. Los informes de uso excluyen lo que escribes en el buscador, tu correo y tus mensajes. No creamos perfiles publicitarios."
-    }
-  },
-  en: {
-    label: "Cookies", settings: "Cookie settings", accept: "Accept all", reject: "Necessary only",
-    more: "More information and options", save: "Save changes", close: "Close without saving", privacy: "Privacy policy (Spanish)",
-    simple: "If you accept, we’ll remember your preferences for your next visit.",
-    intro: "If you accept, we’ll remember your preferences and measure which content is most popular.",
-    note: "Choose what to allow. You can change your choices in the footer.",
-    optOut: "Your browser settings have disabled measurement.",
-    always: "Always on",
-    necessary: {
-      title: "Necessary",
-      summary: "Save your choice for 180 days.",
-      detail: "When you choose, Noam saves your permissions in the noam_consent cookie in this browser. This keeps us from asking on every visit, even if you decline optional features."
-    },
-    preferences: {
-      title: "Personalization",
-      summary: "Remembers the region you select in DataPerú or in the site guide.",
-      detail: "We store the code you select in this browser’s local storage (noam_territory). We don’t use GPS. We clear this setting if you turn it off or return without valid permission."
-    },
-    analytics: {
-      title: "Measurement",
-      summary: "Helps us improve navigation, search and the most frequently used tools.",
-      detail: "Noam records the page, time and referring domain. We count clicks, searches with and without results, downloads, enquiries and newsletter requests. Usage reports exclude search terms, email addresses and messages. We don’t create advertising profiles."
-    }
-  }
-};
 
 const pill = "inline-flex min-h-11 min-w-0 flex-1 items-center justify-center rounded-full border border-[#77817b] bg-white px-2 py-2 text-center text-[13px] font-medium leading-tight text-ink hover:bg-panel sm:px-3 sm:text-sm";
 const none = { preferences: false, analytics: false };
 
 export function CookieSettings({ measurement }: { measurement: boolean }) {
   const pathname = usePathname();
-  const t = siteLanguage(pathname).id === "en" ? copy.en : copy.es;
+  const language = siteLanguage(pathname);
+  const { t: c } = siteInterface(language);
+  const t = {
+    label: c.b0, settings: c.b1, accept: c.b2, reject: c.b3, more: c.b4, save: c.b5,
+    close: c.b6, privacy: c.b7, simple: c.b8, intro: c.b9, note: c.b10, optOut: c.b11, always: c.b12,
+    necessary: { title: c.b13, summary: c.b14, detail: c.b15 },
+    preferences: { title: c.b16, summary: c.b17, detail: c.b18 },
+    analytics: { title: c.b19, summary: c.b20, detail: c.b21 }
+  };
   const value = useConsentValue();
   const current = decodeConsent(value ?? undefined);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -152,7 +110,7 @@ export function CookieSettings({ measurement }: { measurement: boolean }) {
                   <p className="mt-3 rounded-xl bg-panel p-4 text-sm leading-relaxed text-ink">{item.detail}</p>
                 </details>
                 {key === "necessary"
-                  ? <span className="absolute right-0 top-[1.15rem] text-xs font-medium text-muted">{t.always}</span>
+                  ? <span className="mt-1 block text-xs font-medium text-muted">{t.always}</span>
                   : <label className="absolute -right-1 top-1.5 flex h-11 w-12 cursor-pointer items-center justify-center">
                       <input type="checkbox" role="switch" aria-label={item.title} aria-describedby={id + key}
                         className="peer sr-only" checked={draft[key]}
@@ -163,7 +121,7 @@ export function CookieSettings({ measurement }: { measurement: boolean }) {
             );
           })}
           <a className="mb-3 inline-flex min-h-10 items-center gap-1 text-sm font-medium underline underline-offset-4 hover:text-rust"
-            href="/privacy#cookies" hrefLang="es" target="_blank" rel="noreferrer">{t.privacy}<ArrowUpRight size={15} aria-hidden /></a>
+            href={translatedPath("/privacy#cookies", language)} hrefLang={language.idioma} target="_blank" rel="noreferrer">{t.privacy}<ArrowUpRight size={15} aria-hidden /></a>
         </div>
         <div className="sticky bottom-0 flex gap-2 border-t border-border bg-white px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 sm:px-8">
           <button type="button" className={pill} onClick={() => apply(none)}>{t.reject}</button>

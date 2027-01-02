@@ -35,7 +35,8 @@ export function normalizeSearchText(value: string) {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
+    .normalize("NFC")
+    .replace(/[^\p{Letter}\p{Number}]+/gu, " ")
     .trim();
 }
 

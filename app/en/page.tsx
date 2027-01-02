@@ -66,7 +66,7 @@ export default function EnglishLandingPage() {
           <a href={`mailto:${siteConfig.email}?subject=Project%20meeting%20request`} data-analytics-event="cta_click" data-analytics-target="home:meeting">Request a meeting</a>
         </div>
       </Relieve>
-      <HomeHighlights english />
+      <HomeHighlights locale="en" />
 
       <Section id="topics" className="scroll-mt-16">
         <Container>
@@ -90,7 +90,7 @@ export default function EnglishLandingPage() {
 
       <Section id="services" className="scroll-mt-16 border-y border-border bg-panel/45">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[0.42fr_1fr] lg:gap-20"><div><Eyebrow>What we do</Eyebrow><Heading size="xl">Research, monitoring and AI</Heading><p className="mt-5 text-sm leading-7 text-ink/65">Explore our services in Spanish or contact us in English to discuss your project.</p></div><div className="divide-y divide-border border-y border-border">{capabilities.map((capability) => <NextLink key={capability.number} href={capability.href} hrefLang="es" className="group grid gap-4 py-7 sm:grid-cols-[42px_0.55fr_1fr] sm:items-start"><span className="font-mono text-[10px] text-rust">{capability.number}</span><h2 className="text-xl font-medium tracking-[-0.025em] text-ink">{capability.title}</h2><p className="text-sm leading-6 text-ink/65">{capability.text}</p></NextLink>)}</div></div>
+          <div className="grid gap-10 lg:grid-cols-[0.42fr_1fr] lg:gap-20"><div><Eyebrow>What we do</Eyebrow><Heading size="xl">Research, monitoring and AI</Heading><p className="mt-5 text-sm leading-7 text-ink/65"><NextLink href="/en/services" className="underline underline-offset-4">Explore our services</NextLink> or <NextLink href="/en/contact" className="underline underline-offset-4">contact us</NextLink> to discuss your project.</p></div><div className="divide-y divide-border border-y border-border">{capabilities.map((capability) => <NextLink key={capability.number} href={capability.href} hrefLang="es" className="group grid gap-4 py-7 sm:grid-cols-[42px_0.55fr_1fr] sm:items-start"><span className="font-mono text-[10px] text-rust">{capability.number}</span><h2 className="text-xl font-medium tracking-[-0.025em] text-ink">{capability.title}</h2><p className="text-sm leading-6 text-ink/65">{capability.text}</p></NextLink>)}</div></div>
         </Container>
       </Section>
 

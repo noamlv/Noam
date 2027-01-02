@@ -4,7 +4,7 @@ import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { Check, ChevronDown, Globe2 } from "lucide-react";
 import { useEffect, useId, useRef } from "react";
-import { siteLanguage, siteLanguages } from "@/lib/site-languages";
+import { sectionOf, siteLanguage, siteLanguages, translatedPath } from "@/lib/site-languages";
 
 const labels: Record<string, string> = {
   es: "Idioma", qu: "Simi", en: "Language", fr: "Langue", "zh-Hans": "语言", ko: "언어"
@@ -51,14 +51,15 @@ export function LanguageSwitch({ compact = false, menu = false }: { compact?: bo
         <ChevronDown size={14} className="group-open:rotate-180" aria-hidden />
       </summary>
       <div id={id} className={`absolute z-20 max-h-[min(22rem,64dvh)] w-48 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-2xl border border-border bg-white p-1.5 text-ink shadow-visual ${compact ? "right-0 top-full" : menu ? "bottom-full right-0" : "bottom-full left-1/2 -translate-x-1/2"}`}>
-        {siteLanguages.map(({ id: code, etiqueta: name, ruta: href, idioma }) => code === lang ? (
-          <span className="flex min-h-11 items-center justify-between rounded-xl bg-panel px-3" key={code} lang={idioma} aria-current="true">
-            {name}<Check aria-hidden size={16}/>
+        {siteLanguages.map(language => language.id === lang ? (
+          <span className="flex min-h-11 items-center justify-between rounded-xl bg-panel px-3" key={language.id} lang={language.idioma} aria-current="true">
+            {language.etiqueta}<Check aria-hidden size={16}/>
           </span>
-        ) : <NextLink key={code} href={href} prefetch={false} lang={idioma} hrefLang={idioma}
+        ) : <NextLink key={language.id} href={translatedPath(sectionOf(pathname) === undefined ? "/" : pathname, language)}
+          prefetch={false} lang={language.idioma} hrefLang={language.idioma}
           className="flex min-h-11 items-center rounded-xl px-3 hover:bg-panel"
           onClick={() => { if (ref.current) ref.current.open = false; }}>
-          {name}
+          {language.etiqueta}
         </NextLink>)}
       </div>
     </details>
