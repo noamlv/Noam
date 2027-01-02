@@ -63,7 +63,6 @@ export function organizationJsonLd() {
     alternateName: siteConfig.legalName,
     url: siteConfig.url,
     logo: `${siteConfig.url}/wordmark.svg`,
-    sameAs: [siteConfig.social.linkedin, siteConfig.social.github],
     contactPoint: [
       {
         "@type": "ContactPoint",

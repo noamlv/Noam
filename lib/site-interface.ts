@@ -3,12 +3,12 @@ import { sectionOf, translatedPath, type SiteLanguage } from "@/lib/site-languag
 import { siteConfig } from "@/lib/site-config";
 
 const extra = {
-  es: ["Agregar a favoritos en Google", "Se abre en otra pestaña", "Tu búsqueda", "Buscando…", "No pudimos cargar la búsqueda.", "Perú"],
-  en: ["Add to favorites on Google", "Opens in a new tab", "Your search", "Searching…", "Search is unavailable.", "Peru"],
-  qu: ["Googlepi akllasqaykikunaman yapay", "Musuq ñiqipi kichakun", "Maskhasqayki", "Maskhachkan…", "Mana maskhayta atikunchu.", "Perú"],
-  fr: ["Ajouter aux favoris sur Google", "Ouvre un nouvel onglet", "Votre recherche", "Recherche…", "Recherche indisponible.", "Pérou"],
-  "zh-Hans": ["在 Google 中添加为偏好来源", "在新标签页中打开", "您的搜索", "搜索中…", "暂时无法搜索。", "秘鲁"],
-  ko: ["Google에서 선호하는 출처로 추가", "새 탭에서 열림", "검색어", "검색 중…", "검색을 이용할 수 없습니다.", "페루"]
+  es: ["Añadir a favoritos", "Se abre en otra pestaña", "Tu búsqueda", "Buscando…", "No pudimos cargar la búsqueda.", "Perú"],
+  en: ["Add to favorites", "Opens in a new tab", "Your search", "Searching…", "Search is unavailable.", "Peru"],
+  qu: ["Akllasqaykikunaman yapay", "Musuq ñiqipi kichakun", "Maskhasqayki", "Maskhachkan…", "Mana maskhayta atikunchu.", "Perú"],
+  fr: ["Ajouter aux favoris", "Ouvre un nouvel onglet", "Votre recherche", "Recherche…", "Recherche indisponible.", "Pérou"],
+  "zh-Hans": ["添加到收藏夹", "在新标签页中打开", "您的搜索", "搜索中…", "暂时无法搜索。", "秘鲁"],
+  ko: ["즐겨찾기에 추가", "새 탭에서 열림", "검색어", "검색 중…", "검색을 이용할 수 없습니다.", "페루"]
 };
 
 export function siteInterface(language: SiteLanguage) {

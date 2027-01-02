@@ -1,5 +1,13 @@
-@media (max-width: 639px) {
-  body:has([data-cookie-notice]) [data-orientador]:not(:has([role="dialog"])) { display: none; }
+/* One corner action at a time. Native dialogs and consent take precedence. */
+body:has([data-floating-news], [data-cookie-notice], [data-footer-visible]) [data-orientador]:not(:has([role="dialog"])) {
+  display: none;
+}
+
+body:has(dialog[open], [data-cookie-notice], [data-footer-visible], [data-orientador] [role="dialog"]) [data-floating-news],
+[data-floating-news][data-parked] {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 html:has(dialog[data-site-menu][open]), html:has(dialog[data-cookie-settings][open]) { overflow: hidden; }

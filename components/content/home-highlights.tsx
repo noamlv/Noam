@@ -34,18 +34,18 @@ const selections: (Omit<Highlight, "title" | "description" | "action" | "art"> &
 ];
 
 const controls = {
-  es: ["Novedades", "Novedad anterior", "Novedad siguiente", "Ocultar novedades", "Ver novedades", "Para explorar", "Del archivo", "Actualización", "Nueva publicación", "Leer más"],
-  en: ["What’s new", "Previous highlight", "Next highlight", "Hide highlights", "Show highlights", "Explore", "From the archive", "Updated", "New publication", "Read"],
-  qu: ["Musuqkuna", "Ñawpaq", "Qatiq", "Musuqkunata pakay", "Musuqkunata qhaway", "Qhawarinaykipaq", "Waqaychasqa", "Musuqyachisqa", "Musuq qillqa", "Ñawinchay"],
-  fr: ["Nouveautés", "Précédent", "Suivant", "Masquer les nouveautés", "Afficher les nouveautés", "À découvrir", "Archives", "Mise à jour", "Nouvelle publication", "Lire"],
-  ko: ["새 소식", "이전 소식", "다음 소식", "소식 숨기기", "소식 보기", "둘러보기", "지난 자료", "업데이트", "새 자료", "읽기"],
-  "zh-Hans": ["最新动态", "上一条", "下一条", "收起动态", "展开动态", "推荐阅读", "往期内容", "内容更新", "最新发布", "阅读"]
+  es: ["Novedades", "Ocultar novedades", "Leer más"],
+  en: ["What’s new", "Hide highlights", "Read"],
+  qu: ["Musuqkuna", "Musuqkunata pakay", "Ñawinchay"],
+  fr: ["Nouveautés", "Masquer les nouveautés", "Lire"],
+  ko: ["새 소식", "소식 숨기기", "읽기"],
+  "zh-Hans": ["最新动态", "收起动态", "阅读"]
 };
 
 export async function HomeHighlights({ locale = "es" }: { locale?: string }) {
   const t = siteCatalog(locale);
-  const [heading, previous, next, hide, show, explore, archive, updated, recent, read] = controls[locale as keyof typeof controls];
-  const labels = { heading, previous, next, hide, show, explore, archive, updated, recent, read, spanish: t.n38 };
+  const [heading, hide, read] = controls[locale as keyof typeof controls];
+  const labels = { heading, hide, read, spanish: t.n38 };
   const byArt = {
     track: [t.p22, t.p23], investment: [t.h9, t.h10], municipality: [t.h7, t.h8], territory: [t.p12, t.p13]
   };

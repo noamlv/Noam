@@ -1,6 +1,7 @@
 "use client";
 
-import { Star } from "lucide-react";
+import Image from "next/image";
+import { useEffect, useRef } from "react";
 import { CookieSettings } from "@/components/analytics/cookie-settings";
 import { usePathname } from "next/navigation";
 import NextLink from "next/link";
@@ -13,6 +14,16 @@ import { Container } from "@/components/ui/container";
 import { siteInterface } from "@/lib/site-interface";
 
 export function SiteFooter({ measurement }: { measurement: boolean }) {
+  const footer = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const element = footer.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      element.toggleAttribute("data-footer-visible", entry.isIntersecting);
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
   const pathname = usePathname();
   const language = siteLanguage(pathname);
   const { t, favorites, newTab, peru, nav, link } = siteInterface(language);
@@ -27,7 +38,7 @@ export function SiteFooter({ measurement }: { measurement: boolean }) {
   ];
 
   return (
-    <footer lang={language.idioma} className="mt-24 [overflow-wrap:anywhere] bg-[var(--noam-ink)] text-white print:hidden [&_a:focus-visible]:outline-white [&_details_a:focus-visible]:outline-ink [&_dialog_a:focus-visible]:outline-ink">
+    <footer ref={footer} lang={language.idioma} className="mt-24 [overflow-wrap:anywhere] bg-[var(--noam-ink)] text-white print:hidden [&_a:focus-visible]:outline-white [&_details_a:focus-visible]:outline-ink [&_dialog_a:focus-visible]:outline-ink">
       <Container className="pb-[max(6rem,calc(var(--notice-height,0px)+1rem))] pt-12 md:pt-16">
         {!hasSignup && <div className="flex flex-col gap-6 border-b border-white/15 pb-10 md:flex-row md:items-center md:justify-between">
           <div>
@@ -56,15 +67,21 @@ export function SiteFooter({ measurement }: { measurement: boolean }) {
             <WhatsAppLink context="un servicio de Noam" analyticsTarget="footer:whatsapp" className="mt-3 flex w-fit items-center gap-2 text-sm text-white/75 hover:text-white">
               {siteConfig.phone}
             </WhatsAppLink>
-            <div className="mt-4 flex flex-wrap items-center gap-x-5 text-sm text-white/75">
-              <a href={siteConfig.social.linkedin} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center hover:text-white">LinkedIn</a>
-              <a href={siteConfig.social.github} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center hover:text-white">GitHub</a>
-              <a href="https://www.google.com/preferences/favorites?q=noam.pe" target="_blank" rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 text-sm text-white/85 hover:text-white">
-                <Star size={16} strokeWidth={1.6} aria-hidden />
-                {favorites}
-                <span className="sr-only"> ({newTab})</span>
-              </a>
+            <a href="https://www.google.com/preferences/favorites?q=noam.pe" target="_blank" rel="noopener noreferrer"
+              className="mt-4 inline-flex min-h-12 max-w-full items-center rounded-full bg-black pr-5 text-sm text-white hover:underline">
+              <Image src="/google-g.png" width={48} height={48} alt="" className="h-12 w-12 shrink-0" />
+              <span>{favorites}<span className="sr-only"> · Google ({newTab})</span></span>
+            </a>
+            <div className="mt-6 w-fit border-t border-white/15 pt-4">
+              <p className="text-sm font-medium">Noam López Villanes</p>
+              <div className="flex flex-wrap items-center gap-x-5 text-sm text-white/75">
+                <a href={siteConfig.social.linkedin} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center hover:text-white">
+                  LinkedIn<span className="sr-only"> · Noam López Villanes</span>
+                </a>
+                <a href={siteConfig.social.github} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center hover:text-white">
+                  GitHub<span className="sr-only"> · Noam López Villanes</span>
+                </a>
+              </div>
             </div>
           </div>
           {columns.map(({ title, links }) => (
