@@ -1,0 +1,45 @@
+[
+  {
+    "id": "es",
+    "etiqueta": "Español",
+    "ruta": "/",
+    "idioma": "es",
+    "disponible": true
+  },
+  {
+    "id": "qu",
+    "etiqueta": "Quechua",
+    "variedad": "Collao",
+    "ruta": "/qu",
+    "idioma": "qu",
+    "disponible": false
+  },
+  {
+    "id": "en",
+    "etiqueta": "English",
+    "ruta": "/en",
+    "idioma": "en",
+    "disponible": true
+  },
+  {
+    "id": "fr",
+    "etiqueta": "Français",
+    "ruta": "/fr",
+    "idioma": "fr",
+    "disponible": false
+  },
+  {
+    "id": "zh-Hans",
+    "etiqueta": "简体中文",
+    "ruta": "/zh",
+    "idioma": "zh-Hans",
+    "disponible": false
+  },
+  {
+    "id": "ko",
+    "etiqueta": "한국어",
+    "ruta": "/ko",
+    "idioma": "ko",
+    "disponible": false
+  }
+]

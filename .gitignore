@@ -37,6 +37,12 @@ pnpm-debug.log*
 /Insumos/
 /public/docs/generated/
 
+# Only reviewed catalog sources belong in the public repository.
+/content/i18n/*.json
+!/content/i18n/es.json
+!/content/i18n/constantes.json
+!/content/i18n/secciones.json
+
 # cloud-sync duplicate files
 /app/admin/security/actions 2.ts
 /app/admin/security/page 2.tsx

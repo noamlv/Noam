@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { siteLanguage } from "@/lib/site-languages";
 import { ArrowUpRight, Minus, Plus, SlidersHorizontal, X } from "lucide-react";
 import { decodeConsent, type Consent } from "@/lib/consent";
 import { clearPreferences, privacyOptOut, saveConsent, useConsentValue } from "./browser-consent";
@@ -62,7 +63,7 @@ const none = { preferences: false, analytics: false };
 
 export function CookieSettings({ measurement }: { measurement: boolean }) {
   const pathname = usePathname();
-  const t = pathname === "/en" ? copy.en : copy.es;
+  const t = siteLanguage(pathname).id === "en" ? copy.en : copy.es;
   const value = useConsentValue();
   const current = decodeConsent(value ?? undefined);
   const dialog = useRef<HTMLDialogElement>(null);

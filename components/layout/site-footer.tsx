@@ -1,5 +1,6 @@
 "use client";
 
+import { Star } from "lucide-react";
 import { CookieSettings } from "@/components/analytics/cookie-settings";
 import { usePathname } from "next/navigation";
 import NextLink from "next/link";
@@ -7,7 +8,11 @@ import { NoamLogo } from "@/components/brand/NoamLogo";
 import { LanguageSwitch } from "@/components/layout/language-switch";
 import { WhatsAppLink } from "@/components/commercial/whatsapp-link";
 import { siteConfig } from "@/lib/site-config";
+import { siteLanguage } from "@/lib/site-languages";
 import { Container } from "@/components/ui/container";
+
+// Enable only after confirming that noam.pe appears in Google's favorites picker.
+const googleFavoritesAvailable = false;
 
 const explore = siteConfig.nav.filter((item) => item.href !== "/");
 
@@ -27,7 +32,8 @@ const policies = [
 
 export function SiteFooter({ measurement }: { measurement: boolean }) {
   const pathname = usePathname();
-  const english = pathname === "/en";
+  const language = siteLanguage(pathname);
+  const english = language.id === "en";
   const hasSignup = /^\/(newsletter|brief|evidence)(\/|$)/.test(pathname);
   const columns = [
     { title: english ? "Explore" : "Explorar", links: explore },
@@ -35,7 +41,7 @@ export function SiteFooter({ measurement }: { measurement: boolean }) {
   ];
 
   return (
-    <footer lang={english ? "en" : "es"} className="mt-24 bg-[var(--noam-ink)] text-white print:hidden">
+    <footer lang={language.idioma} className="mt-24 bg-[var(--noam-ink)] text-white print:hidden [&_a:focus-visible]:outline-white [&_details_a:focus-visible]:outline-ink [&_dialog_a:focus-visible]:outline-ink">
       <Container className="pb-[max(6rem,calc(var(--notice-height,0px)+1rem))] pt-12 md:pt-16">
         {!hasSignup && <div className="flex flex-col gap-6 border-b border-white/15 pb-10 md:flex-row md:items-center md:justify-between">
           <div>
@@ -47,7 +53,7 @@ export function SiteFooter({ measurement }: { measurement: boolean }) {
             </p>
           </div>
           <NextLink href="/newsletter" hrefLang="es" prefetch={false} data-analytics-event="cta_click" data-analytics-target="footer:newsletter"
-            className="inline-flex min-h-11 w-fit items-center rounded-full bg-white px-6 text-sm font-medium text-ink transition-colors hover:bg-white/90">
+            className="inline-flex min-h-11 w-fit shrink-0 items-center rounded-full bg-white px-6 text-sm font-medium text-ink transition-colors hover:bg-white/90">
             {english ? "Subscribe (Spanish)" : "Quiero suscribirme"}
           </NextLink>
         </div>}
@@ -64,6 +70,18 @@ export function SiteFooter({ measurement }: { measurement: boolean }) {
             <WhatsAppLink context="un servicio de Noam" analyticsTarget="footer:whatsapp" className="mt-3 flex w-fit items-center gap-2 text-sm text-white/75 hover:text-white">
               {siteConfig.phone}
             </WhatsAppLink>
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 text-sm text-white/75">
+              <a href={siteConfig.social.linkedin} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center hover:text-white">LinkedIn</a>
+              <a href={siteConfig.social.github} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center hover:text-white">GitHub</a>
+            </div>
+            {googleFavoritesAvailable && (
+              <a href="https://www.google.com/preferences/favorites?q=noam.pe" target="_blank" rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-2 text-sm text-white/85 hover:text-white">
+                <Star size={16} strokeWidth={1.6} aria-hidden />
+                {english ? "Add to favorites on Google" : "Agregar a favoritos en Google"}
+                <span className="sr-only">{english ? " (opens in a new tab)" : " (se abre en otra pestaña)"}</span>
+              </a>
+            )}
           </div>
           {columns.map(({ title, links }) => (
             <div key={title}>
@@ -82,24 +100,22 @@ export function SiteFooter({ measurement }: { measurement: boolean }) {
           ))}
         </div>
 
-        <div className="flex flex-col gap-5 pt-7 text-xs text-white/65 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-0">
-            <NextLink href={english ? "/en" : "/"} aria-label={english ? "Noam, home" : "Noam, inicio"} className="inline-flex min-h-11 items-center">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 pt-6 text-xs text-white/75">
+          <div className="flex items-center gap-2.5">
+            <NextLink href={language.ruta} aria-label={english ? "Noam, home" : "Noam, inicio"} className="inline-flex min-h-11 items-center">
               <NoamLogo className="noam-logo--footer" aria-hidden="true" />
             </NextLink>
             <span>© 2026–2027 · Lima, {english ? "Peru" : "Perú"}</span>
           </div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <a href={siteConfig.social.linkedin} target="_blank" rel="noreferrer" className="hover:text-white">LinkedIn</a>
-            <a href={siteConfig.social.github} target="_blank" rel="noreferrer" className="hover:text-white">GitHub</a>
-            <LanguageSwitch />
+          <div className="grid w-full grid-cols-2 items-center justify-items-start gap-x-4 text-left sm:flex sm:w-auto sm:flex-wrap sm:gap-x-5 md:ml-auto [&>button:focus-visible]:outline-white">
             <CookieSettings measurement={measurement} />
             {policies.map(item => (
-              <NextLink key={item.href} href={item.href} hrefLang="es" prefetch={false} className="hover:text-white">
+              <NextLink key={item.href} href={item.href} hrefLang="es" prefetch={false} className="inline-flex min-h-11 items-center hover:text-white">
                 {english ? item.labelEn : item.label}
               </NextLink>
             ))}
           </div>
+          <div className="ml-auto text-white lg:ml-0 [&_summary:focus-visible]:outline-white"><LanguageSwitch menu /></div>
         </div>
       </Container>
     </footer>

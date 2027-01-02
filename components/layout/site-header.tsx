@@ -9,6 +9,7 @@ import { LanguageSwitch } from "@/components/layout/language-switch";
 import { SiteSearchTrigger } from "@/components/search/site-search-trigger";
 import { Container } from "@/components/ui/container";
 import { siteConfig } from "@/lib/site-config";
+import { siteLanguage } from "@/lib/site-languages";
 
 const primaryNav = siteConfig.nav.filter((item) => item.href !== "/");
 
@@ -32,15 +33,17 @@ const tools = [
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const english = pathname === "/en";
+  const language = siteLanguage(pathname);
+  const english = language.id === "en";
   const menu = useRef<HTMLDialogElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const id = useId();
   const label = english ? "Menu" : "Menú";
   useEffect(() => {
-    document.documentElement.lang = english ? "en" : "es";
+    document.documentElement.lang = language.idioma;
     menu.current?.close();
-  }, [english, pathname]);
+  }, [language, pathname]);
 
   const links = (full: boolean) => primaryNav.map((item) => (
     <li key={item.href}>
@@ -51,28 +54,36 @@ export function SiteHeader() {
         data-analytics-target={full ? `menu:section:${item.href.slice(1)}` : undefined}
         aria-current={pathname === item.href ? "page" : undefined}
         className={full
-          ? "block min-h-11 w-fit py-1 text-[clamp(1.75rem,4.6vw,4.375rem)] font-medium leading-[1.12] tracking-[-0.052em] hover:text-rust focus-visible:text-rust"
+          ? "flex min-h-11 w-fit items-center py-1 text-lg font-medium leading-snug tracking-tight hover:text-rust focus-visible:text-rust aria-[current=page]:text-rust md:min-h-12 lg:text-xl"
           : "block whitespace-nowrap py-3 text-sm font-[580] hover:text-rust"}
       >
         {english ? item.labelEn : item.label}
       </NextLink>
     </li>
   ));
-  const home = english ? "/en" : "/";
+  const home = language.ruta;
   const homeLabel = english ? "Noam, home" : "Noam, inicio";
   return (
-    <header lang={english ? "en" : "es"} className="sticky top-0 z-40 bg-white/95 backdrop-blur-xl print:hidden">
+    <header lang={language.idioma} className="sticky top-0 z-40 bg-white print:hidden">
       <Container as="nav" size="wide" className="noam-cover-width flex min-h-16 items-center justify-between gap-4 lg:min-h-[76px]">
         <NextLink href={home} className="inline-flex min-h-11 min-w-11 shrink-0 items-center" aria-label={homeLabel}>
           <HeaderLogo />
         </NextLink>
         <div className="flex items-center gap-1">
           <ul className="mr-4 hidden items-center gap-5 lg:flex xl:mr-6 xl:gap-7">{links(false)}</ul>
-          <div className="hidden lg:block"><LanguageSwitch compact /></div>
           <SiteSearchTrigger english={english} />
           <button ref={trigger} type="button" data-analytics-event="cta_click" data-analytics-target="menu:open" aria-label={label} aria-controls={id} aria-haspopup="dialog"
             className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-panel"
-            onClick={() => { const el = menu.current; if (el && !el.open) { el.showModal(); el.scrollTop = 0; } }}>
+            onClick={() => {
+              const dialog = menu.current;
+              const close = closeButton.current;
+              if (!dialog || dialog.open || !close) return;
+              // Set the initial target only when opening, never during page load.
+              close.autofocus = true;
+              dialog.showModal();
+              dialog.scrollTop = 0;
+              if (document.activeElement !== close) close.focus({ preventScroll: true });
+            }}>
             <PanelRight size={18} strokeWidth={1.6} aria-hidden />
           </button>
         </div>
@@ -86,28 +97,31 @@ export function SiteHeader() {
             <NextLink href={home} aria-label={homeLabel} className="flex min-h-11 items-center"><NoamLogo variant="navigation" aria-hidden="true" /></NextLink>
             <div className="flex items-center gap-1">
               <SiteSearchTrigger english={english} />
-              <button type="button" aria-label={english ? "Close menu" : "Cerrar menú"} onClick={() => menu.current?.close()}
+              <button ref={closeButton} type="button" aria-label={english ? "Close menu" : "Cerrar menú"} onClick={() => menu.current?.close()}
                 className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-panel">
                 <X size={22} strokeWidth={1.6} aria-hidden />
               </button>
             </div>
           </div>
         </div>
-        <nav aria-label={label} className="noam-cover-width grid gap-7 pb-16 pt-6 sm:pt-10 md:grid-cols-[1.2fr_1fr] lg:pt-[6vh]">
-          <ul className="space-y-0.5">{links(true)}</ul>
-          <div className="max-w-md border-t border-border pt-6 md:mt-3 md:w-full md:justify-self-end">
-            <h2 className="mb-3 text-sm font-semibold text-muted">{english ? "Products" : "Productos"}</h2>
+        <nav aria-label={label} className="noam-cover-width grid gap-y-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-5 md:grid-cols-2 md:gap-x-[10%] md:gap-y-10 md:pt-[6vh]">
+          <div className="border-t border-border pt-4 md:pt-5">
+            <h2 className="mb-2 text-sm font-medium text-muted md:mb-4">{english ? "Explore" : "Explorar"}</h2>
+            <ul className="grid grid-cols-2 gap-x-3 md:grid-cols-1">{links(true)}</ul>
+          </div>
+          <div className="border-t border-border pt-4 md:pt-5">
+            <h2 className="mb-2 text-sm font-medium text-muted md:mb-4">{english ? "Products" : "Productos"}</h2>
             {tools.map(([href, es, en]) => <NextLink key={href} href={href} prefetch={false} hrefLang="es"
               data-analytics-event="cta_click" data-analytics-target={`menu:product:${href.slice(1)}`}
-              className="flex min-h-12 items-center justify-between gap-6 text-lg font-medium tracking-tight hover:text-rust lg:text-2xl">
-              {english ? en : es}<ArrowUpRight aria-hidden className="h-5 w-5 shrink-0" strokeWidth={1.5} />
+              className="flex min-h-11 items-center justify-between gap-3 py-1 text-base font-medium tracking-tight hover:text-rust md:min-h-12 lg:text-lg">
+              {english ? en : es}<ArrowUpRight aria-hidden className="h-4 w-4 shrink-0" strokeWidth={1.5} />
             </NextLink>)}
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
-              <NextLink className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-sm text-white" href="/contact" hrefLang="es">
-                {english ? "Contact (Spanish)" : "Contáctanos"}
-              </NextLink>
-              <LanguageSwitch menu />
-            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 border-t border-border pt-5 md:col-span-2">
+            <NextLink className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-sm text-white" href="/contact" hrefLang="es">
+              {english ? "Contact (Spanish)" : "Contáctanos"}
+            </NextLink>
+            <div className="ml-auto"><LanguageSwitch menu /></div>
           </div>
         </nav>
       </dialog>

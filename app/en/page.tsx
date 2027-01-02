@@ -1,4 +1,5 @@
 import { BarChart3, Building2, Check, Landmark } from "lucide-react";
+import { HomeHighlights } from "@/components/content/home-highlights";
 import { Relieve } from "@/components/brand/Relieve";
 import NextLink from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -7,13 +8,14 @@ import analyses from "@/content/analysis-copy.json";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { teamCourses } from "@/lib/courses";
 import { siteConfig } from "@/lib/site-config";
+import { homeAlternates } from "@/lib/site-languages";
 
 export const metadata = buildMetadata({
   title: "Solutions for better decisions",
   description: "Noam develops research, decision systems and responsible AI for governments, companies and organizations operating across Peru.",
   path: "/en",
   locale: "en_US",
-  languages: { es: siteConfig.url, en: `${siteConfig.url}/en` }
+  languages: homeAlternates
 });
 
 const capabilities = [
@@ -64,6 +66,7 @@ export default function EnglishLandingPage() {
           <a href={`mailto:${siteConfig.email}?subject=Project%20meeting%20request`} data-analytics-event="cta_click" data-analytics-target="home:meeting">Request a meeting</a>
         </div>
       </Relieve>
+      <HomeHighlights english />
 
       <Section id="topics" className="scroll-mt-16">
         <Container>

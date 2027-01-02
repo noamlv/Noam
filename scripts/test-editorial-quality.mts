@@ -3,6 +3,8 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { siteConfig } from "../lib/site-config.ts";
+import "./test-home-highlights.mts";
+import "./test-site-languages.mts";
 
 const root = process.cwd();
 const contentMinimums = {

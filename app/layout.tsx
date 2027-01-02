@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { organizationJsonLd, personJsonLd, websiteJsonLd } from "@/lib/seo";
 import { runtimeCapabilities } from "@/lib/runtime-capabilities";
 import { siteConfig } from "@/lib/site-config";
+import { homeAlternates } from "@/lib/site-languages";
 import brand from "@/tokens/brand-tokens.json";
 import "@/app/globals.css";
 import "@/tokens/brand.css";
@@ -45,10 +46,7 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "/",
-    languages: {
-      es: "/",
-      en: "/en"
-    },
+    languages: homeAlternates,
     types: {
       "application/rss+xml": [
         { url: "/insights/rss.xml", title: "NOAM Insights" },

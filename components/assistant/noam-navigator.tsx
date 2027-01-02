@@ -3,6 +3,7 @@
 import { MessageCircle, RotateCcw, X } from "lucide-react";
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
+import { siteLanguage } from "@/lib/site-languages";
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { type AssistantAnswer, answerNavigatorQuestion, buildAssistantEmailUrl, refineNavigatorAnswer } from "@/lib/assistant-routing";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -138,7 +139,7 @@ export function NoamNavigator() {
     setSubmittedFollowUp("");
   }
 
-  if (pathname === "/en") return null;
+  if (siteLanguage(pathname).id !== "es") return null;
 
   return (
     <div className="fixed bottom-4 right-4 z-50 print:hidden sm:bottom-5 sm:right-5" data-orientador>

@@ -1,5 +1,6 @@
 import styles from "./home.module.css";
 import NextLink from "next/link";
+import { HomeHighlights } from "@/components/content/home-highlights";
 import { Relieve } from "@/components/brand/Relieve";
 import { ResourceThumb } from "@/components/content/resource-thumb";
 import { TerritoryEntry } from "@/components/dataperu/territory-entry";
@@ -9,13 +10,16 @@ import { serviceLines } from "@/lib/brand-content";
 import { getFeaturedContent } from "@/lib/content";
 import { getInstitutionalCases } from "@/lib/institutional-cases";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import { siteCatalog } from "@/lib/site-catalog";
+import { homeAlternates } from "@/lib/site-languages";
+
+const source = siteCatalog("es");
 
 export const metadata = buildMetadata({
-  title: "Soluciones para decidir mejor | Noam",
-  description:
-    "Estudios, evaluaciones y tableros de seguimiento para gobiernos y empresas. Consulta datos sobre municipios e inversión pública en el Perú.",
+  title: source.n42,
+  description: source.n43,
   path: "/",
-  languages: { es: "/", en: "/en" }
+  languages: homeAlternates
 });
 
 const entryPoints = [
@@ -79,6 +83,7 @@ export default async function HomePage() {
           </NextLink>
         </div>
       </Relieve>
+      <HomeHighlights />
       <section className="noam-cover-width pb-16 pt-5 md:pb-24 md:pt-8">
         <h2 className="mb-1 text-[clamp(30px,2.6vw,40px)] font-semibold tracking-[-.048em] text-ink md:mb-5">DataPerú</h2>
         <div className="grid divide-y divide-border md:grid-cols-2 md:gap-x-8 md:divide-y-0 lg:grid-cols-4">

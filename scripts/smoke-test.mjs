@@ -311,7 +311,21 @@ assert.ok(publicSectorDirectory.body.includes("Inversión pública y proyectos")
 const englishPage = await expectHtml("/en", "Explore our tools");
 assert.doesNotMatch(englishPage.body, /Pause motion/);
 const englishNav = englishPage.body.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
-assert.match(englishNav, /aria-label="Language, English"[\s\S]*?href="\/"[^>]*>Español<\/a>/);
+function checkLanguagePlacement(body, topNav, selector) {
+  assert.doesNotMatch(topNav, /<details\b|aria-label="(?:Language|Idioma),/);
+  const menu = body.match(/<dialog\b[^>]*data-site-menu[^>]*>[\s\S]*?<\/dialog>/)?.[0] ?? "";
+  const footer = body.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0] ?? "";
+  assert.match(menu, selector);
+  assert.match(footer, selector);
+  for (const section of [menu, footer]) {
+    assert.equal((section.match(/aria-label="(?:Language|Idioma),/g) ?? []).length, 1);
+    assert.doesNotMatch(section, /href="\/(?:qu|fr|zh|ko)"/);
+  }
+  assert.doesNotMatch(body, /<link [^>]*hrefLang="(?:qu|fr|zh-Hans|ko)"/i);
+  assert.match(body, /data-analytics-target="home:highlights:\//);
+}
+assert.match(englishPage.body, /What’s new/);
+checkLanguagePlacement(englishPage.body, englishNav, /aria-label="Language, English"[\s\S]*?href="\/"[^>]*>Español<\/a>/);
 assert.match(englishNav, /href="\/en#about"[^>]*>About us<\/a>/);
 for (const id of ["services", "sectors", "topics", "elections", "evidence", "courses", "about"]) {
   assert.ok(englishNav.includes('href="/en#' + id + '"') && englishPage.body.includes('id="' + id + '"'));
@@ -368,13 +382,13 @@ const visualHome = await expectHtml("/", "Soluciones para decidir mejor");
 assert.match(visualHome.body, /Ayudamos a gobiernos y empresas a decidir dónde invertir y a medir los resultados de sus proyectos\./);
 assert.match(visualHome.body, /href="\/products"[^>]*>Conoce nuestras herramientas<\/a>/);
 const spanishNav = visualHome.body.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
-assert.match(spanishNav, /aria-label="Idioma, Español"[\s\S]*?href="\/en"[^>]*>English<\/a>/);
+checkLanguagePlacement(visualHome.body, spanishNav, /aria-label="Idioma, Español"[\s\S]*?href="\/en"[^>]*>English<\/a>/);
 assert.ok(visualHome.body.includes("data-site-menu") && visualHome.body.includes("Preferencias de cookies"));
 assert.match(spanishNav, /href="\/about"[^>]*>Nosotros<\/a>/);
 assert.doesNotMatch(visualHome.body, /Gobierno · Datos · IA|header:contact|home:hero-contact|Conversar sobre un problema|Ver análisis por tema/);
 assert.match(visualHome.body, /aria-haspopup="dialog"[^>]*aria-label="Buscar en Noam"/, "La cabecera debe ofrecer la búsqueda flotante");
 assert.ok(!visualHome.body.includes("territory:municipality:"), "El índice no se debe serializar con la portada");
-assert.match(spanishNav, /<details\b[\s\S]*?>English<\/a>/);
+assert.match(visualHome.body, /<h2\b[^>]*>[\s\S]*?Novedades<\/h2>/);
 assert.ok(visualHome.body.includes('href="/mapa-del-sitio"') && visualHome.body.includes('href="/newsletter"'));
 const newsletterPage = await expectHtml("/newsletter", "Sé parte de nuestra comunidad");
 assert.match(newsletterPage.body, /name="consent"|mailto:[^"]+\?subject=Suscripci%C3%B3n[^"]+body=/);

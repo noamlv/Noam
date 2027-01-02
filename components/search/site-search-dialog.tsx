@@ -6,6 +6,7 @@ import { NoamLogo } from "@/components/brand/NoamLogo";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { consentValue, privacyOptOut } from "@/components/analytics/browser-consent";
 import { isAnalyticsAllowed } from "@/lib/consent";
+import { siteLanguage } from "@/lib/site-languages";
 import { isPublicSearchPath, normalizeSearchText, searchEntries, type SearchEntry } from "@/lib/search-core";
 
 let indexRequest: Promise<SearchEntry[]> | undefined;
@@ -173,7 +174,7 @@ export function SiteSearchDialog({ id, onClose, english }: { id: string; onClose
               <>
                 <ul className="mt-2 divide-y divide-border">
                   {results.slice(0, visible).map((entry) => (
-                    <li key={entry.id} lang={entry.href === "/en" ? "en" : "es"}>
+                    <li key={entry.id} lang={siteLanguage(entry.href).idioma}>
                       <NextLink href={entry.href} prefetch={false}
                         data-analytics-event="cta_click" data-analytics-target="search:result"
                         onClick={(event) => { if (!(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) close(); }}
